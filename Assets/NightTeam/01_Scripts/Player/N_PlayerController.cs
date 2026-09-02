@@ -7,8 +7,10 @@ namespace NightTeam._01_Scripts.Player
 {
     public class N_PlayerController : MonoBehaviour
     {
+        [Header("Input")]
         [SerializeField] private N_PlayerInputSO playerInput;
         
+        [Header("Components")]
         [SerializeField] private N_AgentMovement movement;
         [SerializeField] private N_InteractModule interact;
         [SerializeField] private N_RendererModule render;

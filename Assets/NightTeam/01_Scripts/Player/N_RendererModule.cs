@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace NightTeam._01_Scripts.Player
 {
-    public class N_RendererModule : MonoBehaviour, N_INeedOwnerTransform
+    public class N_RendererModule : MonoBehaviour
     {
         private Transform _playerTrm;
         private N_NotifyValue<float> _moveX = new();

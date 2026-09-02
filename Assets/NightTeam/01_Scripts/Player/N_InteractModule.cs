@@ -6,8 +6,10 @@ namespace NightTeam._01_Scripts.Player
 {
     public class N_InteractModule : MonoBehaviour
     {
+        [Header("Components")]
         [SerializeField] private Transform pointTrm;
         
+        [Header("Settings")]
         [SerializeField] private Vector2 size;
         [SerializeField] private LayerMask whatIsObject;
         
