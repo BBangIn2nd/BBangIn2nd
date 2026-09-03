@@ -9,7 +9,6 @@ namespace Key._01.Scripts.Player {
         private Rigidbody2D _rb;
         private Vector2 _moveDir;
 
-        /// <summary>마지막으로 이동 입력이 들어온 방향입니다.</summary>
         public Vector2 FacingDirection { get; private set; } = Vector2.down;
         public event Action<Vector2> FacingDirectionChanged;
 
@@ -19,14 +18,13 @@ namespace Key._01.Scripts.Player {
 
         public void OnMove(InputValue input) {
             _moveDir = input.Get<Vector2>().normalized;
-
-            // 입력을 뗐을 때에는 마지막으로 바라본 방향을 유지한다.
-            if (_moveDir.sqrMagnitude <= 0f) {
-                return;
-            }
-
+            
             FacingDirection = _moveDir;
             FacingDirectionChanged?.Invoke(FacingDirection);
+        }
+
+        private void FixedUpdate() {
+            _rb.MovePosition(_rb.position + _moveDir * moveSpeed * Time.fixedDeltaTime);
         }
     }
 }
