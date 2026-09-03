@@ -60,12 +60,12 @@ namespace Key._01.Scripts.Player {
             for (int i = 0; i < hitCount; i++) {
                 Collider2D hitCollider = _overlapResults[i];
 
-                IItem item = hitCollider.GetComponent(typeof(IItem)) as IItem;
-                if (item == null) {
+                IInteractable interactable = hitCollider.GetComponent(typeof(IInteractable)) as IInteractable;
+                if (interactable == null) {
                     continue;
                 }
 
-                item.Interact();
+                interactable.Interact();
                 _interactCooltime = interactCoolTime;
                 return;
             }
