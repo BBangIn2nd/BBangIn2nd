@@ -4,29 +4,37 @@ using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
     public class PlayerMovement : MonoBehaviour {
+         public Vector2 FacingDirection { get; private set; } = Vector2.down;
+        public event Action<Vector2> FacingDirectionChanged;
 
-        [SerializeField] private float moveSpeed = 5f;
+        [SerializeField] private float moveSpeed = 3f;
+        [SerializeField] private float runSpeed = 5f;
+        
         private Rigidbody2D _rb;
         private Vector2 _moveDir;
-
-        /// <summary>마지막으로 이동 입력이 들어온 방향입니다.</summary>
-        public Vector2 FacingDirection { get; private set; } = Vector2.down;
-        public event Action<Vector2> FacingDirectionChanged;
+        
+        private bool _isRunning;
 
         private void Awake() {
             _rb = GetComponent<Rigidbody2D>();
         }
 
+        private void OnSprint(InputValue input) {
+            if (input.isPressed)
+                _isRunning = true;
+            else 
+                _isRunning = false;
+        }
+
         public void OnMove(InputValue input) {
             _moveDir = input.Get<Vector2>().normalized;
-
-            // 입력을 뗐을 때에는 마지막으로 바라본 방향을 유지한다.
-            if (_moveDir.sqrMagnitude <= 0f) {
-                return;
-            }
-
+            
             FacingDirection = _moveDir;
             FacingDirectionChanged?.Invoke(FacingDirection);
+        }
+
+        private void FixedUpdate() {
+            _rb.MovePosition(_rb.position + _moveDir * (_isRunning ?  runSpeed : moveSpeed ) * Time.fixedDeltaTime);
         }
     }
 }
