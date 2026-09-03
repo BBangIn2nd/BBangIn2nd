@@ -6,11 +6,17 @@ using UnityEngine.InputSystem;
 namespace Key._01.Scripts.Player {
     public class PlayerInteract : MonoBehaviour {
         [SerializeField] private BoxCollider2D interactionCollider;
-        [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
         [SerializeField] private ContactFilter2D whatIsItem;
+        
+        [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
+        [SerializeField] private float interactCoolTime = 0.5f;
 
         private PlayerMovement _movement;
         private readonly Collider2D[] _overlapResults = new Collider2D[8];
+        
+        private float _interactCooltime = 0.5f;
+        private bool _canInteract = true;
+        
 
         private void Awake() {
             _movement = GetComponent<PlayerMovement>();
@@ -30,8 +36,23 @@ namespace Key._01.Scripts.Player {
             }
         }
 
+        private void Update() {
+            CheckCoolTIme();
+        }
+
+        private void CheckCoolTIme() {
+            if (_interactCooltime <= 0f) {
+                _canInteract = true;
+            }
+            else {
+                _interactCooltime -= Time.deltaTime;
+                _canInteract = false;
+            }
+        }
+
         public void OnInteract(InputValue input) {
-            if (!input.isPressed) {
+            if (!_canInteract) {
+                Debug.Log("Cannot Interact Now");
                 return;
             }
 
@@ -45,6 +66,7 @@ namespace Key._01.Scripts.Player {
                 }
 
                 item.Interact();
+                _interactCooltime = interactCoolTime;
                 return;
             }
         }

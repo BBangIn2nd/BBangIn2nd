@@ -4,16 +4,26 @@ using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
     public class PlayerMovement : MonoBehaviour {
+         public Vector2 FacingDirection { get; private set; } = Vector2.down;
+        public event Action<Vector2> FacingDirectionChanged;
 
-        [SerializeField] private float moveSpeed = 5f;
+        [SerializeField] private float moveSpeed = 3f;
+        [SerializeField] private float runSpeed = 5f;
+        
         private Rigidbody2D _rb;
         private Vector2 _moveDir;
-
-        public Vector2 FacingDirection { get; private set; } = Vector2.down;
-        public event Action<Vector2> FacingDirectionChanged;
+        
+        private bool _isRunning;
 
         private void Awake() {
             _rb = GetComponent<Rigidbody2D>();
+        }
+
+        private void OnSprint(InputValue input) {
+            if (input.isPressed)
+                _isRunning = true;
+            else 
+                _isRunning = false;
         }
 
         public void OnMove(InputValue input) {
@@ -24,7 +34,7 @@ namespace Key._01.Scripts.Player {
         }
 
         private void FixedUpdate() {
-            _rb.MovePosition(_rb.position + _moveDir * moveSpeed * Time.fixedDeltaTime);
+            _rb.MovePosition(_rb.position + _moveDir * (_isRunning ?  runSpeed : moveSpeed ) * Time.fixedDeltaTime);
         }
     }
 }

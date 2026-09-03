@@ -6,6 +6,7 @@ namespace Key._01.Scripts.Item {
         public string itemName;
         public string itemDesc;
 
+        public GameObject prefab;
         public Sprite sprite;
     }
 }
