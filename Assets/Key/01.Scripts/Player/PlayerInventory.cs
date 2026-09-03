@@ -7,7 +7,7 @@ namespace Key._01.Scripts.Player {
         public int MaxInventorySize { get; private set; }= 5;
         public int CurrentInventorySize { get; private set; } = 0;
 
-        public Dictionary<ItemSO, int> inventoryDict { get; private set; }
+        public Dictionary<ItemSO, int> InventoryDict { get; private set; }
 
         public bool AddItem() {
             if (CurrentInventorySize < MaxInventorySize) {
