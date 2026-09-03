@@ -1,5 +1,6 @@
 ﻿using System;
 using Key._01.Scripts.Interface;
+using Key._01.Scripts.Player;
 using UnityEngine;
 
 namespace Key._01.Scripts.MonsterTaxi {
@@ -17,7 +18,7 @@ namespace Key._01.Scripts.MonsterTaxi {
             
         }
 
-        public void Interact() {
+        public void Interact(PlayerInventory inventory) {
             
         }
     }

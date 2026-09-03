@@ -11,7 +11,7 @@ namespace Key._01.Scripts.Player {
         [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
         [SerializeField] private float interactCoolTime = 0.5f;
 
-        private PlayerMovement _movement;
+        private Player _player;
         private readonly Collider2D[] _overlapResults = new Collider2D[8];
         
         private float _interactCooltime = 0.5f;
@@ -19,20 +19,20 @@ namespace Key._01.Scripts.Player {
         
 
         private void Awake() {
-            _movement = GetComponent<PlayerMovement>();
+            _player = GetComponent<Player>();
 
-            SetFacingDirection(_movement != null ? _movement.FacingDirection : Vector2.down);
+            SetFacingDirection(_player.MovementCompo != null ? _player.MovementCompo.FacingDirection : Vector2.down);
         }
 
         private void OnEnable() {
-            if (_movement != null) {
-                _movement.FacingDirectionChanged += SetFacingDirection;
+            if (_player.MovementCompo != null) {
+                _player.MovementCompo.FacingDirectionChanged += SetFacingDirection;
             }
         }
 
         private void OnDisable() {
-            if (_movement != null) {
-                _movement.FacingDirectionChanged -= SetFacingDirection;
+            if (_player.MovementCompo != null) {
+                _player.MovementCompo.FacingDirectionChanged -= SetFacingDirection;
             }
         }
 
@@ -65,7 +65,7 @@ namespace Key._01.Scripts.Player {
                     continue;
                 }
 
-                interactable.Interact();
+                interactable.Interact(_player.InventoryCompo);
                 _interactCooltime = interactCoolTime;
                 return;
             }
