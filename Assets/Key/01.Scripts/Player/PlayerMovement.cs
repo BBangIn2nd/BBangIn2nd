@@ -1,23 +1,40 @@
 ﻿using UnityEngine;
+using System;
+using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
     public class PlayerMovement : MonoBehaviour {
+         public Vector2 FacingDirection { get; private set; } = Vector2.down;
+        public event Action<Vector2> FacingDirectionChanged;
+
+        [SerializeField] private float moveSpeed = 3f;
+        [SerializeField] private float runSpeed = 5f;
         
-        [SerializeField] private float moveSpeed = 5f;
-        private Rigidbody2D rb;
-        private Vector2 movement;
+        private Rigidbody2D _rb;
+        private Vector2 _moveDir;
+        
+        private bool _isRunning;
 
         private void Awake() {
-            rb = GetComponent<Rigidbody2D>();
+            _rb = GetComponent<Rigidbody2D>();
         }
 
-        private void Update() {
-            movement.x = Input.GetAxisRaw("Horizontal");
-            movement.y = Input.GetAxisRaw("Vertical");
+        private void OnSprint(InputValue input) {
+            if (input.isPressed)
+                _isRunning = true;
+            else 
+                _isRunning = false;
+        }
+
+        public void OnMove(InputValue input) {
+            _moveDir = input.Get<Vector2>().normalized;
+            
+            FacingDirection = _moveDir;
+            FacingDirectionChanged?.Invoke(FacingDirection);
         }
 
         private void FixedUpdate() {
-            rb.MovePosition(rb.position + movement * moveSpeed * Time.fixedDeltaTime);
+            _rb.MovePosition(_rb.position + _moveDir * (_isRunning ?  runSpeed : moveSpeed ) * Time.fixedDeltaTime);
         }
     }
 }
