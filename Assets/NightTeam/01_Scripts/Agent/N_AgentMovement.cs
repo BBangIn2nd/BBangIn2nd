@@ -26,5 +26,10 @@ namespace NightTeam._01_Scripts.Agent
         {
             _moveDir = moveDir.normalized;
         }
+
+        public void StopMove()
+        {
+            _moveDir = Vector2.zero;
+        }
     }
 }
