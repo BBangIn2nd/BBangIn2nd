@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Key._01.Scripts.Item;
-using Key._01.Scripts.MiniGame;
 using UnityEngine;
 
 namespace Key._01.Scripts.Player {
@@ -9,6 +7,9 @@ namespace Key._01.Scripts.Player {
         public Dictionary<ItemSO, int> skillLevelDict;
 
         [SerializeField] private ItemListSO itemList;
+        [SerializeField] private int[] exp;
+
+        private int _level = 0;
         
         private void Awake() {
             skillLevelDict = new Dictionary<ItemSO, int>();
@@ -16,6 +17,10 @@ namespace Key._01.Scripts.Player {
             foreach (var data in itemList.list) {
                 skillLevelDict[data] = 0;
             }
+        }
+
+        public void LevelUp() {
+            _level++;
         }
     }
 }

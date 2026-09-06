@@ -1,9 +1,11 @@
-﻿using UnityEngine;
+﻿using Key._01.Scripts.Player;
+using UnityEngine;
 
 namespace Key._01.Scripts.Item {
-    public class TestItem : AbstractItem {
-        public override void Interact() {
-            base.Interact();
+    public class TestInteractable : AbstractInteractable {
+        [SerializeField] private GameObject gamePanel;
+        public override void Interact(PlayerInventory inventory) {
+            base.Interact(inventory);
             Debug.Log($"{itemData.itemName} has been interacted with!");
         }
     }
