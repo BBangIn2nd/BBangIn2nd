@@ -30,6 +30,10 @@ public class GameManager : MonoBehaviour {
 
     private void Update() {
         GameTime += Time.deltaTime;
+        
+        if(GameTime >= maxDayTime && CurrentGameState != GameState.Day) {
+            SetNight();
+        }
     }
 
     public void GameStart() {
@@ -39,12 +43,14 @@ public class GameManager : MonoBehaviour {
     public void SetDay() {
         Date++;
         CurrentGameState = GameState.Day;
+        
         OnDayStart?.Invoke();
     }
 
     public void SetNight() {
         SpawnMonsters();
         CurrentGameState = GameState.Night;
+        
         OnNightStart?.Invoke();
     }
 

@@ -399,7 +399,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1076531121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -631,6 +631,7 @@ GameObject:
   - component: {fileID: 1285659815}
   - component: {fileID: 1285659814}
   - component: {fileID: 1285659816}
+  - component: {fileID: 1285659817}
   m_Layer: 7
   m_Name: Item
   m_TagString: Untagged
@@ -697,13 +698,58 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285659813}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32f920f4467e45348b2b22a0c0482045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.TestItem
   itemData: {fileID: 11400000, guid: b7a333a169ad0724fa92a137b73f681c, type: 2}
   gamePanel: {fileID: 0}
+--- !u!114 &1285659817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285659813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4d5273d11074f4db126ff7f5411eb84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.MonsterTaxi.MonsterTaxi
+  targetPosition: {fileID: 1645497498}
+  data: {fileID: 11400000, guid: f4b1935ab35a1324a8b3f04b2d6dca62, type: 2}
+--- !u!1 &1645497497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1645497498}
+  m_Layer: 0
+  m_Name: SpawnP
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1645497498
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1645497497}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.42837, y: 0.33969, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1666392131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1185,3 +1231,4 @@ SceneRoots:
   - {fileID: 1285659815}
   - {fileID: 1076531124}
   - {fileID: 1998020849}
+  - {fileID: 1645497498}
