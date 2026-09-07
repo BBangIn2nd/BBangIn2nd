@@ -1,4 +1,5 @@
-﻿using Key._01.Scripts.Item;
+﻿using System;
+using Key._01.Scripts.Item;
 using UnityEngine;
 
 namespace Key._01.Scripts.MiniGame {
@@ -11,6 +12,10 @@ namespace Key._01.Scripts.MiniGame {
         protected string Description;
         protected MinigameType MinigameType;
         protected float TimeLimit;
+
+        protected virtual void OnEnable() {
+            Init();
+        }
 
         protected virtual void Init() {
             Prefab = data.prefab;

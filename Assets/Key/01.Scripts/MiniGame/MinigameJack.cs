@@ -10,8 +10,8 @@ namespace Key._01.Scripts.MiniGame {
 
         private PlayerSkillLevel _skillLevel;
 
-        private void OnEnable() {
-            Init();
+        protected override void OnEnable() {
+            base.OnEnable();
         }
 
         protected override void Init() {
