@@ -1,5 +1,4 @@
-﻿using System;
-using Key._01.Scripts.Interface;
+﻿using Key._01.Scripts.Interface;
 using Key._01.Scripts.Player;
 using UnityEngine;
 
@@ -27,6 +26,9 @@ namespace Key._01.Scripts.MonsterTaxi {
             if (inventory.InventoryDict[data.requiredItem] < data.requiredItemCnt) {
                 _player.transform.position = targetPosition.position;
                 inventory.InventoryDict[data.requiredItem] -= data.requiredItemCnt;    
+            }
+            else {
+                Debug.Log("Need More Item");
             }
         }
     }

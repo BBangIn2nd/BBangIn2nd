@@ -53,10 +53,8 @@ namespace Key._01.Scripts.Player {
         }
 
         public void OnInteract(InputValue input) {
-            if (!_canInteract) {
-                Debug.Log("Cannot Interact Now");
+            if (!_canInteract) 
                 return;
-            }
 
             int hitCount = interactionCollider.Overlap(whatIsItem, _overlapResults);
             for (int i = 0; i < hitCount; i++) {
