@@ -334,6 +334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Player.N_MovementModule
   moveSpeed: 10
+  gravity: 0
 --- !u!1 &1434483757
 GameObject:
   m_ObjectHideFlags: 0
