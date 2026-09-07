@@ -40,6 +40,10 @@ public class TopDownCharacterController : MonoBehaviour
    
                GetComponent<Rigidbody2D>().linearVelocity = speed * dir;
    
-               vfxRenderer.SetVector3("ColliderPos", transform.position);
+               Vector3 colliderPos =
+                   vfxRenderer.transform.InverseTransformPoint(transform.position);
+
+               vfxRenderer.SetVector3("ColliderPos", colliderPos);
+
            }
 }
