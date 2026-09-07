@@ -1,4 +1,4 @@
-namespace NightTeam._01_Scripts.System
+namespace NightTeam._03_RealScripts
 {
     public class N_NotifyValue<T>
     {

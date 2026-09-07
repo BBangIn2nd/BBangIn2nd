@@ -1,9 +1,8 @@
 using System;
-using NightTeam._01_Scripts.System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace NightTeam._01_Scripts.CoreLib
+namespace NightTeam._03_RealScripts
 {
     [CreateAssetMenu(fileName = "PlayerInput", menuName = "SO/PlayerInputSO")]
     public class N_PlayerInputSO : ScriptableObject, N_Controls.IPlayerActions
