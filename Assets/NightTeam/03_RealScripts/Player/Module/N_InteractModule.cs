@@ -27,7 +27,7 @@ public class N_InteractModule : MonoBehaviour, N_IModule
 
     private N_IInteractable FindTarget()
     {
-        Ray ray = new Ray(_owner.transform.position, _owner.transform.forward);
+        Ray ray = new Ray(transform.position, transform.forward);
 
         Debug.DrawRay(ray.origin, ray.direction * range, Color.cyan, 0.5f);
         if (Physics.Raycast(ray, out RaycastHit hit, range, interactLayer))
