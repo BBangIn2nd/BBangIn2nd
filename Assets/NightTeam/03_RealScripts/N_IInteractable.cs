@@ -7,6 +7,6 @@ namespace NightTeam._03_RealScripts
     {
         bool CanInteract { get; }
         
-        void Interact(GameObject interactor);
+        void Interact(N_ModuleOwner owner);
     }
 }
