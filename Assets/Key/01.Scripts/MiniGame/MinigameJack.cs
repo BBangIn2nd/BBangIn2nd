@@ -4,7 +4,13 @@ using UnityEngine;
 namespace Key._01.Scripts.MiniGame {
     public class MinigameJack : AbstractMinigame {
         [SerializeField] private float max = 100f;
-        [SerializeField, Min(0)] private float current = 0f;
+        public float current {
+            get { return current; }
+            private set {
+                if (value < 0) value = 0;
+                current = value;
+            }
+        }
         [SerializeField] private float perClick = 5f;
         [SerializeField] private float minusPerFrame = 3f;
 
@@ -12,6 +18,7 @@ namespace Key._01.Scripts.MiniGame {
 
         protected override void OnEnable() {
             base.OnEnable();
+            
         }
 
         protected override void Init() {

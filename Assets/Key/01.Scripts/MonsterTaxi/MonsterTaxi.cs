@@ -25,7 +25,8 @@ namespace Key._01.Scripts.MonsterTaxi {
 
             if (inventory.InventoryDict[data.requiredItem] < data.requiredItemCnt) {
                 _player.transform.position = targetPosition.position;
-                inventory.InventoryDict[data.requiredItem] -= data.requiredItemCnt;    
+                inventory.InventoryDict[data.requiredItem] -= data.requiredItemCnt;
+                Debug.Log("Teleport Success");
             }
             else {
                 Debug.Log("Need More Item");
