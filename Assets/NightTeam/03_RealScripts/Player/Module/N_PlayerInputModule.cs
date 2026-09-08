@@ -10,12 +10,14 @@ namespace NightTeam._03_RealScripts.Player
         private N_MovementModule _movementModule;
         private N_InteractModule _interactModule;
         private N_RenderModule _renderModule;
+        private N_HoldModule _holdModule;
 
         public void Initialize(N_ModuleOwner owner)
         {
             _movementModule = owner.GetModule<N_MovementModule>();
             _interactModule = owner.GetModule<N_InteractModule>();
             _renderModule = owner.GetModule<N_RenderModule>();
+            _holdModule = owner.GetModule<N_HoldModule>();
         }
         
         

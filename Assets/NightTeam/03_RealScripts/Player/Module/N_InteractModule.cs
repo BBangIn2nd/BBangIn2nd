@@ -21,13 +21,13 @@ public class N_InteractModule : MonoBehaviour, N_IModule
         _currentInteractable = FindTarget();
         if (_currentInteractable != null && _currentInteractable.CanInteract)
         {
-            _currentInteractable.Interact(this.gameObject);
+            _currentInteractable.Interact(_owner);
         }
     }
 
     private N_IInteractable FindTarget()
     {
-        Ray ray = new Ray(transform.position, transform.forward);
+        Ray ray = new Ray(_owner.transform.position, _owner.transform.forward);
 
         Debug.DrawRay(ray.origin, ray.direction * range, Color.cyan, 0.5f);
         if (Physics.Raycast(ray, out RaycastHit hit, range, interactLayer))
