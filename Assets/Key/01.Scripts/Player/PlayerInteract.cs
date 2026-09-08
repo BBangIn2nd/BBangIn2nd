@@ -1,6 +1,5 @@
-﻿using UnityEngine;
-
-using Key._01.Scripts.Interface;
+﻿using Key._01.Scripts.Item;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {

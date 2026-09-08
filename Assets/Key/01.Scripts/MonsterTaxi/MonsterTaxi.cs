@@ -1,4 +1,4 @@
-﻿using Key._01.Scripts.Interface;
+﻿using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
 using UnityEngine;
 
