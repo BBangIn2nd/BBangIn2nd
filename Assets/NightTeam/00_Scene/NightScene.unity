@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 25268551}
   - component: {fileID: 25268550}
+  - component: {fileID: 25268552}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -204,12 +205,33 @@ Transform:
   m_GameObject: {fileID: 25268549}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -4.75, y: 0, z: -1.1}
   m_LocalScale: {x: 2, y: 3.99, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1658511842}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &25268552
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25268549}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &41033075
 GameObject:
   m_ObjectHideFlags: 0
@@ -1637,7 +1659,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1012741478}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.28363174, y: -0.37233335, z: 0.1206335, w: 0.87542474}
+  m_LocalRotation: {x: 0.2786114, y: -0.4307769, z: 0.14176856, w: 0.8465865}
   m_LocalPosition: {x: 37.98, y: 25.52, z: -22.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2443,7 +2465,6 @@ GameObject:
   - component: {fileID: 1658511842}
   - component: {fileID: 1658511844}
   - component: {fileID: 1658511843}
-  - component: {fileID: 1658511845}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2509,27 +2530,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 638c1d1aad8f46b58aaf07595cdc7faa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Player.N_Player
---- !u!65 &1658511845
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1658511841}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.2}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1714526001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2648,7 +2648,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1714526001}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2836317, y: -0.37233332, z: 0.12063347, w: 0.8754248}
+  m_LocalRotation: {x: 0.27861136, y: -0.43077686, z: 0.14176852, w: 0.8465865}
   m_LocalPosition: {x: 37.98, y: 25.52, z: -22.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
