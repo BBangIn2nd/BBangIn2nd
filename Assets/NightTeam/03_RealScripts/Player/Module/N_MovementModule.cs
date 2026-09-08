@@ -10,11 +10,17 @@ namespace NightTeam._03_RealScripts.Player
 
         private Vector2 _movement;
 
+        private Vector3 _right;
+        private Vector3 _forward;
+
         private CharacterController _charControl;
         
         public void Initialize(N_ModuleOwner owner)
         {
             _charControl = owner.GetComponent<CharacterController>();    
+            
+            _right = transform.right;
+            _forward = transform.forward;
         }
 
         public void SetMovement(Vector2 movement)
@@ -29,7 +35,7 @@ namespace NightTeam._03_RealScripts.Player
 
         private void Move()
         {
-            Vector3 h = (Vector3.right * _movement.x + Vector3.forward * _movement.y) * moveSpeed;
+            Vector3 h = (_right * _movement.x + _forward * _movement.y) * moveSpeed;
             h.y = gravity;
             
             _charControl.Move(h *  Time.deltaTime);
