@@ -1,0 +1,48 @@
+﻿using NightTeam._03_RealScripts.ModuleSystem;
+using UnityEngine;
+
+namespace NightTeam._03_RealScripts.Player
+{
+    public class N_PlayerInputModule : MonoBehaviour, N_IModule, N_IAfterInitModule
+    {
+        [SerializeField] private N_PlayerInputSO playerInput;
+        
+        private N_MovementModule _movementModule;
+        private N_InteractModule _interactModule;
+        private N_RenderModule _renderModule;
+        private N_HoldModule _holdModule;
+
+        public void Initialize(N_ModuleOwner owner)
+        {
+            _movementModule = owner.GetModule<N_MovementModule>();
+            _interactModule = owner.GetModule<N_InteractModule>();
+            _renderModule = owner.GetModule<N_RenderModule>();
+            _holdModule = owner.GetModule<N_HoldModule>();
+        }
+        
+        
+        public void AfterInit()
+        {
+            playerInput.MoveDir.OnValueChanged += OnHandleMove;
+            playerInput.MoveDir.OnValueChanged += OnHandleChangeForward;
+            playerInput.OnInteractPressed += OnHandleInteract;
+        }
+
+        private void OnHandleChangeForward(Vector2 prev, Vector2 now)
+        {
+            if (Mathf.Approximately(now.y, 0f)) return;
+            
+            _renderModule.ChangeForward(now.y > 0f);
+        }
+
+        private void OnHandleInteract()
+        {
+            _interactModule.StartInteraction();
+        }
+
+        private void OnHandleMove(Vector2 prev, Vector2 now)
+        {
+            _movementModule.SetMovement(now);
+        }
+    }
+}

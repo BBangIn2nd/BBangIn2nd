@@ -29,7 +29,7 @@ namespace NightTeam._03_RealScripts.Player
 
         private void Move()
         {
-            Vector3 h = (transform.right * _movement.x + transform.forward * _movement.y) * moveSpeed;
+            Vector3 h = (Vector3.right * _movement.x + Vector3.forward * _movement.y) * moveSpeed;
             h.y = gravity;
             
             _charControl.Move(h *  Time.deltaTime);
