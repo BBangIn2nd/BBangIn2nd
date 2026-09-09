@@ -1,7 +1,7 @@
 ﻿using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
 
-namespace NightTeam._03_RealScripts.Player
+namespace NightTeam._03_RealScripts.Player.Module
 {
     public class N_MovementModule : MonoBehaviour, N_IModule
     {
@@ -12,6 +12,8 @@ namespace NightTeam._03_RealScripts.Player
 
         private Vector3 _right;
         private Vector3 _forward;
+
+        private bool _isStop;
 
         private CharacterController _charControl;
         
@@ -30,7 +32,15 @@ namespace NightTeam._03_RealScripts.Player
 
         public void MoveUpdate()
         {
+            if (_isStop) return;
+             
             Move();
+        }
+
+        public void StopMove(bool isStop)
+        {
+            _isStop = isStop;
+            _movement = Vector2.zero;
         }
 
         private void Move()
