@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-
-using Key._01.Scripts.Interface;
+﻿using Key._01.Scripts.Item;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
+    [RequireComponent(typeof(PlayerInventory), typeof(PlayerMovement))]
     public class PlayerInteract : MonoBehaviour {
         [SerializeField] private BoxCollider2D interactionCollider;
         [SerializeField] private ContactFilter2D whatIsItem;
@@ -11,49 +11,31 @@ namespace Key._01.Scripts.Player {
         [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
         [SerializeField] private float interactCoolTime = 0.5f;
 
-        private Player _player;
+        private PlayerInventory _inventory;
         private PlayerMovement _movement;
         private readonly Collider2D[] _overlapResults = new Collider2D[8];
         
-        private float _interactCooltime = 0.5f;
-        private bool _canInteract = true;
+        private float _interactCooltime;
+        private bool _canInteract => Time.time >= _interactCooltime;
         
 
         private void Awake() {
-            _player = GetComponent<Player>();
+            _inventory = GetComponent<PlayerInventory>();
             _movement = GetComponent<PlayerMovement>();
 
-            SetFacingDirection(_movement != null ? _movement.FacingDirection : Vector2.down);
         }
 
         private void OnEnable() {
-            if (_movement != null) {
-                _movement.FacingDirectionChanged += SetFacingDirection;
-            }
+            _movement.FacingDirectionChanged += SetFacingDirection;
+            SetFacingDirection(_movement.FacingDirection);
         }
 
         private void OnDisable() {
-            if (_movement != null) {
-                _movement.FacingDirectionChanged -= SetFacingDirection;
-            }
-        }
-
-        private void Update() {
-            CheckCoolTIme();
-        }
-
-        private void CheckCoolTIme() {
-            if (_interactCooltime <= 0f) {
-                _canInteract = true;
-            }
-            else {
-                _interactCooltime -= Time.deltaTime;
-                _canInteract = false;
-            }
+            _movement.FacingDirectionChanged -= SetFacingDirection;
         }
 
         public void OnInteract(InputValue input) {
-            if (!_canInteract) 
+            if (!input.isPressed || !_canInteract)
                 return;
 
             int hitCount = interactionCollider.Overlap(whatIsItem, _overlapResults);
@@ -65,17 +47,13 @@ namespace Key._01.Scripts.Player {
                     continue;
                 }
 
-                interactable.Interact(_player.InventoryCompo);
-                _interactCooltime = interactCoolTime;
+                interactable.Interact(_inventory);
+                _interactCooltime = Time.time + interactCoolTime;
                 return;
             }
         }
 
         private void SetFacingDirection(Vector2 direction) {
-            if (interactionCollider == null || direction.sqrMagnitude <= 0f) {
-                return;
-            }
-
             direction.Normalize();
             Transform colliderTransform = interactionCollider.transform;
             colliderTransform.localPosition = direction * interactionDistance;

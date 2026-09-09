@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using Key._01.Scripts.Item;
 using UnityEngine;
 
@@ -17,29 +17,36 @@ namespace Key._01.Scripts.Player {
             }
         }
 
-        public Dictionary<ItemSO, int> InventoryDict { get; private set; }
+        public IReadOnlyDictionary<ItemSO, int> InventoryDict { get; private set; }
 
+        private readonly Dictionary<ItemSO, int> _inventoryDict = new Dictionary<ItemSO, int>();
         private int _currentMoney;
 
         private void Awake() {
             CurrentMoney = 0;
-            InventoryDict = new Dictionary<ItemSO, int>();
+            InventoryDict = new ReadOnlyDictionary<ItemSO, int>(_inventoryDict);
         }
 
-        public bool AddItem() {
-            if (CurrentInventorySize < MaxInventorySize) {
-                CurrentInventorySize++;
-                return true;
-            }
-            return false;
+        public bool AddItem(ItemSO itemData, int count = 1) {
+            if (count <= 0 || count > MaxInventorySize - CurrentInventorySize) return false;
+
+            _inventoryDict.TryGetValue(itemData, out int currentCount);
+            _inventoryDict[itemData] = currentCount + count;
+            CurrentInventorySize += count;
+            return true;
         }
 
-        public bool UseItem() {
-            if (CurrentInventorySize > 0) {
-                CurrentInventorySize--;
-                return true;
-            }
-            return false;
+        public bool UseItem(ItemSO itemData, int count = 1) {
+            if (count <= 0 || !_inventoryDict.TryGetValue(itemData, out int currentCount)
+                || currentCount < count) return false;
+
+            if (currentCount == count)
+                _inventoryDict.Remove(itemData);
+            else
+                _inventoryDict[itemData] = currentCount - count;
+
+            CurrentInventorySize -= count;
+            return true;
         }
     }
 }

@@ -3,8 +3,9 @@ using System;
 using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
+    [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerMovement : MonoBehaviour {
-         public Vector2 FacingDirection { get; private set; } = Vector2.down;
+        public Vector2 FacingDirection { get; private set; } = Vector2.down;
         public event Action<Vector2> FacingDirectionChanged;
 
         [SerializeField] private float moveSpeed = 3f;
@@ -20,15 +21,14 @@ namespace Key._01.Scripts.Player {
         }
 
         private void OnSprint(InputValue input) {
-            if (input.isPressed)
-                _isRunning = true;
-            else 
-                _isRunning = false;
+            _isRunning = input.isPressed;
         }
 
         public void OnMove(InputValue input) {
             _moveDir = input.Get<Vector2>().normalized;
-            
+
+            if (_moveDir == Vector2.zero || _moveDir == FacingDirection) return;
+
             FacingDirection = _moveDir;
             FacingDirectionChanged?.Invoke(FacingDirection);
         }
