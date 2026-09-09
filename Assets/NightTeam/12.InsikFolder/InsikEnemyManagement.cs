@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,10 +11,10 @@ public class InsikEnemyManagement : MonoBehaviour
     [SerializeField] private Transform[] Waypoints;
     float _speed = 0.5f;
 
+    public Action OnEnmyGone { get;  set; }
 
-    private void Start()
+    private void Awake()
     {
-
         ResetingPlace();
     }
 
@@ -30,8 +31,15 @@ public class InsikEnemyManagement : MonoBehaviour
                 seq.Append(Enemys[0].transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
             }
             Enemys.RemoveAt(0);
+            EnemyGone();
             ResetingPlace();
         }
+    }
+
+    private void EnemyGone()
+    {
+        OnEnmyGone?.Invoke();
+        ResetingPlace();
     }
 
     private void ResetingPlace()
@@ -41,7 +49,7 @@ public class InsikEnemyManagement : MonoBehaviour
 
         for (int i = 0; i < Enemys.Count; i++)
         {
-            seq.Append(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
+            seq.Append(Enemys[i].transform.DOMove(Target[i].position, _speed * UnityEngine.Random.Range(0.1f, 0.4f)).SetEase(Ease.OutSine));
         }
     }
 }
