@@ -1113,9 +1113,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.PoolManager
   pools:
-  - prefab: {fileID: 1404134181}
+  - prefab: {fileID: 6980449110460165543, guid: c1d09d4f7aef27b408635a02d25bf825, type: 3}
     initialSize: 1
-    sceneObjects: []
+    sceneObjects:
+    - {fileID: 1404134181}
 --- !u!1 &1998020846
 GameObject:
   m_ObjectHideFlags: 0

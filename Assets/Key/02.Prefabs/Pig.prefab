@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1110902161609289971}
   - component: {fileID: 6171149119386279090}
   - component: {fileID: 6230348777257385958}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
