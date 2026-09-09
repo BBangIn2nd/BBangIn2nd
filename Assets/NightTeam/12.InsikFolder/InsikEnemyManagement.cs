@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System;
 using System.Collections.Generic;
+using NightTeam._03_RealScripts.Enemy;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,11 +12,11 @@ public class InsikEnemyManagement : MonoBehaviour
     [SerializeField] private Transform[] Waypoints;
     float _speed = 0.5f;
 
-    public Action OnEnmyGone { get;  set; }
+    public event Action OnEnemyGone;
 
     private void Awake()
     {
-        ResetingPlace();
+        SetPlace();
     }
 
     private void Update()
@@ -30,26 +31,40 @@ public class InsikEnemyManagement : MonoBehaviour
             {
                 seq.Append(Enemys[0].transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
             }
+
+            Enemys[0].GetComponent<N_EnemyInteract>().BubbleChatDestroy();
             Enemys.RemoveAt(0);
+            
             EnemyGone();
-            ResetingPlace();
+            ResetPlace();
         }
     }
 
     private void EnemyGone()
     {
-        OnEnmyGone?.Invoke();
-        ResetingPlace();
+        OnEnemyGone?.Invoke();
+        ResetPlace();
     }
 
-    private void ResetingPlace()
+    private void SetPlace()
     {
         Sequence seq = DOTween.Sequence();
         if (Enemys.Count == 0) return;
-
+        
         for (int i = 0; i < Enemys.Count; i++)
         {
-            seq.Append(Enemys[i].transform.DOMove(Target[i].position, _speed * UnityEngine.Random.Range(0.1f, 0.4f)).SetEase(Ease.OutSine));
+            seq.Append(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
+        }
+    }
+    
+    private void ResetPlace()
+    {
+        Sequence seq = DOTween.Sequence();
+        if (Enemys.Count == 0) return;
+        
+        for (int i = 0; i < Enemys.Count; i++)
+        {
+            seq.Join(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
         }
     }
 }
