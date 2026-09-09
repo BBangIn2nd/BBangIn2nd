@@ -3,12 +3,57 @@ using Key._01.Scripts.Animal;
 using UnityEngine;
 
 namespace Key._01.Scripts.Player {
+    [RequireComponent(typeof(PlayerMovement))]
     public class PlayerAttack : MonoBehaviour {
-        [SerializeField] private Vector2 attackRange;
+        [SerializeField] private Vector2 attackRange = Vector2.one;
         [SerializeField] private Transform attackPoint;
+        [SerializeField] private LayerMask targetLayers = ~0;
+        [SerializeField, Min(1)] private int attackDamage = 1;
+
+        private readonly List<Collider2D> _hits = new List<Collider2D>(8);
+        private readonly HashSet<IDamageable> _damagedTargets = new HashSet<IDamageable>();
+        private PlayerMovement _movement;
+        private float _attackDistance;
+
+        private void Awake() {
+            _movement = GetComponent<PlayerMovement>();
+            _attackDistance = Vector2.Distance(transform.position, attackPoint.position);
+        }
+
+        private void OnEnable() {
+            _movement.FacingDirectionChanged += SetFacingDirection;
+            SetFacingDirection(_movement.FacingDirection);
+        }
+
+        private void OnDisable() {
+            _movement.FacingDirectionChanged -= SetFacingDirection;
+        }
+
+        private void SetFacingDirection(Vector2 direction) {
+            attackPoint.position = transform.position + (Vector3)(direction * _attackDistance);
+            attackPoint.rotation = Quaternion.FromToRotation(Vector3.right, direction);
+        }
 
         public void OnAttack() {
+            Debug.Log("OnAttack");
             
+            var filter = new ContactFilter2D {
+                useLayerMask = true,
+                layerMask = targetLayers,
+                useTriggers = true
+            };
+            Physics2D.OverlapBox(attackPoint.position, attackRange,
+                attackPoint.eulerAngles.z, filter, _hits);
+
+            _damagedTargets.Clear();
+            foreach (var hit in _hits) {
+                if (hit == null || hit.transform.IsChildOf(transform)) continue;
+
+                var damageable = hit.GetComponentInParent<IDamageable>();
+                if (damageable != null && _damagedTargets.Add(damageable)) {
+                    damageable.TakeDamage(attackDamage);
+                }
+            }
         }
     }
 }

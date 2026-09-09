@@ -1,34 +1,47 @@
-using Key._01.Scripts.Item;
 using UnityEngine;
 
 namespace Key._01.Scripts.Animal {
     [RequireComponent(typeof(Rigidbody2D))]
     public class Animal : MonoBehaviour, IDamageable {
-        [SerializeField, Min(0f)] private float moveSpeed = 2f;
-        [SerializeField, Min(0f)] private float moveDistance = 5f;
-        [SerializeField, Min(1)] private int maxHealth = 10;
-        [SerializeField, Min(0f)] private float fleeSpeed = 6f;
-        [SerializeField, Min(0.1f)] private float fleeDuration = 3f;
-        [SerializeField, Min(0.1f)] private float wanderInterval = 2f;
-        [SerializeField] private Transform player;
-        [SerializeField] private ItemSO dropItem;
-        [SerializeField, Min(1)] private int dropCount = 1;
+
+        [SerializeField] private AnimalDataSO data;
 
         private Rigidbody2D _rb;
         private int _currentHealth;
         private Vector2 _wanderCenter;
         private Vector2 _wanderTarget;
         private Vector2 _fleeDirection;
+        
         private float _wanderTimer;
         private float _fleeTimer;
         private bool _isDead;
+        private Transform player;
+
+        private SpriteRenderer _sr;
 
         private void Awake() {
+            Init();
+        }
+
+        private void Init() {
             _rb = GetComponent<Rigidbody2D>();
             _rb.gravityScale = 0f;
             _rb.freezeRotation = true;
-            _currentHealth = Mathf.Max(1, maxHealth);
+            _sr = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        private void OnEnable() {
+            _currentHealth = Mathf.Max(1, data.maxHealth);
+            _isDead = false;
+            _fleeTimer = 0f;
+            _fleeDirection = Vector2.zero;
+            _rb.position = transform.position;
+            _rb.linearVelocity = Vector2.zero;
+            _rb.angularVelocity = 0f;
+            _rb.simulated = true;
             _wanderCenter = _rb.position;
+            player = null;
+            _sr.sprite = data.sprite;
             ChooseWanderTarget();
         }
 
@@ -44,9 +57,8 @@ namespace Key._01.Scripts.Animal {
                 }
 
                 _rb.MovePosition(_rb.position + _fleeDirection *
-                    (Mathf.Max(fleeSpeed, moveSpeed + 0.1f) * Time.fixedDeltaTime));
+                    (Mathf.Max(data.fleeSpeed, data.moveSpeed + 0.1f) * Time.fixedDeltaTime));
                 if (_fleeTimer <= 0f) {
-                    // Resume wandering here instead of returning toward the attacker.
                     _wanderCenter = _rb.position;
                     ChooseWanderTarget();
                 }
@@ -56,19 +68,19 @@ namespace Key._01.Scripts.Animal {
             _wanderTimer -= Time.fixedDeltaTime;
             if (_wanderTimer <= 0f) ChooseWanderTarget();
             _rb.MovePosition(Vector2.MoveTowards(_rb.position, _wanderTarget,
-                moveSpeed * Time.fixedDeltaTime));
+                data.moveSpeed * Time.fixedDeltaTime));
         }
 
         private void ChooseWanderTarget() {
-            _wanderTarget = _wanderCenter + Random.insideUnitCircle * moveDistance;
-            _wanderTimer = Mathf.Max(0.1f, wanderInterval);
+            _wanderTarget = _wanderCenter + Random.insideUnitCircle * data.moveDistance;
+            _wanderTimer = Mathf.Max(0.1f, data.wanderInterval);
         }
 
         public void TakeDamage(int damage) {
             TakeDamage(damage, null);
+            Debug.Log($"{_currentHealth}");
         }
 
-        // Pass the attacker when available so fleeing also works with multiple players.
         public void TakeDamage(int damage, Transform attacker) {
             if (_isDead || damage <= 0) return;
 
@@ -88,22 +100,21 @@ namespace Key._01.Scripts.Animal {
                 ? _rb.position - (Vector2)player.position
                 : Random.insideUnitCircle;
             _fleeDirection = away.sqrMagnitude > 0.001f ? away.normalized : Vector2.right;
-            _fleeTimer = Mathf.Max(0.1f, fleeDuration);
+            _fleeTimer = Mathf.Max(0.1f, data.fleeDuration);
         }
 
         private void Die() {
-            // Destroy is deferred, so reject further hits before spawning drops.
             _isDead = true;
             _rb.linearVelocity = Vector2.zero;
             _rb.simulated = false;
-            if (dropItem != null && dropItem.prefab != null) {
-                for (int i = 0; i < dropCount; i++) {
+            if (data.dropItem != null && data.dropItem.prefab != null) {
+                for (int i = 0; i < data.dropCount; i++) {
                     Vector2 offset = Random.insideUnitCircle * 0.3f;
-                    Instantiate(dropItem.prefab, transform.position + (Vector3)offset,
-                        Quaternion.identity);
+                    PoolManager.Instance.Spawn(data.dropItem.prefab, transform.position + 
+                        (Vector3)offset, Quaternion.identity);
                 }
             }
-            Destroy(gameObject);
+            PoolManager.Instance.Return(gameObject);
         }
     }
 }

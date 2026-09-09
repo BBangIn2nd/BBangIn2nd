@@ -1,5 +1,9 @@
 ﻿
+using UnityEngine;
+
 namespace Key._01.Scripts.Player {
+    [RequireComponent(typeof(PlayerInteract), typeof(PlayerMovement), typeof(PlayerInventory))]
+    [RequireComponent(typeof(PlayerSkillLevel), typeof(PlayerAttack))]
     public class Player : UnityEngine.MonoBehaviour {
         public PlayerInteract InteractCompo { get; private set; }
         public PlayerMovement MovementCompo { get; private set; }
