@@ -10,6 +10,8 @@ public class N_InteractModule : MonoBehaviour, N_IModule
         
     private N_IInteractable _currentInteractable;
     private N_ModuleOwner _owner;
+    
+    private bool _isStop;
         
     public void Initialize(N_ModuleOwner owner)
     {
@@ -18,11 +20,18 @@ public class N_InteractModule : MonoBehaviour, N_IModule
 
     public void StartInteraction()
     {
+        if (_isStop) return;
+        
         _currentInteractable = FindTarget();
         if (_currentInteractable != null && _currentInteractable.CanInteract)
         {
             _currentInteractable.Interact(_owner);
         }
+    }
+
+    public void StopInteract(bool isStop)
+    {
+        _isStop = isStop;
     }
 
     private N_IInteractable FindTarget()
