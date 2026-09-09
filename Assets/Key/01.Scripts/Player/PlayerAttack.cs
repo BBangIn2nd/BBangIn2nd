@@ -1,4 +1,5 @@
-﻿using Key._01.Scripts.Animal;
+﻿using System.Collections.Generic;
+using Key._01.Scripts.Animal;
 using UnityEngine;
 
 namespace Key._01.Scripts.Player {
@@ -9,13 +10,5 @@ namespace Key._01.Scripts.Player {
         public void OnAttack() {
             
         }
-
-        /*private IDamageable CheckAttackRange() {
-            Collider2D[] cols = Physics2D.OverlapBoxAll(attackPoint.position, attackRange, 0);
-
-            foreach (var col in cols) {
-                col.TryGetComponent(out IDamageable _)
-            }
-        }*/
     }
 }
