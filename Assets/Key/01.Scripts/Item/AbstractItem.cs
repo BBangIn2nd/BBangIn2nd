@@ -7,7 +7,7 @@ namespace Key._01.Scripts.Item {
         public virtual void Interact(PlayerInventory inventory) {
             if (!gameObject.activeInHierarchy) return;
             if (inventory.AddItem(itemData)) {
-                //PoolManager.Instance.Return(gameObject);
+                //뭔가를써야함
             }
         }
     }

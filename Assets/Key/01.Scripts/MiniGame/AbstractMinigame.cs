@@ -1,5 +1,4 @@
-﻿using System;
-using Key._01.Scripts.Item;
+﻿using Key._01.Scripts.Item;
 using UnityEngine;
 
 namespace Key._01.Scripts.MiniGame {

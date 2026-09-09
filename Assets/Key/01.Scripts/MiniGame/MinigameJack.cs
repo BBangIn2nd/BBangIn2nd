@@ -16,23 +16,17 @@ namespace Key._01.Scripts.MiniGame {
 
         private PlayerSkillLevel _skillLevel;
 
-        private float _current; 
-        
-        protected override void OnEnable() {
-            base.OnEnable();
-        }
-
-        protected override void Init() {
-            base.Init();
-        }
+        private float _current;
+        private bool _canInteract;
         
         private void Update() {
             current -= minusPerFrame * Time.deltaTime;
         }
 
         public void OnSpace() {
+            if(!_canInteract) return;
+            
             current += perClick;
-
             if (current >= max) {
                 Debug.Log("Clear!");
                 gameObject.SetActive(false);
