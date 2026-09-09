@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ namespace NightTeam._12.InsikFolder
         [SerializeField] private Transform spawnPoint;
         
         private InsikEnemyManagement _management;
+        
+        private float creatTime = 0;
 
         private void Awake()
         {
@@ -25,13 +28,23 @@ namespace NightTeam._12.InsikFolder
 
         public void Ins()
         {
-            GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
-            _management.Enemys.Add(newEnemy);
+            StartCoroutine(InstanceWait());
+            
         }
 
         private void OnDisable()
         {
             _management.OnEnemyGone -= Ins;
+        }
+
+        IEnumerator InstanceWait()
+        {
+            creatTime = Random.Range(1f, 10f);
+            yield return new WaitForSeconds(creatTime);
+            GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
+            _management.Enemys.Add(newEnemy);
+            _management.ResetPlace();
+            creatTime = 0;
         }
     }
 }

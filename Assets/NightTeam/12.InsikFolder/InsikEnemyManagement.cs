@@ -57,7 +57,7 @@ public class InsikEnemyManagement : MonoBehaviour
         }
     }
     
-    private void ResetPlace()
+    public void ResetPlace()
     {
         Sequence seq = DOTween.Sequence();
         if (Enemys.Count == 0) return;
