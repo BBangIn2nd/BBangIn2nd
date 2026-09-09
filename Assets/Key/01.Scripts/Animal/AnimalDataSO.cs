@@ -14,6 +14,5 @@ namespace Key._01.Scripts.Animal {
 
         public ItemSO dropItem;
         public Sprite sprite;
-
     }
 }

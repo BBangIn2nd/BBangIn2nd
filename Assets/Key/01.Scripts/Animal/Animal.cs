@@ -12,36 +12,38 @@ namespace Key._01.Scripts.Animal {
         private Vector2 _wanderTarget;
         private Vector2 _fleeDirection;
         
-        private float _wanderTimer;
-        private float _fleeTimer;
+        private float _wanderTimer, _fleeTimer;
         private bool _isDead;
-        private Transform player;
 
+        private BoxCollider2D spawnRange;
+        private Transform player;
         private SpriteRenderer _sr;
 
         private void Awake() {
-            Init();
-        }
-
-        private void Init() {
             _rb = GetComponent<Rigidbody2D>();
             _rb.gravityScale = 0f;
             _rb.freezeRotation = true;
             _sr = GetComponentInChildren<SpriteRenderer>();
+            _sr.sprite = data.sprite;
+            _rb.position = transform.position;
         }
 
-        private void OnEnable() {
+        private void Init() {
             _currentHealth = Mathf.Max(1, data.maxHealth);
             _isDead = false;
             _fleeTimer = 0f;
             _fleeDirection = Vector2.zero;
-            _rb.position = transform.position;
+            
             _rb.linearVelocity = Vector2.zero;
             _rb.angularVelocity = 0f;
+            
             _rb.simulated = true;
             _wanderCenter = _rb.position;
             player = null;
-            _sr.sprite = data.sprite;
+        }
+
+        private void OnEnable() {
+            Init();
             ChooseWanderTarget();
         }
 
@@ -110,8 +112,8 @@ namespace Key._01.Scripts.Animal {
             if (data.dropItem != null && data.dropItem.prefab != null) {
                 for (int i = 0; i < data.dropCount; i++) {
                     Vector2 offset = Random.insideUnitCircle * 0.3f;
-                    PoolManager.Instance.Spawn(data.dropItem.prefab, transform.position + 
-                        (Vector3)offset, Quaternion.identity);
+                    PoolManager.Instance.Spawn(data.dropItem.prefab, 
+                        transform.position + (Vector3)offset);
                 }
             }
             PoolManager.Instance.Return(gameObject);

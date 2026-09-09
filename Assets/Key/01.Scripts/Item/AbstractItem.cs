@@ -7,7 +7,8 @@ namespace Key._01.Scripts.Item {
         public virtual void Interact(PlayerInventory inventory) {
             if (!gameObject.activeInHierarchy) return;
             if (inventory.AddItem(itemData)) {
-                PoolManager.Instance.Return(gameObject);
+                //PoolManager.Instance.Return(gameObject);
+                itemData.prefab.GetComponent<IInteractable>().Interact(inventory);
             }
         }
     }

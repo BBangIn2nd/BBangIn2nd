@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Key._01.Scripts {
     [DefaultExecutionOrder(-100)]
@@ -15,15 +16,17 @@ namespace Key._01.Scripts {
         public static PoolManager Instance { get; private set; }
 
         [SerializeField] private PoolEntry[] pools = Array.Empty<PoolEntry>();
-
+        [SerializeField] private BoxCollider2D spawnRange;
         private readonly Dictionary<GameObject, Queue<GameObject>> _pools = new Dictionary<GameObject, Queue<GameObject>>();
         private readonly Dictionary<GameObject, GameObject> _prefabs = new Dictionary<GameObject, GameObject>();
         private readonly HashSet<GameObject> _activeObjects = new HashSet<GameObject>();
+        
         private Transform _poolRoot;
+        
 
         private void Awake() {
             if (Instance != null && Instance != this) {
-                Destroy(this.gameObject);
+                Destroy(gameObject);
                 return;
             }
 
@@ -33,9 +36,6 @@ namespace Key._01.Scripts {
             _poolRoot.gameObject.SetActive(false);
 
             foreach (var pool in pools) {
-                if (pool.prefab == null)
-                    throw new InvalidOperationException("Pool prefab must be assigned.");
-
                 GetPool(pool.prefab);
                 foreach (var instance in pool.sceneObjects) {
                     Register(pool.prefab, instance);
@@ -60,6 +60,7 @@ namespace Key._01.Scripts {
             GameObject instance = Instantiate(prefab, _poolRoot);
             instance.SetActive(false);
             _prefabs.Add(instance, prefab);
+            
             return instance;
         }
 
@@ -71,11 +72,6 @@ namespace Key._01.Scripts {
         }
 
         public void Register(GameObject prefab, GameObject instance) {
-            if (instance == null)
-                throw new ArgumentNullException(nameof(instance));
-            if (_prefabs.ContainsKey(instance))
-                throw new InvalidOperationException("Object is already registered with a pool.");
-
             var pool = GetPool(prefab);
             _prefabs.Add(instance, prefab);
             if (instance.activeSelf) {
@@ -86,7 +82,7 @@ namespace Key._01.Scripts {
             }
         }
 
-        public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation) {
+        public GameObject Spawn(GameObject prefab, Vector3 position) {
             var pool = GetPool(prefab);
             GameObject instance = null;
             while (pool.Count > 0 && instance == null) {
@@ -96,16 +92,40 @@ namespace Key._01.Scripts {
             if (instance == null) instance = Create(prefab);
 
             instance.transform.SetParent(transform, false);
-            instance.transform.SetPositionAndRotation(position, rotation);
+            instance.transform.SetPositionAndRotation(position, Quaternion.identity);
             instance.transform.localScale = prefab.transform.localScale;
             _activeObjects.Add(instance);
             instance.SetActive(true);
+            
             return instance;
         }
 
+        public GameObject RandomSpawn(GameObject prefab) {
+            var pool = GetPool(prefab);
+            GameObject instance = null;
+            while (pool.Count > 0 && instance == null) {
+                instance = pool.Dequeue();
+                if (instance == null) _prefabs.Remove(instance);
+            }
+            if (instance == null) instance = Create(prefab);
+
+            instance.transform.SetParent(transform, false);
+            
+            float posX = Random.Range(spawnRange.bounds.min.x, spawnRange.bounds.max.x);
+            float posY = Random.Range(spawnRange.bounds.min.x, spawnRange.bounds.max.x);
+            transform.position = new Vector3(posX, posY);
+            
+            instance.transform.localScale = prefab.transform.localScale;
+            _activeObjects.Add(instance);
+            instance.SetActive(true);
+            
+            return instance;
+        }
+        
+        
         public void Return(GameObject instance) {
             if (!_prefabs.TryGetValue(instance, out var prefab))
-                throw new InvalidOperationException("Spawn or register the object with PoolManager before returning it.");
+                throw new InvalidOperationException("풀에 등록이 안 되어잇음.");
             if (!_activeObjects.Remove(instance)) return;
 
             instance.SetActive(false);
