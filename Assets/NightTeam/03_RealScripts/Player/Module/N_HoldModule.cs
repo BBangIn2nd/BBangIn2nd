@@ -16,9 +16,11 @@ public class N_HoldModule : MonoBehaviour, N_IModule
     }
 
     // 테스트 용도
-    public void HoldItem()
+    public void HoldItem(GameObject item)
     {
-        CurrentHoldingObject = Instantiate(testObject, transform);
+        if (CurrentHoldingObject != null) return;
+        
+        CurrentHoldingObject = Instantiate(item, transform);
         CurrentHoldingObject.transform.localScale = Vector3.one;
         //StartCoroutine(HoldItemCoroutine());
     }
