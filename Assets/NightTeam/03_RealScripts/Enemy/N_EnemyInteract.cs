@@ -33,7 +33,7 @@ namespace NightTeam._03_RealScripts.Enemy
             _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat();
         }
 
-        private void OnDestroy()
+        public void BubbleChatDestroy()
         {
             Destroy(_bubbleChatObj);
         }

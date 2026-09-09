@@ -1,30 +1,37 @@
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
-public class EnemyCreator : MonoBehaviour
+namespace NightTeam._12.InsikFolder
 {
-    [SerializeField] private GameObject Enemy;
-    [SerializeField] private InsikEnemyManagement management;
-
-    private void Awake()
+    [RequireComponent(typeof(InsikEnemyManagement))]
+    public class EnemyCreator : MonoBehaviour
     {
-       management = GetComponent<InsikEnemyManagement>();
-    }
+        [SerializeField] private GameObject enemyPrefab;
+        [SerializeField] private Transform spawnPoint;
+        
+        private InsikEnemyManagement _management;
 
-    private void OnEnable()
-    {
-        if (management == null) return;
+        private void Awake()
+        {
+            _management = GetComponent<InsikEnemyManagement>();
+        }
 
-        management.OnEnmyGone += Ins;
-    }
+        private void OnEnable()
+        {
+            if (_management == null) return;
 
-    public void Ins()
-    {
-       GameObject newEnemy = Instantiate(Enemy, transform.position, Quaternion.identity);
-        management.Enemys.Add(newEnemy);
-    }
+            _management.OnEnemyGone += Ins;
+        }
 
-    private void OnDisable()
-    {
-        management.OnEnmyGone -= Ins;
+        public void Ins()
+        {
+            GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
+            _management.Enemys.Add(newEnemy);
+        }
+
+        private void OnDisable()
+        {
+            _management.OnEnemyGone -= Ins;
+        }
     }
 }
