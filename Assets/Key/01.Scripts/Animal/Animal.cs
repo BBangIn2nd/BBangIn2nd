@@ -137,8 +137,6 @@ namespace Key._01.Scripts.Animal {
             ChooseWanderTarget();
         }
 
-
-
         private void ChooseWanderTarget() {
             _wanderTarget = _wanderCenter + Random.insideUnitCircle * data.moveDistance;
             _wanderTimer = Mathf.Max(0.1f, data.wanderInterval);

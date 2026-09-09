@@ -15209,11 +15209,11 @@ MonoBehaviour:
   pools:
   - prefab: {fileID: 6980449110460165543, guid: c1d09d4f7aef27b408635a02d25bf825, type: 3}
     initialSize: 1
-    sceneObjects:
-    - {fileID: 0}
+    sceneObjects: []
   - prefab: {fileID: 1002569111}
     initialSize: 1
-    sceneObjects: []
+    sceneObjects:
+    - {fileID: 1002569111}
   spawnRange: {fileID: 24740573}
 --- !u!1 &1991505291
 GameObject:
@@ -15497,8 +15497,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 961746787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &2118767232
-BoxCollider2D:
+--- !u!58 &2118767232
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -15527,22 +15527,12 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.13228014}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.75, y: 0.7645603}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0, y: -0.06610757}
+  m_Radius: 0.5661076
 --- !u!212 &2118767233
 SpriteRenderer:
   serializedVersion: 2
@@ -15803,7 +15793,7 @@ SceneRoots:
   - {fileID: 1645497498}
   - {fileID: 780961459}
   - {fileID: 4674235951892363023}
-  - {fileID: 1998020849}
   - {fileID: 1900441632}
   - {fileID: 1837702319}
   - {fileID: 902976673}
+  - {fileID: 1998020849}

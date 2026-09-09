@@ -20,7 +20,7 @@ namespace Key._01.Scripts.Player {
         public IReadOnlyDictionary<ItemSO, int> InventoryDict { get; private set; }
 
         private readonly Dictionary<ItemSO, int> _inventoryDict = new Dictionary<ItemSO, int>();
-        private int _currentMoney;
+        private int _currentMoney = 1000;
 
         private void Awake() {
             CurrentMoney = 0;
