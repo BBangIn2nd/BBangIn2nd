@@ -10,10 +10,10 @@ namespace Key._01.Scripts.Player {
 
         [SerializeField] private float moveSpeed = 3f;
         [SerializeField] private float runSpeed = 5f;
-        
+
         private Rigidbody2D _rb;
         private Vector2 _moveDir;
-        
+
         private bool _isRunning;
 
         private void Awake() {
@@ -34,7 +34,8 @@ namespace Key._01.Scripts.Player {
         }
 
         private void FixedUpdate() {
-            _rb.MovePosition(_rb.position + _moveDir * (_isRunning ?  runSpeed : moveSpeed ) * Time.fixedDeltaTime);
+            Vector2 isoDir = new Vector2(_moveDir.x + _moveDir.y, (_moveDir.y - _moveDir.x) * 0.5f);
+            _rb.MovePosition(_rb.position + isoDir * (_isRunning ? runSpeed : moveSpeed) * Time.fixedDeltaTime);
         }
     }
 }

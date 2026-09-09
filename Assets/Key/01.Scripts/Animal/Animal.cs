@@ -57,9 +57,11 @@ namespace Key._01.Scripts.Animal {
                     if (away.sqrMagnitude > 0.001f)
                         _fleeDirection = away.normalized;
                 }
+                Vector2 isoFleeDir = new Vector2(_fleeDirection.x + _fleeDirection.y,
+                    (_fleeDirection.y - _fleeDirection.x) * 0.5f);
+                _rb.MovePosition(_rb.position +
+                                 isoFleeDir * (Mathf.Max(data.fleeSpeed, data.moveSpeed + 0.1f) * Time.fixedDeltaTime));
 
-                _rb.MovePosition(_rb.position + _fleeDirection *
-                    (Mathf.Max(data.fleeSpeed, data.moveSpeed + 0.1f) * Time.fixedDeltaTime));
                 if (_fleeTimer <= 0f) {
                     _wanderCenter = _rb.position;
                     ChooseWanderTarget();
@@ -69,8 +71,10 @@ namespace Key._01.Scripts.Animal {
 
             _wanderTimer -= Time.fixedDeltaTime;
             if (_wanderTimer <= 0f) ChooseWanderTarget();
-            _rb.MovePosition(Vector2.MoveTowards(_rb.position, _wanderTarget,
-                data.moveSpeed * Time.fixedDeltaTime));
+
+            Vector2 wanderDir = (_wanderTarget - _rb.position).normalized;
+            Vector2 isoWanderDir = new Vector2(wanderDir.x + wanderDir.y, (wanderDir.y - wanderDir.x) * 0.5f);
+            _rb.MovePosition(_rb.position + isoWanderDir * (data.moveSpeed * Time.fixedDeltaTime));
         }
 
         private void ChooseWanderTarget() {
