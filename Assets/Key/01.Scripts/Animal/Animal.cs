@@ -146,7 +146,6 @@ namespace Key._01.Scripts.Animal {
 
         public void TakeDamage(int damage) {
             TakeDamage(damage, null);
-            Debug.Log($"{_currentHealth}");
         }
     }
 }
