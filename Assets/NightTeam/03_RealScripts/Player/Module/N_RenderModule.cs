@@ -1,7 +1,7 @@
 using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
 
-namespace NightTeam._03_RealScripts.Player
+namespace NightTeam._03_RealScripts.Player.Module
 {
     public class N_RenderModule : MonoBehaviour, N_IModule
     {

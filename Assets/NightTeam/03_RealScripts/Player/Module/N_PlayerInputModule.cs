@@ -1,4 +1,5 @@
 ﻿using NightTeam._03_RealScripts.ModuleSystem;
+using NightTeam._03_RealScripts.Player.Module;
 using UnityEngine;
 
 namespace NightTeam._03_RealScripts.Player

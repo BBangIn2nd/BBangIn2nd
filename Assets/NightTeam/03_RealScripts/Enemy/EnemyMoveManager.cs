@@ -14,7 +14,6 @@ public class EnemyMoveManager : MonoBehaviour
 
     private void Start()
     {
-
         Sequence seq = DOTween.Sequence();
 
         if (Enemys.Count == 0) return;
