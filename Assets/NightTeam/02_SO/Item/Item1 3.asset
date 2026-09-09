@@ -15,5 +15,5 @@ MonoBehaviour:
   itemID: 3
   itemName: sdf
   itemDesc: dsf
-  prefab: {fileID: 0}
+  prefab: {fileID: 776393419981343466, guid: 91d9478cd52812b4abf600eddfb81427, type: 3}
   sprite: {fileID: 0}

@@ -21,7 +21,7 @@ public class N_HoldModule : MonoBehaviour, N_IModule
         if (CurrentHoldingObject != null) return;
         
         CurrentHoldingObject = Instantiate(item, transform);
-        CurrentHoldingObject.transform.localScale = Vector3.one;
+        //CurrentHoldingObject.transform.localScale = Vector3.one;
         //StartCoroutine(HoldItemCoroutine());
     }
 
