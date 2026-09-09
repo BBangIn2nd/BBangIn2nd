@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using DG.Tweening;
+using NightTeam._03_RealScripts.Enemy.BubbleChat;
 using NightTeam._03_RealScripts.ModuleSystem;
 using TMPro;
 using UnityEngine;
@@ -11,27 +13,29 @@ namespace NightTeam._03_RealScripts.Enemy
 
         public bool CanInteract { get; private set; } = true; 
 
-        private string[] testText = {"저는 빵인입니다.", "저는 임태헌입니다.", "저는 류한담입니다.", "저는 조원영입니다."};
 
-        [SerializeField] private GameObject bubbleChat;
-        [SerializeField] private float duration;
+        [SerializeField] private GameObject bubbleChatPrefab;
+
+        private GameObject _bubbleChatObj;
         
         
         public void Interact(N_ModuleOwner owner)
         {
-            StartCoroutine(Test(testText[Random.Range(0, testText.Length)], duration));
+            Test();
         }
 
-        private IEnumerator Test(string s, float duration)
+        private void Test()
         {
-            GameObject go = Instantiate(bubbleChat, transform.position + new Vector3(0f, 5f, 0f), Quaternion.identity);
-            
             CanInteract = false;
             
-            yield return new WaitForSeconds(duration);
+            _bubbleChatObj = Instantiate(bubbleChatPrefab, transform.position + new Vector3(0f, 5f, 0f), Quaternion.identity);
             
-            // Destroy(go);
-            // CanInteract = true;
+            _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat();
+        }
+
+        private void OnDestroy()
+        {
+            Destroy(_bubbleChatObj);
         }
     }
 }

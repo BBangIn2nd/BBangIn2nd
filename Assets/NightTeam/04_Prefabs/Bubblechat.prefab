@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2717115074413020434}
+  - component: {fileID: 6675046086226725603}
   m_Layer: 0
   m_Name: Bubblechat
   m_TagString: Untagged
@@ -33,6 +34,18 @@ Transform:
   - {fileID: 2279805631100502592}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6675046086226725603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418445034531849761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a20a5716ae9da554e8a217dcb4b0f0d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.BubbleChat.N_BubbleChat
 --- !u!1 &4708788903060532619
 GameObject:
   m_ObjectHideFlags: 0
@@ -115,7 +128,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -230,7 +243,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC74C\uC2DD\uC744\n\uBA39\uACE0 \uC2F6\uC5B4\uC694."
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 16fbdd2d34df0b84082e97232f65125c, type: 2}
   m_sharedMaterial: {fileID: 5139910345900746469, guid: 16fbdd2d34df0b84082e97232f65125c, type: 2}
