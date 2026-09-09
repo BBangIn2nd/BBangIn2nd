@@ -1,28 +1,23 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using Key._01.Scripts.Item;
 using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace NightTeam._03_RealScripts.InteractObject
+namespace NightTeam._03_RealScripts.InteractObject.FoodBox
 {
     public class N_FoodBox : MonoBehaviour, N_IInteractable
     {
-        [SerializeField] private GameObject itemPrefab;
+        [SerializeField] private List<ItemSO> itemList;
         
-        [SerializeField] private GameObject panel;
-
-        private void Start()
-        {
-            panel.SetActive(false);  
-        }
+        public event Action<List<ItemSO>> OnInteract;
 
         public bool CanInteract { get; private set; } = true;
+        
         public void Interact(N_ModuleOwner owner)
         {
-            panel.SetActive(true);  
-            
-            owner.GetModule<N_HoldModule>().HoldItem(itemPrefab);
+            OnInteract?.Invoke(itemList);
             StartCoroutine(CanInteractCoroutine());
         }
 
