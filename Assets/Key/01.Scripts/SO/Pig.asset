@@ -15,10 +15,9 @@ MonoBehaviour:
   moveSpeed: 1.5
   moveDistance: 5
   maxHealth: 100
-  fleeSpeed: 7
-  fleeDuration: 1.5
+  fleeSpeed: 4
+  fleeDuration: 1
   wanderInterval: 2
   dropCount: 1
   dropItem: {fileID: 11400000, guid: b7a333a169ad0724fa92a137b73f681c, type: 2}
   sprite: {fileID: 21300114, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
-  spawnRange: {fileID: 0}
