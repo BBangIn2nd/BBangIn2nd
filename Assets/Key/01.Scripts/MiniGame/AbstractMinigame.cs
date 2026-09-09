@@ -19,7 +19,6 @@ namespace Key._01.Scripts.MiniGame {
 
         protected virtual void Init() {
             Prefab = data.prefab;
-            OwnerItem = data.ownerItem;
             GameName = data.gameName;
             Description = data.description;
             MinigameType = data.minigameType;

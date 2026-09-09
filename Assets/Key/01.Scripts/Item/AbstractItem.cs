@@ -8,7 +8,6 @@ namespace Key._01.Scripts.Item {
             if (!gameObject.activeInHierarchy) return;
             if (inventory.AddItem(itemData)) {
                 //PoolManager.Instance.Return(gameObject);
-                itemData.prefab.GetComponent<IInteractable>().Interact(inventory);
             }
         }
     }
