@@ -1472,7 +1472,8 @@ GameObject:
   - component: {fileID: 975639851}
   - component: {fileID: 975639850}
   - component: {fileID: 975639849}
-  m_Layer: 0
+  - component: {fileID: 975639852}
+  m_Layer: 7
   m_Name: Enemy (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1488,7 +1489,7 @@ Transform:
   m_GameObject: {fileID: 975639847}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -1.68522, z: 33.12}
+  m_LocalPosition: {x: 10.65847, y: -2.05, z: 33.12}
   m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1572,6 +1573,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 975639847}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &975639852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975639847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f421c8e90b7256a4db2d7d8089d72712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
+  bubbleChat: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  duration: 0.2
 --- !u!1 &1012741478
 GameObject:
   m_ObjectHideFlags: 0
@@ -1928,7 +1943,8 @@ GameObject:
   - component: {fileID: 1258340308}
   - component: {fileID: 1258340307}
   - component: {fileID: 1258340306}
-  m_Layer: 0
+  - component: {fileID: 1258340309}
+  m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1944,7 +1960,7 @@ Transform:
   m_GameObject: {fileID: 1258340304}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -1.68522, z: 26.0611}
+  m_LocalPosition: {x: 10.65847, y: -2.05, z: 26.0611}
   m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2028,6 +2044,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1258340304}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1258340309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258340304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f421c8e90b7256a4db2d7d8089d72712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
+  bubbleChat: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  duration: 0.2
 --- !u!1 &1336500113
 GameObject:
   m_ObjectHideFlags: 0
@@ -2277,7 +2307,7 @@ Transform:
   m_GameObject: {fileID: 1480551699}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: 0, z: 15.34}
+  m_LocalPosition: {x: 12.5, y: -1.97, z: 15.34}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2681,7 +2711,7 @@ Transform:
   m_GameObject: {fileID: 1752620949}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.82, z: 0}
+  m_LocalPosition: {x: 0, y: -1.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2715,7 +2745,8 @@ GameObject:
   - component: {fileID: 1753807243}
   - component: {fileID: 1753807242}
   - component: {fileID: 1753807241}
-  m_Layer: 0
+  - component: {fileID: 1753807244}
+  m_Layer: 7
   m_Name: Enemy (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2731,7 +2762,7 @@ Transform:
   m_GameObject: {fileID: 1753807239}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -1.68522, z: 36.35}
+  m_LocalPosition: {x: 10.65847, y: -2.05, z: 36.35}
   m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2815,6 +2846,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1753807239}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1753807244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753807239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f421c8e90b7256a4db2d7d8089d72712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
+  bubbleChat: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  duration: 0.2
 --- !u!1 &1779867964
 GameObject:
   m_ObjectHideFlags: 0
@@ -2840,7 +2885,7 @@ Transform:
   m_GameObject: {fileID: 1779867964}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: 0, z: 5.75}
+  m_LocalPosition: {x: 12.5, y: -1.97, z: 5.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2903,7 +2948,8 @@ GameObject:
   - component: {fileID: 1837851824}
   - component: {fileID: 1837851823}
   - component: {fileID: 1837851822}
-  m_Layer: 0
+  - component: {fileID: 1837851825}
+  m_Layer: 7
   m_Name: Enemy (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2919,7 +2965,7 @@ Transform:
   m_GameObject: {fileID: 1837851820}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -1.68522, z: 29.27}
+  m_LocalPosition: {x: 10.65847, y: -2.05, z: 29.27}
   m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3003,6 +3049,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1837851820}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1837851825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837851820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f421c8e90b7256a4db2d7d8089d72712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
+  bubbleChat: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  duration: 0.2
 --- !u!1 &1863820989
 GameObject:
   m_ObjectHideFlags: 0
@@ -3177,7 +3237,7 @@ Transform:
   m_GameObject: {fileID: 1977110194}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: 0, z: 8.51}
+  m_LocalPosition: {x: 12.5, y: -1.97, z: 8.51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3242,7 +3302,7 @@ Transform:
   m_GameObject: {fileID: 2002056018}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: 0, z: 11.9}
+  m_LocalPosition: {x: 12.5, y: -1.97, z: 11.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
