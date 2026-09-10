@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Key._01.Scripts.Animal;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace Key._01.Scripts.Player {
     [RequireComponent(typeof(PlayerMovement))]
@@ -13,21 +12,23 @@ namespace Key._01.Scripts.Player {
 
         private readonly List<Collider2D> _hits = new List<Collider2D>(8);
         private readonly HashSet<IDamageable> _damagedTargets = new HashSet<IDamageable>();
-        private PlayerMovement _movement;
+        private Player _player;
         private float _attackDistance;
 
         private void Awake() {
-            _movement = GetComponent<PlayerMovement>();
+            _player = GetComponent<Player>();
             _attackDistance = Vector2.Distance(transform.position, attackPoint.position);
         }
 
         private void OnEnable() {
-            _movement.FacingDirectionChanged += SetFacingDirection;
-            SetFacingDirection(_movement.FacingDirection);
+            _player.MovementCompo.FacingDirectionChanged += SetFacingDirection;
+            _player.InputCompo.Attack += OnAttackKeyPressed;
+            SetFacingDirection(_player.MovementCompo.FacingDirection);
         }
 
         private void OnDisable() {
-            _movement.FacingDirectionChanged -= SetFacingDirection;
+            _player.MovementCompo.FacingDirectionChanged -= SetFacingDirection;
+            _player.InputCompo.Attack -= OnAttackKeyPressed;
         }
 
         private void SetFacingDirection(Vector2 direction) {
@@ -35,11 +36,7 @@ namespace Key._01.Scripts.Player {
             attackPoint.rotation = Quaternion.FromToRotation(Vector3.right, direction);
         }
 
-        public void OnAttack() {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) {
-                return;
-            }
-
+        public void OnAttackKeyPressed() {
             var filter = new ContactFilter2D {
                 useLayerMask = true,
                 layerMask = targetLayers,

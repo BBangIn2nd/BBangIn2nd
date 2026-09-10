@@ -1,6 +1,5 @@
 ﻿using Key._01.Scripts.Item;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
     [RequireComponent(typeof(PlayerInventory), typeof(PlayerMovement))]
@@ -9,35 +8,26 @@ namespace Key._01.Scripts.Player {
         [SerializeField] private ContactFilter2D whatIsItem;
         
         [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
-        [SerializeField] private float interactCoolTime = 0.5f;
 
-        private PlayerInventory _inventory;
-        private PlayerMovement _movement;
+        private Player _player;
         private readonly Collider2D[] _overlapResults = new Collider2D[8];
         
-        private float _interactCooltime;
-        private bool _canInteract => Time.time >= _interactCooltime;
-        
-
         private void Awake() {
-            _inventory = GetComponent<PlayerInventory>();
-            _movement = GetComponent<PlayerMovement>();
-
+            _player = GetComponent<Player>();
         }
 
         private void OnEnable() {
-            _movement.FacingDirectionChanged += SetFacingDirection;
-            SetFacingDirection(_movement.FacingDirection);
+            _player.MovementCompo.FacingDirectionChanged += SetFacingDirection;
+            _player.InputCompo.Interact += OnInteractKeyPressed;
+            SetFacingDirection(_player.MovementCompo.FacingDirection);
         }
 
         private void OnDisable() {
-            _movement.FacingDirectionChanged -= SetFacingDirection;
+            _player.MovementCompo.FacingDirectionChanged -= SetFacingDirection;
+            _player.InputCompo.Interact -= OnInteractKeyPressed;
         }
 
-        public void OnInteract(InputValue input) {
-            if (!input.isPressed || !_canInteract)
-                return;
-
+        public void OnInteractKeyPressed() {
             int hitCount = interactionCollider.Overlap(whatIsItem, _overlapResults);
             for (int i = 0; i < hitCount; i++) {
                 Collider2D hitCollider = _overlapResults[i];
@@ -47,8 +37,7 @@ namespace Key._01.Scripts.Player {
                     continue;
                 }
 
-                interactable.Interact(_inventory);
-                _interactCooltime = Time.time + interactCoolTime;
+                interactable.Interact(_player.InventoryCompo);
                 return;
             }
         }
