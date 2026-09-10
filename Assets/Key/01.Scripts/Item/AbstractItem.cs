@@ -5,10 +5,7 @@ namespace Key._01.Scripts.Item {
     public abstract class AbstractInteractable : MonoBehaviour, IInteractable {
         [SerializeField] protected ItemSO itemData;
         public virtual void Interact(PlayerInventory inventory) {
-            if (!gameObject.activeInHierarchy) return;
-            if (inventory.AddItem(itemData)) {
-                //뭔가를써야함
-            }
+            Collect(inventory, itemData);
         }
 
         public bool Collect(PlayerInventory inventory, ItemSO rewardItem) {

@@ -46,6 +46,7 @@ namespace Key._01.Scripts.MiniGame {
             base.OnEnable();
 
             _isCleared = false;
+            _isStarted = false;
             for (int i = 0; i < _images.Length; i++) {
                 _images[i].gameObject.SetActive(true);
                 _images[i].color = _imageColors[i];
