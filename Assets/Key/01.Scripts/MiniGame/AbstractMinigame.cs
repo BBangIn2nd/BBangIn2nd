@@ -14,6 +14,7 @@ namespace Key._01.Scripts.MiniGame {
 
         protected virtual void OnEnable() {
             Init();
+            Debug.Log("Start!");
         }
 
         protected virtual void Init() {
@@ -22,6 +23,10 @@ namespace Key._01.Scripts.MiniGame {
             Description = data.description;
             MinigameType = data.minigameType;
             TimeLimit = data.timeLimit;
+        }
+
+        public virtual void StopGame() {
+            gameObject.SetActive(false);
         }
     }
 }

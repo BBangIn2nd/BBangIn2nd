@@ -36,9 +36,8 @@ namespace Key._01.Scripts.Player {
         }
 
         public void OnAttack() {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) {
+            if (EventSystem.current.IsPointerOverGameObject()) 
                 return;
-            }
 
             var filter = new ContactFilter2D {
                 useLayerMask = true,

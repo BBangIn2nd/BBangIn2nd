@@ -333,7 +333,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 588147361478643175}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6684672557098186662}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6684672557098186662
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,8 +435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 311b1bfbd5f440e19e00f47f5dada2f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.MiniGame.MinigameJack
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: 543618205074f30419d9a03633edc0a0, type: 2}
   max: 100
-  current: 0
   perClick: 5
   minusPerFrame: 3
