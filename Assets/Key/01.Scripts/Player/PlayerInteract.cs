@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace Key._01.Scripts.Player {
     [RequireComponent(typeof(PlayerInventory), typeof(PlayerMovement))]
     public class PlayerInteract : MonoBehaviour {
-        [SerializeField] private BoxCollider2D interactionCollider;
+        [SerializeField] private Collider2D interactionCollider;
         [SerializeField] private ContactFilter2D whatIsItem;
         
         [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
