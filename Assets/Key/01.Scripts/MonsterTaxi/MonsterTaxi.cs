@@ -25,28 +25,27 @@ namespace Key._01.Scripts.MonsterTaxi {
         public void Interact(PlayerInventory inventory) {
             if (!_canInteract) return;
 
-            StartCoroutine(InteractCoolTime());
+            if (!PayCost(inventory)) return;
 
-            if (inventory.CurrentMoney > data.price) {
-                inventory.CurrentMoney -= data.price;
-                Debug.Log(inventory.CurrentMoney);
-            }
+            _player.transform.position = targetPosition.position;
+            StartCoroutine(InteractCoolTime());
         }
-        
-        /*
-        if (inventory.UseItem(data.requiredItem, data.requiredItemCnt)) {
-                _player.transform.position = targetPosition.position;
-                Debug.Log("Teleport Success");
+
+        private bool PayCost(PlayerInventory inventory) {
+            if (data.paymentType == MonsterTaxiPaymentType.Item) {
+                return inventory.UseItem(data.requiredItem, data.requiredItemCnt);
             }
-            else {
-                Debug.Log("Need More Item");
-            }
-            */
+
+            if (inventory.CurrentMoney < data.price) return false;
+
+            inventory.CurrentMoney -= data.price;
+            return true;
+        }
 
         private IEnumerator InteractCoolTime() {
             _canInteract = false;
             yield return _cooltime;
-            _canInteract = true;
+            _canInteract = _player != null;
         }
     }
   }

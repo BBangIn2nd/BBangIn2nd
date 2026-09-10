@@ -16,7 +16,7 @@ namespace Key._01.Scripts {
         public static PoolManager Instance { get; private set; }
 
         [SerializeField] private PoolEntry[] pools = Array.Empty<PoolEntry>();
-        [SerializeField] private BoxCollider2D spawnRange;
+        [SerializeField] private Collider2D spawnRange;
         private readonly Dictionary<GameObject, Queue<GameObject>> _pools = new Dictionary<GameObject, Queue<GameObject>>();
         private readonly Dictionary<GameObject, GameObject> _prefabs = new Dictionary<GameObject, GameObject>();
         private readonly HashSet<GameObject> _activeObjects = new HashSet<GameObject>();
@@ -101,25 +101,12 @@ namespace Key._01.Scripts {
         }
 
         public GameObject RandomSpawn(GameObject prefab) {
-            var pool = GetPool(prefab);
-            GameObject instance = null;
-            while (pool.Count > 0 && instance == null) {
-                instance = pool.Dequeue();
-                if (instance == null) _prefabs.Remove(instance);
-            }
-            if (instance == null) instance = Create(prefab);
+            Bounds bounds = spawnRange.bounds;
+            float posX = Random.Range(bounds.min.x, bounds.max.x);
+            float posY = Random.Range(bounds.min.y, bounds.max.y);
+            Vector3 position = new Vector3(posX, posY, spawnRange.transform.position.z);
 
-            instance.transform.SetParent(transform, false);
-            
-            float posX = Random.Range(spawnRange.bounds.min.x, spawnRange.bounds.max.x);
-            float posY = Random.Range(spawnRange.bounds.min.x, spawnRange.bounds.max.x);
-            transform.position = new Vector3(posX, posY);
-            
-            instance.transform.localScale = prefab.transform.localScale;
-            _activeObjects.Add(instance);
-            instance.SetActive(true);
-            
-            return instance;
+            return Spawn(prefab, position);
         }
         
         
