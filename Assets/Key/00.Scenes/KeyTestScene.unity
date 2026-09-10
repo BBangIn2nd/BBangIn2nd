@@ -1160,6 +1160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Minigame Panel - Jack
       objectReference: {fileID: 0}
+    - target: {fileID: 6684672557098186662, guid: 2fc3d845bad30b943a2cf1c361ae66cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7724634332571402988, guid: 2fc3d845bad30b943a2cf1c361ae66cb, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

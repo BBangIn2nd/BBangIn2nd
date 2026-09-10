@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -11,9 +10,6 @@ namespace Key._01.Scripts.Player {
         public event Action<Vector2> Move;
         public event Action<bool> Sprint;
         public event Action Interact;
-
-        private bool _canInteract = true;
-        private WaitForSeconds _coolTime = new(1f);
 
         public void OnAttack(InputValue input) {
             if (!input.isPressed || EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
@@ -38,16 +34,9 @@ namespace Key._01.Scripts.Player {
         }
 
         public void OnInteract(InputValue input) {
-            if (!input.isPressed || !_canInteract) return;
+            if (!input.isPressed) return;
             
             Interact?.Invoke();
-            StartCoroutine(InteractCoolTime());
-        }
-        
-        private IEnumerator InteractCoolTime() {
-            _canInteract = false;
-            yield return _coolTime;
-            _canInteract = true;
         }
     }
 }

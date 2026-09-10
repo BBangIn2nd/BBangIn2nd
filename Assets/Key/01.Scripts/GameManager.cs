@@ -37,7 +37,9 @@ public class GameManager : MonoBehaviour {
     }
 
     public void GameStart() {
-        OnGameStart?.Invoke();
+        Date = 1;
+        GameTime = 0;
+        CurrentGameState = GameState.Day;
     }
 
     public void SetDay() {
@@ -48,13 +50,8 @@ public class GameManager : MonoBehaviour {
     }
 
     public void SetNight() {
-        SpawnMonsters();
         CurrentGameState = GameState.Night;
         
         OnNightStart?.Invoke();
-    }
-
-    private void SpawnMonsters() {
-        
     }
 }

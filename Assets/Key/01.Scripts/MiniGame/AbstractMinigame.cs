@@ -9,7 +9,12 @@ namespace Key._01.Scripts.MiniGame {
         protected string description;
         protected MinigameType minigameType;
         protected float timeLimit;
+        protected float currentTime;
+        protected bool isPlaying;
         protected Player.Player player;
+
+        private Player.PlayerInventory _inventory;
+        private Item.AbstractInteractable _interactable;
 
         protected virtual void Awake() {
             player = FindFirstObjectByType<Player.Player>().GetComponent<Player.Player>();
@@ -18,7 +23,19 @@ namespace Key._01.Scripts.MiniGame {
 
         protected virtual void OnEnable() {
             Init();
+            currentTime = timeLimit;
+            isPlaying = true;
             Debug.Log("Start!");
+        }
+
+        protected virtual void Update() {
+            if (!isPlaying) return;
+
+            currentTime -= Time.deltaTime;
+            if (currentTime > 0) return;
+
+            currentTime = 0;
+            StopGame();
         }
 
         protected virtual void Init() {
@@ -29,8 +46,25 @@ namespace Key._01.Scripts.MiniGame {
             timeLimit = data.timeLimit;
         }
 
+        public void StartGame(Player.PlayerInventory inventory, Item.AbstractInteractable interactable) {
+            _inventory = inventory;
+            _interactable = interactable;
+            gameObject.SetActive(true);
+        }
+
+        protected bool CompleteGame() {
+            isPlaying = false;
+            return _interactable.Collect(_inventory, data.ownerItem);
+        }
+
         public virtual void StopGame() {
+            isPlaying = false;
             gameObject.SetActive(false);
+        }
+
+        protected virtual void OnDisable() {
+            _inventory = null;
+            _interactable = null;
         }
     }
 }

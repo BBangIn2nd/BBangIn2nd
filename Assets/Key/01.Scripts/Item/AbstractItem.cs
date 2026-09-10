@@ -10,5 +10,12 @@ namespace Key._01.Scripts.Item {
                 //뭔가를써야함
             }
         }
+
+        public bool Collect(PlayerInventory inventory, ItemSO rewardItem) {
+            if (!gameObject.activeInHierarchy || !inventory.AddItem(rewardItem)) return false;
+
+            PoolManager.Instance.Return(gameObject);
+            return true;
+        }
     }
 }

@@ -19,13 +19,15 @@ namespace Key._01.Scripts.MiniGame {
 
         private PlayerSkillLevel _skillLevel;
 
-        private float _current;
         private TextMeshProUGUI _currentText;
         private PlayerInputHandler _inputHandler;
         private Image[] _images;
         private Color[] _imageColors;
         private Sequence _fadeSequence;
+        
         private bool _isCleared;
+        private float _current;
+        private bool _isStarted = false;        
 
         protected override void Awake() {
             base.Awake();
@@ -53,18 +55,31 @@ namespace Key._01.Scripts.MiniGame {
             _inputHandler.Space += OnSpaceKeyPressed;
         }
         
-        private void Update() {
-            if (_isCleared) return;
+        protected override void Update() {
+            base.Update();
+            if (!isPlaying || _isCleared) return;
 
             current -= minusPerFrame * Time.deltaTime;
+
+            if (_isStarted && current <= 0) {
+                StopGame();
+            }
             _currentText.text = current.ToString("000.00");
         }
 
         private void OnSpaceKeyPressed() {
+            if (!isPlaying || _isCleared) return;
+            if (!_isStarted) _isStarted = true;
+
             current += perClick;
             if (current >= max) {
                 current = Mathf.Clamp(current, 0, max);
-                _isCleared = true;
+                _isCleared = CompleteGame();
+                if (!_isCleared) {
+                    StopGame();
+                    return;
+                }
+
                 Debug.Log("Clear!");
                 _currentText.text = "Clear!!!";
                 FadeOut();
@@ -85,12 +100,13 @@ namespace Key._01.Scripts.MiniGame {
             _fadeSequence.OnComplete(StopGame);
         }
 
-        private void OnDisable() {
+        protected override void OnDisable() {
             _fadeSequence?.Kill();
             _fadeSequence = null;
             _isCleared = false;
             current = 0;
             _inputHandler.Space -= OnSpaceKeyPressed;
+            base.OnDisable();
         }
 
         public override void StopGame() {
