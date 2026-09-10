@@ -1,5 +1,8 @@
-﻿using Key._01.Scripts.Player;
+﻿using DG.Tweening;
+using Key._01.Scripts.Player;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Key._01.Scripts.MiniGame {
     public class MinigameJack : AbstractMinigame {
@@ -17,35 +20,77 @@ namespace Key._01.Scripts.MiniGame {
         private PlayerSkillLevel _skillLevel;
 
         private float _current;
-        private bool _canInteract = true;
+        private TextMeshProUGUI _currentText;
+        private PlayerInputHandler _inputHandler;
+        private Image[] _images;
+        private Color[] _imageColors;
+        private Sequence _fadeSequence;
+        private bool _isCleared;
+
+        protected override void Awake() {
+            base.Awake();
+
+            _currentText = GetComponentInChildren<TextMeshProUGUI>(true);
+            _inputHandler = player.GetComponent<PlayerInputHandler>();
+            _images = GetComponentsInChildren<Image>(true);
+            _imageColors = new Color[_images.Length];
+
+            for (int i = 0; i < _images.Length; i++) {
+                _imageColors[i] = _images[i].color;
+            }
+        }
 
         protected override void OnEnable() {
             base.OnEnable();
 
-            player.InputCompo.Space += OnSpaceKeyPressed;
+            _isCleared = false;
+            for (int i = 0; i < _images.Length; i++) {
+                _images[i].gameObject.SetActive(true);
+                _images[i].color = _imageColors[i];
+            }
+
+            _currentText.text = current.ToString("000.00");
+            _inputHandler.Space += OnSpaceKeyPressed;
         }
         
         private void Update() {
+            if (_isCleared) return;
+
             current -= minusPerFrame * Time.deltaTime;
+            _currentText.text = current.ToString("000.00");
         }
 
         private void OnSpaceKeyPressed() {
-            if(!_canInteract) return;
-            
             current += perClick;
             if (current >= max) {
                 current = Mathf.Clamp(current, 0, max);
+                _isCleared = true;
                 Debug.Log("Clear!");
-                gameObject.SetActive(false);
+                _currentText.text = "Clear!!!";
+                FadeOut();
             }
             else {
                 Debug.Log(_current);
             }
         }
 
+        private void FadeOut() {
+            _fadeSequence?.Kill();
+            _fadeSequence = DOTween.Sequence();
+
+            foreach (Image image in _images) {
+                _fadeSequence.Join(image.DOFade(0, 0.7f));
+            }
+
+            _fadeSequence.OnComplete(StopGame);
+        }
+
         private void OnDisable() {
+            _fadeSequence?.Kill();
+            _fadeSequence = null;
+            _isCleared = false;
             current = 0;
-            player.InputCompo.Space -= OnSpaceKeyPressed;
+            _inputHandler.Space -= OnSpaceKeyPressed;
         }
 
         public override void StopGame() {

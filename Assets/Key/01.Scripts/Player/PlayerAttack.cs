@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Key._01.Scripts.Animal;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace Key._01.Scripts.Player {
     [RequireComponent(typeof(PlayerMovement))]
@@ -38,9 +37,6 @@ namespace Key._01.Scripts.Player {
         }
 
         public void OnAttackKeyPressed() {
-            if (EventSystem.current.IsPointerOverGameObject()) 
-                return;
-
             var filter = new ContactFilter2D {
                 useLayerMask = true,
                 layerMask = targetLayers,

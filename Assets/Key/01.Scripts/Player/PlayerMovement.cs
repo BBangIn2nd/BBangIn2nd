@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using System;
-using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.Player {
     [RequireComponent(typeof(Rigidbody2D))]
@@ -12,25 +11,37 @@ namespace Key._01.Scripts.Player {
         [SerializeField] private float runSpeed = 5f;
 
         private Rigidbody2D _rb;
+        private Player _player;
         private Vector2 _moveDir;
 
         private bool _isRunning;
 
         private void Awake() {
             _rb = GetComponent<Rigidbody2D>();
+            _player = GetComponent<Player>();
         }
 
-        private void OnSprint(InputValue input) {
-            _isRunning = input.isPressed;
+        private void OnEnable() {
+            _player.InputCompo.Move += OnMoveKeyPressed;
+            _player.InputCompo.Sprint += OnSprintKeyPressed;
         }
 
-        public void OnMove(InputValue input) {
-            _moveDir = input.Get<Vector2>().normalized;
+        private void OnDisable() {
+            _player.InputCompo.Move -= OnMoveKeyPressed;
+            _player.InputCompo.Sprint -= OnSprintKeyPressed;
+        }
+
+        private void OnMoveKeyPressed(Vector2 moveDir) {
+            _moveDir = moveDir;
 
             if (_moveDir == Vector2.zero || _moveDir == FacingDirection) return;
 
             FacingDirection = _moveDir;
             FacingDirectionChanged?.Invoke(FacingDirection);
+        }
+
+        private void OnSprintKeyPressed(bool isPressed) {
+            _isRunning = isPressed;
         }
 
         private void FixedUpdate() {

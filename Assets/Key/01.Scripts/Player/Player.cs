@@ -1,8 +1,10 @@
 ﻿using UnityEngine;
 
 namespace Key._01.Scripts.Player {
+    [DefaultExecutionOrder(-100)]
     [RequireComponent(typeof(PlayerInteract), typeof(PlayerMovement), typeof(PlayerInventory))]
     [RequireComponent(typeof(PlayerSkillLevel), typeof(PlayerAttack))]
+    [RequireComponent(typeof(PlayerInputHandler))]
     public class Player : UnityEngine.MonoBehaviour {
         public PlayerInteract InteractCompo { get; private set; }
         public PlayerMovement MovementCompo { get; private set; }

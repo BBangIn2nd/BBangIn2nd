@@ -11,8 +11,9 @@ namespace Key._01.Scripts.MiniGame {
         protected float timeLimit;
         protected Player.Player player;
 
-        private void Awake() {
-            player = FindAnyObjectByType<Player.Player>();
+        protected virtual void Awake() {
+            player = FindFirstObjectByType<Player.Player>().GetComponent<Player.Player>();
+            Debug.Log(player);
         }
 
         protected virtual void OnEnable() {
