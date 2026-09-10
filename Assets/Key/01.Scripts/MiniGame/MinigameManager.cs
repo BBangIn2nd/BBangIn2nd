@@ -8,9 +8,6 @@ namespace Key._01.Scripts.MiniGame {
         
         public Dictionary<MinigameType, Transform> minigameDict;
 
-
-        public Func<MinigameType> OnMinigameStart;
-
         private void Awake() {
             if (Instance != null && Instance != this) {
                 Destroy(this.gameObject);
@@ -24,10 +21,6 @@ namespace Key._01.Scripts.MiniGame {
             if (Instance == this) {
                 Instance = null;
             }
-        }
-
-        public void OpenMinigame() {
-            OnMinigameStart?.Invoke();
         }
     }
 }

@@ -9,6 +9,7 @@ namespace Key._01.Scripts.Player {
         public PlayerSkillLevel SkillLevelCompo { get; private set; }
         public PlayerInventory InventoryCompo { get; private set; }
         public PlayerAttack AttackCompo { get; private set; }
+        public PlayerInputHandler InputCompo { get; private set; }
 
         private void Awake() {
             InteractCompo = GetComponent<PlayerInteract>();
@@ -16,6 +17,7 @@ namespace Key._01.Scripts.Player {
             SkillLevelCompo = GetComponent<PlayerSkillLevel>();
             InventoryCompo = GetComponent<PlayerInventory>();
             AttackCompo = GetComponent<PlayerAttack>();
+            InputCompo = GetComponent<PlayerInputHandler>();
         }
     }
 }

@@ -1,16 +1,19 @@
-﻿using Key._01.Scripts.Item;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Key._01.Scripts.MiniGame {
     public abstract class AbstractMinigame : MonoBehaviour {
         [SerializeField] protected MiniGameDataSO data;
         
-        protected GameObject Prefab;
-        protected ItemSO OwnerItem;
-        protected string GameName;
-        protected string Description;
-        protected MinigameType MinigameType;
-        protected float TimeLimit;
+        protected GameObject prefab;
+        protected string gameName;
+        protected string description;
+        protected MinigameType minigameType;
+        protected float timeLimit;
+        protected Player.Player player;
+
+        private void Awake() {
+            player = FindAnyObjectByType<Player.Player>();
+        }
 
         protected virtual void OnEnable() {
             Init();
@@ -18,11 +21,11 @@ namespace Key._01.Scripts.MiniGame {
         }
 
         protected virtual void Init() {
-            Prefab = data.prefab;
-            GameName = data.gameName;
-            Description = data.description;
-            MinigameType = data.minigameType;
-            TimeLimit = data.timeLimit;
+            prefab = data.prefab;
+            gameName = data.gameName;
+            description = data.description;
+            minigameType = data.minigameType;
+            timeLimit = data.timeLimit;
         }
 
         public virtual void StopGame() {

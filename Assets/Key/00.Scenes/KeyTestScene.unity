@@ -340,6 +340,7 @@ GameObject:
   - component: {fileID: 961746795}
   - component: {fileID: 961746794}
   - component: {fileID: 961746796}
+  - component: {fileID: 961746797}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -629,6 +630,18 @@ PolygonCollider2D:
       - {x: 0.4215067, y: -0.0061284006}
       - {x: 0.4332171, y: -0.0045369864}
   m_UseDelaunayMesh: 1
+--- !u!114 &961746797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961746785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdcbcbed8d9467cb200e4bd43fc33f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.PlayerInputHandler
 --- !u!1 &971244569
 GameObject:
   m_ObjectHideFlags: 0
