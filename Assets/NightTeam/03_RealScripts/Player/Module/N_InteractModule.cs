@@ -1,56 +1,72 @@
-using NightTeam._03_RealScripts;
 using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
 
-public class N_InteractModule : MonoBehaviour, N_IModule
+namespace NightTeam._03_RealScripts.Player.Module
 {
-    [SerializeField] private float range = 5f;
-    [SerializeField] private LayerMask interactLayer;
-        
-    private N_IInteractable _currentInteractable;
-    private N_ModuleOwner _owner;
-    
-    private bool _isStop;
-        
-    public void Initialize(N_ModuleOwner owner)
+    public class N_InteractModule : MonoBehaviour, N_IModule
     {
-        _owner = owner;
-    }
+        [SerializeField] private Vector3 interactBoxSize = Vector3.one;
+        [SerializeField] private LayerMask interactLayer;
 
-    public void StartInteraction()
-    {
-        if (_isStop) return;
-        
-        _currentInteractable = FindTarget();
-        if (_currentInteractable != null && _currentInteractable.CanInteract)
+        private N_IInteractable _currentInteractable;
+        private N_ModuleOwner _owner;
+
+        private bool _isStop;
+
+        private Collider[] _interactObj = new Collider[20];
+
+        public void Initialize(N_ModuleOwner owner)
         {
-            _currentInteractable.Interact(_owner);
+            _owner = owner;
         }
-    }
 
-    public void StopInteract(bool isStop)
-    {
-        _isStop = isStop;
-    }
-
-    private N_IInteractable FindTarget()
-    {
-        Ray ray = new Ray(transform.position, transform.forward);
-
-        Debug.DrawRay(ray.origin, ray.direction * range, Color.cyan, 0.5f);
-        if (Physics.Raycast(ray, out RaycastHit hit, range, interactLayer))
+        public void StartInteraction()
         {
-            N_IInteractable target = hit.collider.GetComponentInParent<N_IInteractable>();
+            if (_isStop) return;
 
-            if (target != null)
-                return target;
+            _currentInteractable = FindTarget();
+            if (_currentInteractable != null && _currentInteractable.CanInteract)
+            {
+                _currentInteractable.Interact(_owner);
+            }
         }
-        return null;
-    }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, range);
+        public void StopInteract(bool isStop)
+        {
+            _isStop = isStop;
+        }
+
+        private N_IInteractable FindTarget()
+        {
+            var coll = Physics.OverlapBoxNonAlloc(transform.position, interactBoxSize,
+                _interactObj, Quaternion.identity, interactLayer);
+
+            float minDistance = float.MaxValue;
+            int num = -1;
+
+            for (int i = 0; i < coll; i++)
+            {
+                float mag = Vector3.SqrMagnitude(_interactObj[i].transform.position - _owner.transform.position);
+
+                if (mag < minDistance)
+                {
+                    minDistance = mag;
+                    num = i;
+                }
+            }
+
+            if (num == -1) return null;
+
+            Debug.Log(_interactObj[num].gameObject.name);
+            N_IInteractable target = _interactObj[num].gameObject.GetComponent<N_IInteractable>();
+
+            return target;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireCube(transform.position, interactBoxSize);
+        }
     }
 }
