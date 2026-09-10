@@ -36,7 +36,10 @@ namespace Key._01.Scripts.MonsterTaxi {
                 return inventory.UseItem(data.requiredItem, data.requiredItemCnt);
             }
 
-            if (inventory.CurrentMoney < data.price) return false;
+            if (inventory.CurrentMoney < data.price) {
+                Debug.Log("NO money T_T");
+                return false;
+            }
 
             inventory.CurrentMoney -= data.price;
             return true;
