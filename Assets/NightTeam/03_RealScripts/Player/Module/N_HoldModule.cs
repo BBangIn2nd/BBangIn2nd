@@ -15,11 +15,11 @@ public class N_HoldModule : MonoBehaviour, N_IModule
         
     }
 
-    // 테스트 용도
     public void HoldItem(GameObject item)
     {
         if (CurrentHoldingObject != null) return;
         
+        IsHolding = true;
         CurrentHoldingObject = Instantiate(item, transform);
         //CurrentHoldingObject.transform.localScale = Vector3.one;
         //StartCoroutine(HoldItemCoroutine());
@@ -35,6 +35,7 @@ public class N_HoldModule : MonoBehaviour, N_IModule
     {
         if (CurrentHoldingObject == null) return;
             
+        IsHolding = false;
         Destroy(CurrentHoldingObject);
         CurrentHoldingObject = null;
     }
