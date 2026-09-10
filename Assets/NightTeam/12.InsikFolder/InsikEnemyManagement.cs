@@ -31,12 +31,13 @@ public class InsikEnemyManagement : MonoBehaviour
             {
                 seq.Append(Enemys[0].transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
             }
-
+            
+            seq.SetLink(Enemys[0].gameObject);
+            
             Enemys[0].GetComponent<N_EnemyInteract>().BubbleChatDestroy();
             Enemys.RemoveAt(0);
             
             EnemyGone();
-            ResetPlace();
         }
     }
 

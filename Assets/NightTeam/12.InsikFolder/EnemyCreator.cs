@@ -12,7 +12,7 @@ namespace NightTeam._12.InsikFolder
         
         private InsikEnemyManagement _management;
         
-        private float creatTime = 0;
+        private float _creatTime = 0;
 
         private void Awake()
         {
@@ -26,7 +26,7 @@ namespace NightTeam._12.InsikFolder
             _management.OnEnemyGone += Ins;
         }
 
-        public void Ins()
+        private void Ins()
         {
             StartCoroutine(InstanceWait());
             
@@ -39,12 +39,12 @@ namespace NightTeam._12.InsikFolder
 
         IEnumerator InstanceWait()
         {
-            creatTime = Random.Range(1f, 10f);
-            yield return new WaitForSeconds(creatTime);
+            _creatTime = Random.Range(1f, 10f);
+            yield return new WaitForSeconds(_creatTime);
             GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
             _management.Enemys.Add(newEnemy);
             _management.ResetPlace();
-            creatTime = 0;
+            _creatTime = 0;
         }
     }
 }

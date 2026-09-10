@@ -36,6 +36,8 @@ namespace NightTeam._03_RealScripts.Enemy
         public void BubbleChatDestroy()
         {
             Destroy(_bubbleChatObj);
+            
+            Destroy(gameObject, 2.5f);
         }
     }
 }
