@@ -15,5 +15,5 @@ MonoBehaviour:
   itemID: 1
   itemName: wqe
   itemDesc: wqe
-  prefab: {fileID: 4319463541193932170, guid: cbbf94d503c371144b42c3beb0a75bd1, type: 3}
+  prefab: {fileID: 756237244030300222, guid: 74395e3e22af3a247975fdfe6574dcf2, type: 3}
   sprite: {fileID: 0}
