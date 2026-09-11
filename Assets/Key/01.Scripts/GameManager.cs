@@ -6,13 +6,14 @@ public enum GameState {
     Night
 }
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour {
     public static GameManager Instance { get; private set; }
     public GameState CurrentGameState { get; private set; } = GameState.Day;
     public float GameTime { get; private set; }
     public int Date { get; private set; } = 1;
 
-    [SerializeField] private float maxDayTime; //낮 제한시간
+    [SerializeField, Min(0.1f)] private float maxDayTime = 300f; //낮 제한시간
 
     public Action OnGameStart;
     public Action OnDayStart;
@@ -31,25 +32,34 @@ public class GameManager : MonoBehaviour {
     private void Update() {
         GameTime += Time.deltaTime;
         
-        if(GameTime >= maxDayTime && CurrentGameState != GameState.Day) {
+        if(GameTime >= maxDayTime && CurrentGameState == GameState.Day) {
             SetNight();
         }
+    }
+
+    private void Start() {
+        GameStart();
     }
 
     public void GameStart() {
         Date = 1;
         GameTime = 0;
         CurrentGameState = GameState.Day;
+
+        OnGameStart?.Invoke();
+        OnDayStart?.Invoke();
     }
 
     public void SetDay() {
         Date++;
+        GameTime = 0;
         CurrentGameState = GameState.Day;
         
         OnDayStart?.Invoke();
     }
 
     public void SetNight() {
+        GameTime = 0;
         CurrentGameState = GameState.Night;
         
         OnNightStart?.Invoke();

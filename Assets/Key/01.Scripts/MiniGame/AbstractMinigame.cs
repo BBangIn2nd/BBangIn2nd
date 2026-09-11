@@ -17,15 +17,17 @@ namespace Key._01.Scripts.MiniGame {
         private Item.AbstractInteractable _interactable;
 
         protected virtual void Awake() {
-            player = FindFirstObjectByType<Player.Player>().GetComponent<Player.Player>();
-            Debug.Log(player);
+            player = FindFirstObjectByType<Player.Player>();
+            if (player == null)
+                throw new MissingReferenceException($"{name}: Player가 씬에 없습니다.");
+            if (data == null)
+                throw new MissingReferenceException($"{name}: MiniGameDataSO가 연결되지 않았습니다.");
         }
 
         protected virtual void OnEnable() {
             Init();
             currentTime = timeLimit;
             isPlaying = true;
-            Debug.Log("Start!");
         }
 
         protected virtual void Update() {
@@ -54,7 +56,9 @@ namespace Key._01.Scripts.MiniGame {
 
         protected bool CompleteGame() {
             isPlaying = false;
-            return _interactable.Collect(_inventory, data.ownerItem);
+            bool isCollected = _interactable.Collect(_inventory, data.ownerItem);
+            if (isCollected) player.SkillLevelCompo.LevelUp(data.ownerItem);
+            return isCollected;
         }
 
         public virtual void StopGame() {

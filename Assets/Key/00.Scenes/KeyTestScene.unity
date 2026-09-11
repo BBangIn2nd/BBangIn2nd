@@ -575,7 +575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.PlayerSkillLevel
   itemList: {fileID: 11400000, guid: 03389c47d5c5a95429d01d970178d501, type: 2}
-  exp: 
+  maxLevel: 10
 --- !u!60 &961746796
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -997,6 +997,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfc33bf5ae3a420ab285d6e379bf2608, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.MiniGame.MinigameManager
+  panelRoot: {fileID: 1076531124}
 --- !u!4 &1270600523
 Transform:
   m_ObjectHideFlags: 0
@@ -15169,7 +15170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 809a50eff3684224a97df0542d3b7aeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  maxDayTime: 0
+  maxDayTime: 300
 --- !u!1 &1837702316
 GameObject:
   m_ObjectHideFlags: 0

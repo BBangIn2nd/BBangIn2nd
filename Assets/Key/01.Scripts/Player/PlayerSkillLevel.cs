@@ -7,9 +7,7 @@ namespace Key._01.Scripts.Player {
         public Dictionary<ItemSO, int> skillLevelDict;
 
         [SerializeField] private ItemListSO itemList;
-        [SerializeField] private int[] exp;
-
-        private int _level = 0;
+        [SerializeField, Min(1)] private int maxLevel = 10;
         
         private void Awake() {
             skillLevelDict = new Dictionary<ItemSO, int>();
@@ -19,8 +17,13 @@ namespace Key._01.Scripts.Player {
             }
         }
 
-        public void LevelUp() {
-            _level++;
+        public int GetSkillLevel(ItemSO itemData) {
+            return skillLevelDict.TryGetValue(itemData, out int skillLevel) ? skillLevel : 0;
+        }
+
+        public void LevelUp(ItemSO itemData) {
+            int skillLevel = GetSkillLevel(itemData);
+            skillLevelDict[itemData] = Mathf.Min(skillLevel + 1, maxLevel);
         }
     }
 }

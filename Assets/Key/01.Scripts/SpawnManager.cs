@@ -17,6 +17,7 @@ namespace Key._01.Scripts {
 
         private void Start() {
             GameManager.Instance.OnDayStart += SpawnForNewDay;
+            SpawnForNewDay();
         }
 
         private void OnDestroy() {

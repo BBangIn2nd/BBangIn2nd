@@ -577,3 +577,6 @@ MonoBehaviour:
   max: 100
   perClick: 5
   minusPerFrame: 3
+  perClickIncreasePerLevel: 1
+  minusPerFrameDecreasePerLevel: 0.25
+  _currentText: {fileID: 2889404821300610940}
