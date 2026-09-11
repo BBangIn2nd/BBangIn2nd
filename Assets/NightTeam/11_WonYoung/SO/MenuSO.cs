@@ -12,7 +12,7 @@ public enum Rank
 }
 
 [CreateAssetMenu(fileName = "Menu", menuName = "SO/Menu")]
-public class MenuSO : ScriptableObject//느금마
+public class MenuSO : ScriptableObject
 {
     public string menuName;  //메뉴명
     public int price; //가격
