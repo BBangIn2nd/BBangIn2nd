@@ -25,7 +25,7 @@ namespace Key._01.Scripts.Plant {
             float distanceSqr = ((Vector2)_player.transform.position - plant.Position).sqrMagnitude;
             if (distanceSqr > plant.Data.attackRange * plant.Data.attackRange || _attackTimer > 0f) return;
 
-            _player.HealthCompo.TakeDamage(plant.Data.attackDamage);
+            _player.HealthCompo.TakeDamage(plant.Data.attackDamage, plant.Position);
             _attackTimer = Mathf.Max(0.1f, plant.Data.attackCooldown);
         }
     }

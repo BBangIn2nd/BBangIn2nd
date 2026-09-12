@@ -40,7 +40,7 @@ namespace Key._01.Scripts.Animal {
             animal.StopMoving();
             if (_attackTimer > 0f) return;
 
-            _player.HealthCompo.TakeDamage(animal.Data.attackDamage);
+            _player.HealthCompo.TakeDamage(animal.Data.attackDamage, animal.Position);
             _attackTimer = Mathf.Max(0.1f, animal.Data.attackCooldown);
         }
     }

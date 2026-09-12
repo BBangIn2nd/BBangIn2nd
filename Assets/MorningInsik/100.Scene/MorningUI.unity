@@ -1029,6 +1029,9 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.PlayerHealth
   maxHealth: 100
+  invincibilityDuration: 1
+  knockbackForce: 6
+  knockbackDuration: 0.2
 --- !u!114 &1311992429
 MonoBehaviour:
   m_ObjectHideFlags: 0
