@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Key._01.Scripts {
@@ -13,21 +12,20 @@ namespace Key._01.Scripts {
         [SerializeField] private SpawnEntry[] itemSpawns = Array.Empty<SpawnEntry>();
         [SerializeField] private SpawnEntry[] animalSpawns = Array.Empty<SpawnEntry>();
 
-        private readonly List<GameObject> _spawnedObjects = new List<GameObject>();
-
         private void Start() {
             GameManager.Instance.OnDayStart += SpawnForNewDay;
-            SpawnForNewDay();
+            GameManager.Instance.OnNightStage1Start += EndDay;
         }
 
         private void OnDestroy() {
             if (GameManager.Instance != null) {
                 GameManager.Instance.OnDayStart -= SpawnForNewDay;
+                GameManager.Instance.OnNightStage1Start -= EndDay;
             }
         }
 
         public void SpawnForNewDay() {
-            ReturnPreviousSpawns();
+            PoolManager.Instance.ReturnAll();
             Spawn(itemSpawns);
             Spawn(animalSpawns);
         }
@@ -35,20 +33,15 @@ namespace Key._01.Scripts {
         private void Spawn(SpawnEntry[] spawnEntries) {
             foreach (SpawnEntry spawnEntry in spawnEntries) {
                 for (int i = 0; i < spawnEntry.count; i++) {
-                    GameObject instance = PoolManager.Instance.RandomSpawn(spawnEntry.prefab);
-                    _spawnedObjects.Add(instance);
+                    PoolManager.Instance.RandomSpawn(spawnEntry.prefab);
                 }
             }
         }
 
-        private void ReturnPreviousSpawns() {
-            foreach (GameObject instance in _spawnedObjects) {
-                if (instance != null && instance.activeSelf) {
-                    PoolManager.Instance.Return(instance);
-                }
+        private void EndDay() {
+            foreach (SpawnEntry spawnEntry in itemSpawns) {
+                PoolManager.Instance.ReturnAll(spawnEntry.prefab);
             }
-
-            _spawnedObjects.Clear();
         }
     }
 }
