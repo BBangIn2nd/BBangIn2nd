@@ -11,6 +11,7 @@ namespace Key._01.Scripts {
 
         [SerializeField] private SpawnEntry[] itemSpawns = Array.Empty<SpawnEntry>();
         [SerializeField] private SpawnEntry[] animalSpawns = Array.Empty<SpawnEntry>();
+        [SerializeField] private SpawnEntry[] plantSpawns = Array.Empty<SpawnEntry>();
 
         private void Start() {
             GameManager.Instance.OnDayStart += SpawnForNewDay;
@@ -28,6 +29,7 @@ namespace Key._01.Scripts {
             PoolManager.Instance.ReturnAll();
             Spawn(itemSpawns);
             Spawn(animalSpawns);
+            Spawn(plantSpawns);
         }
 
         private void Spawn(SpawnEntry[] spawnEntries) {

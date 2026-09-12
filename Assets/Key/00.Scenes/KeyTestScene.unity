@@ -247,6 +247,9 @@ MonoBehaviour:
   animalSpawns:
   - prefab: {fileID: 6980449110460165543, guid: c1d09d4f7aef27b408635a02d25bf825, type: 3}
     count: 3
+  plantSpawns:
+  - prefab: {fileID: 7500000000000000000, guid: 0f31a6e8cde74abf980d4f1c2b765406, type: 3}
+    count: 3
 --- !u!1 &378855649
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,7 +574,7 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: 
+  m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!4 &961746787
@@ -15750,6 +15753,9 @@ MonoBehaviour:
     initialSize: 1
     sceneObjects:
     - {fileID: 1002569111}
+  - prefab: {fileID: 7500000000000000000, guid: 0f31a6e8cde74abf980d4f1c2b765406, type: 3}
+    initialSize: 1
+    sceneObjects: []
   spawnRange: {fileID: 24740573}
   minSpawnDistance: 0.5
   maxSpawnAttempts: 30

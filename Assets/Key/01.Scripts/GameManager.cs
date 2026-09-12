@@ -18,7 +18,7 @@ public class GameManager : MonoBehaviour {
     public bool IsGamePaused { get; private set; }
     public bool IsDay => CurrentGameState == GameState.Day;
     public bool IsNight => CurrentGameState != GameState.Day;
-    public bool CanFarm => CurrentGameState == GameState.Day;
+    public bool CanFarm => IsGameStarted && CurrentGameState == GameState.Day;
     public int CurrentHour => Mathf.FloorToInt(GameTime / 60f) % 24;
     public int CurrentMinute => Mathf.FloorToInt(GameTime % 60f);
     public string CurrentTimeText => $"{CurrentHour:00}:{CurrentMinute:00}";

@@ -21,12 +21,21 @@ namespace Key._01.Scripts.MiniGame {
             Instance = this;
         }
 
+        private void Start() {
+            GameManager.Instance.OnNightStage1Start += StopCurrentMinigame;
+        }
+
         private void OnDestroy() {
-            if (Instance == this) Instance = null;
+            if (Instance != this) return;
+
+            if (GameManager.Instance != null)
+                GameManager.Instance.OnNightStage1Start -= StopCurrentMinigame;
+            Instance = null;
         }
 
         public void OpenMinigame(GameObject gamePanel, PlayerInventory inventory,
             AbstractInteractable interactable) {
+            if (!GameManager.Instance.CanFarm) return;
             if (_currentMinigame != null && _currentMinigame.gameObject.activeSelf) return;
 
             if (!_minigames.TryGetValue(gamePanel, out AbstractMinigame minigame)) {
@@ -37,6 +46,11 @@ namespace Key._01.Scripts.MiniGame {
 
             _currentMinigame = minigame;
             _currentMinigame.StartGame(inventory, interactable);
+        }
+
+        private void StopCurrentMinigame() {
+            if (_currentMinigame != null && _currentMinigame.gameObject.activeSelf)
+                _currentMinigame.StopGame();
         }
     }
 }
