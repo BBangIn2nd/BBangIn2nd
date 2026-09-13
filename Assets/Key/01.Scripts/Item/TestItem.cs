@@ -8,8 +8,7 @@ namespace Key._01.Scripts.Item {
         public override void Interact(PlayerInventory inventory) {
             if (!gameObject.activeInHierarchy) return;
 
-            gamePanel.GetComponent<AbstractMinigame>().StartGame(inventory, this);
-            Debug.Log($"{itemData.itemName} has been interacted with!");
+            MinigameManager.Instance.OpenMinigame(gamePanel, inventory, this);
         }
     }
 }

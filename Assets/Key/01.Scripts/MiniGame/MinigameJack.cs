@@ -16,10 +16,10 @@ namespace Key._01.Scripts.MiniGame {
         }
         [SerializeField] private float perClick = 5f;
         [SerializeField] private float minusPerFrame = 3f;
+        [SerializeField, Min(0f)] private float perClickIncreasePerLevel = 1f;
+        [SerializeField, Min(0f)] private float minusPerFrameDecreasePerLevel = 0.25f;
 
-        private PlayerSkillLevel _skillLevel;
-
-        private TextMeshProUGUI _currentText;
+        [SerializeField] private TextMeshProUGUI _currentText;
         private PlayerInputHandler _inputHandler;
         private Image[] _images;
         private Color[] _imageColors;
@@ -27,12 +27,15 @@ namespace Key._01.Scripts.MiniGame {
         
         private bool _isCleared;
         private float _current;
-        private bool _isStarted = false;        
+        private bool _isStarted = false;
+        private float _currentPerClick;
+        private float _currentMinusPerFrame;
 
         protected override void Awake() {
             base.Awake();
 
-            _currentText = GetComponentInChildren<TextMeshProUGUI>(true);
+            if (_currentText == null)
+                throw new MissingReferenceException($"{name}: Current Text가 연결되지 않았습니다.");
             _inputHandler = player.GetComponent<PlayerInputHandler>();
             _images = GetComponentsInChildren<Image>(true);
             _imageColors = new Color[_images.Length];
@@ -45,6 +48,9 @@ namespace Key._01.Scripts.MiniGame {
         protected override void OnEnable() {
             base.OnEnable();
 
+            int skillLevel = player.SkillLevelCompo.GetSkillLevel(data.ownerItem);
+            _currentPerClick = perClick + perClickIncreasePerLevel * skillLevel;
+            _currentMinusPerFrame = Mathf.Max(0f, minusPerFrame - minusPerFrameDecreasePerLevel * skillLevel);
             _isCleared = false;
             _isStarted = false;
             for (int i = 0; i < _images.Length; i++) {
@@ -60,7 +66,7 @@ namespace Key._01.Scripts.MiniGame {
             base.Update();
             if (!isPlaying || _isCleared) return;
 
-            current -= minusPerFrame * Time.deltaTime;
+            current -= _currentMinusPerFrame * Time.deltaTime;
 
             if (_isStarted && current <= 0) {
                 StopGame();
@@ -72,7 +78,7 @@ namespace Key._01.Scripts.MiniGame {
             if (!isPlaying || _isCleared) return;
             if (!_isStarted) _isStarted = true;
 
-            current += perClick;
+            current += _currentPerClick;
             if (current >= max) {
                 current = Mathf.Clamp(current, 0, max);
                 _isCleared = CompleteGame();
@@ -81,12 +87,8 @@ namespace Key._01.Scripts.MiniGame {
                     return;
                 }
 
-                Debug.Log("Clear!");
                 _currentText.text = "Clear!!!";
                 FadeOut();
-            }
-            else {
-                Debug.Log(_current);
             }
         }
 

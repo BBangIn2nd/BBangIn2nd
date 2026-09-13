@@ -16,7 +16,6 @@ namespace Key._01.Scripts.Player {
                 return;
             
             Attack?.Invoke();
-            Debug.Log("OnAttack");
         }
 
         public void OnSpace(InputValue input) {

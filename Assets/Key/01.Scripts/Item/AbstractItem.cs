@@ -9,7 +9,8 @@ namespace Key._01.Scripts.Item {
         }
 
         public bool Collect(PlayerInventory inventory, ItemSO rewardItem) {
-            if (!gameObject.activeInHierarchy || !inventory.AddItem(rewardItem)) return false;
+            if (!GameManager.Instance.CanFarm || !gameObject.activeInHierarchy
+                || !inventory.AddItem(rewardItem)) return false;
 
             PoolManager.Instance.Return(gameObject);
             return true;
