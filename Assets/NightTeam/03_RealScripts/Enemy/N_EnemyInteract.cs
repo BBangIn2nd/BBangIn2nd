@@ -1,38 +1,53 @@
 using System;
-using System.Collections;
-using DG.Tweening;
 using NightTeam._03_RealScripts.Enemy.BubbleChat;
 using NightTeam._03_RealScripts.ModuleSystem;
-using TMPro;
 using UnityEngine;
+
+// 1. enemy에게 MenuSO 받기 : 구현
+// 1-1. 일단 Random으로 MenuSO 받는 시스템 구현하기 : 구현
+// 2. MenuSO를 CookBox에 전달하기 : 구현
+// 2-1. 위에 쌓기 : astra 딸깍
+// 3. CookBox가 들어오는 FoodSO 보고 제대로 만들고 있는지 판단하기 => 원영이 코드 결합
+// 4. 다 만들면 음식 들기
+// TODO : 4-1. 손님이 요구한 음식이랑 맞는지 확인
+// TODO : 5. 손님에게 가져다주면 손님이 돈 주고 다음 손님 들어오기
+
+// 오늘 안에 다 못만들면 정말로 망함!!
 
 namespace NightTeam._03_RealScripts.Enemy
 {
     public class N_EnemyInteract : MonoBehaviour, N_IInteractable
     {
-
-        public bool CanInteract { get; private set; } = true; 
-
-
         [SerializeField] private GameObject bubbleChatPrefab;
 
-        private GameObject _bubbleChatObj;
         
+        private MenuSO _menu;
+        private GameObject _bubbleChatObj;
+
+        public bool CanInteract { get; private set; } = true;
+
+        public void SetMenu(MenuSO menu)
+        {
+            _menu = menu;
+        }
         
         public void Interact(N_ModuleOwner owner)
         {
-            Test();
+            ShowBubbleChat();
         }
 
-        private void Test()
+        private void ShowBubbleChat()
         {
             CanInteract = false;
             
             _bubbleChatObj = Instantiate(bubbleChatPrefab, transform.position + new Vector3(0f, 5f, 0f), Quaternion.identity);
             
-            _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat();
+            _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat(_menu.enemyChat);
         }
+        
+        
 
+        // 굉장히 구시대적인 코드 => 나중에 기회된다면 고쳐보기
         public void BubbleChatDestroy()
         {
             Destroy(_bubbleChatObj);

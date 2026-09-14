@@ -42,6 +42,8 @@ namespace NightTeam._03_RealScripts
 
         public void OnInteract(InputAction.CallbackContext context)
         {
+            if (!context.started) return;
+
             OnInteractPressed?.Invoke();
         }
     }

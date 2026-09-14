@@ -37,7 +37,7 @@ namespace NightTeam._03_RealScripts.UI
             _owner.GetModule<N_MovementModule>().StopMove(false);
             _owner.GetModule<N_InteractModule>().StopInteract(false);
             
-            _owner.GetModule<N_HoldModule>().HoldItem(_item.prefab);
+            _owner.GetModule<N_HoldModule>().HoldItem(_item);
             
             EndWork?.Invoke();
         }
