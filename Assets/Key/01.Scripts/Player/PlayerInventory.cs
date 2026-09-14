@@ -26,6 +26,7 @@ namespace Key._01.Scripts.Player {
             CurrentMoney = 0;
             InventoryDict = new ReadOnlyDictionary<ItemSO, int>(_inventoryDict);
         }
+       
 
         public bool AddItem(ItemSO itemData, int count = 1) {
             if (count <= 0 || count > MaxInventorySize - CurrentInventorySize) return false;

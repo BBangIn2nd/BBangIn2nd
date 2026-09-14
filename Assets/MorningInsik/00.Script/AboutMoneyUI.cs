@@ -11,6 +11,6 @@ public class AboutMoneyUI : MonoBehaviour
     {
         if (inventory == null) return;
 
-        moneyText.SetText($"µ·:{ inventory.CurrentMoney:D8}");
+        moneyText.SetText($"µ·:{inventory.CurrentMoney:D8}");
     }
 }
