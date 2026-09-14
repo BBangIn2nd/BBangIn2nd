@@ -10,19 +10,23 @@ namespace Key._01.Scripts.MonsterTaxi {
 
         private Player.Player _player;
         private WaitForSeconds _cooltime = new(1);
+        private bool _isCoolingDown;
 
         private void OnTriggerEnter2D(Collider2D other) {
-            _player = other.GetComponent<Player.Player>();
+            Player.Player player = other.GetComponentInParent<Player.Player>();
+            if (player != null) _player = player;
          }
 
         private void OnTriggerExit2D(Collider2D other) {
-            _player = null;
+            Player.Player player = other.GetComponentInParent<Player.Player>();
+            if (player == _player) _player = null;
         }
 
         public void Interact(PlayerInventory inventory) {
-
+            if (_isCoolingDown || _player == null) return;
             if (!PayCost(inventory)) return;
 
+            _isCoolingDown = true;
             _player.transform.position = targetPosition.position;
             StartCoroutine(InteractCoolTime());
         }
@@ -33,7 +37,6 @@ namespace Key._01.Scripts.MonsterTaxi {
             }
 
             if (inventory.CurrentMoney < data.price) {
-                Debug.Log("NO money T_T");
                 return false;
             }
 
@@ -43,6 +46,7 @@ namespace Key._01.Scripts.MonsterTaxi {
 
         private IEnumerator InteractCoolTime() {
             yield return _cooltime;
+            _isCoolingDown = false;
         }
     }
   }

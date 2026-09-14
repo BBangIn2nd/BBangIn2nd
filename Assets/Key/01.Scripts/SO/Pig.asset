@@ -18,6 +18,11 @@ MonoBehaviour:
   fleeSpeed: 4
   fleeDuration: 1
   wanderInterval: 2
+  detectionRange: 4
+  attackRange: 0.8
+  chaseSpeed: 3
+  attackDamage: 10
+  attackCooldown: 1
   dropCount: 1
   dropItem: {fileID: 11400000, guid: b7a333a169ad0724fa92a137b73f681c, type: 2}
   sprite: {fileID: 21300114, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}

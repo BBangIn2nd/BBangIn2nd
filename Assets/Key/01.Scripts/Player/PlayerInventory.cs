@@ -23,7 +23,7 @@ namespace Key._01.Scripts.Player {
         private int _currentMoney = 1000;
 
         private void Awake() {
-            CurrentMoney = 0;
+            // CurrentMoney = 0;
             InventoryDict = new ReadOnlyDictionary<ItemSO, int>(_inventoryDict);
         }
        

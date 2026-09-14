@@ -17,12 +17,13 @@ namespace Key._01.Scripts {
 
         [SerializeField] private PoolEntry[] pools = Array.Empty<PoolEntry>();
         [SerializeField] private Collider2D spawnRange;
+        [SerializeField, Min(0f)] private float minSpawnDistance = 0.5f;
+        [SerializeField, Min(1)] private int maxSpawnAttempts = 30;
         private readonly Dictionary<GameObject, Queue<GameObject>> _pools = new Dictionary<GameObject, Queue<GameObject>>();
         private readonly Dictionary<GameObject, GameObject> _prefabs = new Dictionary<GameObject, GameObject>();
         private readonly HashSet<GameObject> _activeObjects = new HashSet<GameObject>();
         
         private Transform _poolRoot;
-        
 
         private void Awake() {
             if (Instance != null && Instance != this) {
@@ -31,6 +32,9 @@ namespace Key._01.Scripts {
             }
 
             Instance = this;
+            if (spawnRange == null)
+                throw new MissingReferenceException($"{name}: Spawn Range가 연결되지 않았습니다.");
+
             _poolRoot = new GameObject("Inactive Pool").transform;
             _poolRoot.SetParent(transform, false);
             _poolRoot.gameObject.SetActive(false);
@@ -74,12 +78,9 @@ namespace Key._01.Scripts {
         public void Register(GameObject prefab, GameObject instance) {
             var pool = GetPool(prefab);
             _prefabs.Add(instance, prefab);
-            if (instance.activeSelf) {
-                _activeObjects.Add(instance);
-            } else {
-                instance.transform.SetParent(_poolRoot, false);
-                pool.Enqueue(instance);
-            }
+            instance.SetActive(false);
+            instance.transform.SetParent(_poolRoot, false);
+            pool.Enqueue(instance);
         }
 
         public GameObject Spawn(GameObject prefab, Vector3 position) {
@@ -101,15 +102,58 @@ namespace Key._01.Scripts {
         }
 
         public GameObject RandomSpawn(GameObject prefab) {
-            Bounds bounds = spawnRange.bounds;
-            float posX = Random.Range(bounds.min.x, bounds.max.x);
-            float posY = Random.Range(bounds.min.y, bounds.max.y);
-            Vector3 position = new Vector3(posX, posY, spawnRange.transform.position.z);
+            if (prefab == null) throw new ArgumentNullException(nameof(prefab));
 
-            return Spawn(prefab, position);
+            Bounds bounds = spawnRange.bounds;
+            Vector2? fallbackPosition = null;
+            for (int i = 0; i < maxSpawnAttempts; i++) {
+                float posX = Random.Range(bounds.min.x, bounds.max.x);
+                float posY = Random.Range(bounds.min.y, bounds.max.y);
+                Vector2 position = new Vector2(posX, posY);
+
+                if (!spawnRange.OverlapPoint(position)) continue;
+
+                fallbackPosition = position;
+                if (IsPositionAvailable(position))
+                    return Spawn(prefab, new Vector3(position.x, position.y, spawnRange.transform.position.z));
+            }
+
+            if (fallbackPosition.HasValue) {
+                Vector2 position = fallbackPosition.Value;
+                return Spawn(prefab, new Vector3(position.x, position.y, spawnRange.transform.position.z));
+            }
+
+            throw new InvalidOperationException($"{spawnRange.name}: 스폰 구역 내부 위치를 찾을 수 없습니다.");
         }
-        
-        
+
+        private bool IsPositionAvailable(Vector2 position) {
+            float minDistanceSqr = minSpawnDistance * minSpawnDistance;
+            foreach (GameObject instance in _activeObjects) {
+                if (instance == null) continue;
+                if (((Vector2)instance.transform.position - position).sqrMagnitude < minDistanceSqr) return false;
+            }
+
+            return true;
+        }
+
+        public void ReturnAll() {
+            GameObject[] activeObjects = new GameObject[_activeObjects.Count];
+            _activeObjects.CopyTo(activeObjects);
+
+            foreach (GameObject instance in activeObjects) {
+                if (instance != null) Return(instance);
+            }
+        }
+
+        public void ReturnAll(GameObject prefab) {
+            GameObject[] activeObjects = new GameObject[_activeObjects.Count];
+            _activeObjects.CopyTo(activeObjects);
+
+            foreach (GameObject instance in activeObjects) {
+                if (instance != null && _prefabs[instance] == prefab) Return(instance);
+            }
+        }
+
         public void Return(GameObject instance) {
             if (!_prefabs.TryGetValue(instance, out var prefab))
                 throw new InvalidOperationException("풀에 등록이 안 되어잇음.");
