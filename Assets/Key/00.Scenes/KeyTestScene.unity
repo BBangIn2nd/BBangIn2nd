@@ -16347,10 +16347,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item
       objectReference: {fileID: 0}
-    - target: {fileID: 8957900822165936397, guid: b9121d0b7f2a6d948b0f80979c94ba23, type: 3}
-      propertyPath: gamePanel
-      value: 
-      objectReference: {fileID: 2130482992}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

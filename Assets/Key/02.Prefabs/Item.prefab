@@ -138,7 +138,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.TestInteractable
   itemData: {fileID: 11400000, guid: b7a333a169ad0724fa92a137b73f681c, type: 2}
-  gamePanel: {fileID: 6684672557098186662, guid: 2fc3d845bad30b943a2cf1c361ae66cb, type: 3}
 --- !u!61 &142472978535351227
 BoxCollider2D:
   m_ObjectHideFlags: 0
