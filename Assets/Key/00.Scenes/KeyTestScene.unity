@@ -16152,7 +16152,7 @@ GameObject:
   - component: {fileID: 2124953781}
   - component: {fileID: 2124953784}
   m_Layer: 5
-  m_Name: GameTimeDisplay
+  m_Name: GameTime
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16369,7 +16369,7 @@ GameObject:
   - component: {fileID: 8200000000000000003}
   - component: {fileID: 8200000000000000004}
   m_Layer: 5
-  m_Name: PlayerHealthDisplay
+  m_Name: PlayerHealth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
