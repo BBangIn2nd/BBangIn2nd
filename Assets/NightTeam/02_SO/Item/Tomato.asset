@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
-  m_Name: Item1 1
+  m_Name: Tomato
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
-  itemID: 1
+  itemID: 2
   itemName: wqe
-  itemDesc: wqe
-  prefab: {fileID: 756237244030300222, guid: 74395e3e22af3a247975fdfe6574dcf2, type: 3}
+  itemDesc: qwe
+  prefab: {fileID: 4960908442113588051, guid: cd1fa598ff0fb54448f1a079f43eb601, type: 3}
   sprite: {fileID: 0}

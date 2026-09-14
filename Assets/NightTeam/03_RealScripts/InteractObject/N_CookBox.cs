@@ -1,19 +1,25 @@
 using System;
 using System.Collections;
+using Key._01.Scripts.Item;
 using NightTeam._03_RealScripts;
 using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
 
 public class N_CookBox : MonoBehaviour, N_IInteractable
 {
-    public event Action OnDropItem;
+    [SerializeField] private MakeFood makeFood;
+    
+    private MenuSO _menu;
+    private ItemSO[] _items;
     
     public bool CanInteract { get; private set;  } = true;
     public void Interact(N_ModuleOwner owner)
     {
-        owner.GetModule<N_HoldModule>().DropItem();
+        _items = owner.GetModule<N_HoldModule>().DropItem();
+
+        _menu = makeFood.FindMatchingMenu(_items);
+        owner.GetModule<N_HoldModule>().HoldFood(_menu);
         
-        OnDropItem?.Invoke();
         StartCoroutine(CooldownCoroutine());
     }
 

@@ -1,42 +1,79 @@
-using System.Collections;
+using System.Collections.Generic;
+using Key._01.Scripts.Item;
 using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
 
 public class N_HoldModule : MonoBehaviour, N_IModule
 {
-    [SerializeField] private GameObject testObject;
+    [SerializeField, Min(0.01f)] private float stackSpacing = 0.5f;
+
+    private readonly Stack<GameObject> _heldItems = new();
     
-    public bool IsHolding { get; private set; }
-    
-    public GameObject CurrentHoldingObject { get; private set; }
+    private readonly List<ItemSO> _heldItemData = new();
+
+    public bool IsHolding => _heldItems.Count > 0;
+
+    public GameObject CurrentHoldingObject => IsHolding ? _heldItems.Peek() : null;
+
+    private bool _isHoldFood;
+    private GameObject _holdingFood;
     
     public void Initialize(N_ModuleOwner owner)
     {
         
     }
 
-    public void HoldItem(GameObject item)
+    public void HoldItem(ItemSO itemSO)
     {
-        if (CurrentHoldingObject != null) return;
+        if (itemSO == null) return;
+        if (_isHoldFood) return;
         
-        IsHolding = true;
-        CurrentHoldingObject = Instantiate(item, transform);
-        //CurrentHoldingObject.transform.localScale = Vector3.one;
-        //StartCoroutine(HoldItemCoroutine());
+        
+        GameObject heldItem = Instantiate(itemSO.prefab, transform, false);
+
+        if (IsHolding)
+        {
+            heldItem.transform.localPosition = CurrentHoldingObject.transform.localPosition +
+                                               Vector3.up * stackSpacing;
+        }
+
+        _heldItemData.Add(itemSO);
+        _heldItems.Push(heldItem);
     }
 
-    private IEnumerator HoldItemCoroutine()
+    public void HoldFood(MenuSO menuSO)
     {
-        yield return new WaitForSeconds(2f);
-        DropItem();
+        if (menuSO == null) return;
+        if (_isHoldFood) return;
+        
+        _isHoldFood = true;
+        _holdingFood = Instantiate(menuSO.prefab, transform, false);
+
+        if (IsHolding)
+        {
+            _holdingFood.transform.localPosition = transform.localPosition + Vector3.up * stackSpacing;
+        }
     }
     
-    public void DropItem()
+    public ItemSO[] DropItem()
     {
-        if (CurrentHoldingObject == null) return;
+        if (_isHoldFood)
+        {
+            Destroy(_holdingFood);
+            _holdingFood = null;
+            _isHoldFood = false;
+
+            return null;
+        } 
+        else
+        {
+            while (_heldItems.Count > 0)
+                Destroy(_heldItems.Pop());
+
+            ItemSO[] droppedItems = _heldItemData.ToArray();
+            _heldItemData.Clear();
             
-        IsHolding = false;
-        Destroy(CurrentHoldingObject);
-        CurrentHoldingObject = null;
+            return droppedItems;
+        }
     }
 }

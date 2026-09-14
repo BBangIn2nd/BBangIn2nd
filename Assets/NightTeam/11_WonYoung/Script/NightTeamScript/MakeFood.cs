@@ -9,13 +9,16 @@ public class MakeFood : MonoBehaviour
     
     public MenuSO FindMatchingMenu(ItemSO[] playerItems)//들고있는거랑 일치하는 메뉴 찾는 함수
     {
+        if (playerItems == null || playerItems.Length == 0) return null;
+
         foreach (MenuSO menu in allMenus)
         {
-            if (IsExactMatch(menu.matarials, playerItems))//일치하는지 함수를 부름
+            if (IsExactMatch(menu.itemSOList, playerItems))//일치하는지 함수를 부름
             {
                 return menu; 
             }
         }
+        MakeTrashFood();
         return null; // 일치하는 메뉴 없음
     }
 
@@ -23,7 +26,7 @@ public class MakeFood : MonoBehaviour
     private bool IsExactMatch(ItemSO[] menuMaterials, ItemSO[] playerItems)
     {
         if (menuMaterials == null || playerItems == null) return false;//비어있으면 false
-        if (menuMaterials.Length != playerItems.Length) MakeTrashFood();  // 정해둔 재료의 양이 다르면 당연히 실패 => 쓰레기 음식을 만드는 함수로 넘어감
+        if (menuMaterials.Length != playerItems.Length) return false; // 재료 개수가 다르면 다음 메뉴를 확인
         
         var sortedMenu = menuMaterials.OrderBy(item => item.itemID).ToList();//메테리얼의 아이템 아이디 기준으로 정렬 => 리스트로 만듬
         var sortedPlayer = playerItems.OrderBy(item => item.itemID).ToList();//아이템 아이디로 똑같은일
