@@ -630,7 +630,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &770192302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -649,6 +649,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  items: []
+  invenCounter: {fileID: 0}
 --- !u!4 &770192303
 Transform:
   m_ObjectHideFlags: 0
@@ -757,7 +759,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1283055062
 RectTransform:
   m_ObjectHideFlags: 0
@@ -916,7 +918,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1311992423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1015,23 +1017,6 @@ MonoBehaviour:
     minNormalAngle: 0
     maxNormalAngle: 0
   interactionDistance: 0.65
-  interactCoolTime: 0.5
---- !u!114 &1311992433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1311992422}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04f6853e05f94a9ca0dcf46d09241d85, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.PlayerHealth
-  maxHealth: 100
-  invincibilityDuration: 1
-  knockbackForce: 6
-  knockbackDuration: 0.2
 --- !u!114 &1311992429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1100,6 +1085,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1311992433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311992422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdcbcbed8d9467cb200e4bd43fc33f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.PlayerInputHandler
 --- !u!1 &1398413733
 GameObject:
   m_ObjectHideFlags: 0
@@ -1192,7 +1189,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1668759839
 RectTransform:
   m_ObjectHideFlags: 0
