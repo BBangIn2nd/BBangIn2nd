@@ -634,7 +634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.PlayerMovement
   moveSpeed: 5
-  runSpeed: 5
+  runSpeed: 8
 --- !u!114 &961746791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16285,11 +16285,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.GameTimeUI
   timeText: {fileID: 1991505293}
---- !u!1 &2130482992 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6684672557098186662, guid: 2fc3d845bad30b943a2cf1c361ae66cb, type: 3}
-  m_PrefabInstance: {fileID: 1336243930}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2130482993 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7724634332571402988, guid: 2fc3d845bad30b943a2cf1c361ae66cb, type: 3}
