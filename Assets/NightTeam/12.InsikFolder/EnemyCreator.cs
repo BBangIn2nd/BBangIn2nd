@@ -12,14 +12,14 @@ namespace NightTeam._12.InsikFolder
         [SerializeField] private Transform spawnPoint;
         
         private InsikEnemyManagement _management;
-        private N_EnemyManager _enemyManager;
+        private N_CustomerManager _customerManager;
         
         private float _creatTime = 0;
 
         private void Awake()
         {
             _management = GetComponent<InsikEnemyManagement>();
-            _enemyManager = GetComponent<N_EnemyManager>();
+            _customerManager = GetComponent<N_CustomerManager>();
         }
 
         private void OnEnable()
@@ -45,7 +45,7 @@ namespace NightTeam._12.InsikFolder
             _creatTime = Random.Range(1f, 10f);
             yield return new WaitForSeconds(_creatTime);
             GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
-            newEnemy.GetComponent<N_EnemyInteract>().SetMenu(_enemyManager.GetMenu());
+            newEnemy.GetComponent<N_CustomerInteract>().SetMenu(_customerManager.GetMenu());
             _management.Enemys.Add(newEnemy);
             _management.ResetPlace();
             _creatTime = 0;

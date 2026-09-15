@@ -16,14 +16,24 @@ using UnityEngine;
 
 namespace NightTeam._03_RealScripts.Enemy
 {
-    public class N_EnemyInteract : MonoBehaviour, N_IInteractable
+    public enum CustomerState
+    {
+        Order,
+        Check,
+        Exit
+    }
+    
+    public class N_CustomerInteract : MonoBehaviour, N_IInteractable
     {
         [SerializeField] private GameObject bubbleChatPrefab;
-
         
         private MenuSO _menu;
         private GameObject _bubbleChatObj;
 
+        private CustomerState _customerState;
+
+        public event Action OnChecked;
+        
         public bool CanInteract { get; private set; } = true;
 
         public void SetMenu(MenuSO menu)
@@ -33,19 +43,51 @@ namespace NightTeam._03_RealScripts.Enemy
         
         public void Interact(N_ModuleOwner owner)
         {
-            ShowBubbleChat();
+            switch (_customerState)
+            {
+                case CustomerState.Order:
+                    Order();        
+                    break;
+                case CustomerState.Check:
+                    if (owner.GetModule<N_HoldModule>().HoldingMenu == null) return;
+                    
+                    if (Check(owner.GetModule<N_HoldModule>().HoldingMenu))
+                    {
+                        Debug.Log("주문 성공!");    
+                    } else
+                    {
+                        Debug.Log("주문 실패....");
+                    }
+
+                    owner.GetModule<N_HoldModule>().DropItem();
+                    _customerState = CustomerState.Exit;
+                    OnChecked?.Invoke();
+                    break;
+                case CustomerState.Exit:
+                    Exit();
+                    break;
+            }
         }
 
+        private void Order()
+        {
+            ShowBubbleChat();
+            _customerState = CustomerState.Check;
+        }
+
+        private bool Check(MenuSO menu) => _menu == menu; 
+
+        private void Exit()
+        {
+            
+        }
+        
         private void ShowBubbleChat()
         {
-            CanInteract = false;
-            
             _bubbleChatObj = Instantiate(bubbleChatPrefab, transform.position + new Vector3(0f, 5f, 0f), Quaternion.identity);
             
             _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat(_menu.enemyChat);
         }
-        
-        
 
         // 굉장히 구시대적인 코드 => 나중에 기회된다면 고쳐보기
         public void BubbleChatDestroy()
