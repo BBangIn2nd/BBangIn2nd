@@ -57,7 +57,7 @@ namespace NightTeam._03_RealScripts.Player.Module
 
             if (num == -1) return null;
 
-            Debug.Log(_interactObj[num].gameObject.name);
+            //Debug.Log(_interactObj[num].gameObject.name);
             N_IInteractable target = _interactObj[num].gameObject.GetComponent<N_IInteractable>();
 
             return target;
