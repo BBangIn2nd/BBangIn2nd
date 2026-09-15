@@ -18,13 +18,13 @@ namespace NightTeam._03_RealScripts.Enemy.BubbleChat
             _text = GetComponentInChildren<TextMeshPro>();
         }
 
-        public void ShowBubbleChat()
+        public void ShowBubbleChat(string enemyChat)
         {
             _seq = DOTween.Sequence();
             
             _seq.Append(_sr.DOFade(1f, 0.3f));
             _seq.AppendInterval(0.3f);
-            _seq.Append(_text.DOText("음식이\n먹고 싶어요.", 1.5f));
+            _seq.Append(_text.DOText(enemyChat, 1.5f));
         }
 
         private void OnDestroy()
