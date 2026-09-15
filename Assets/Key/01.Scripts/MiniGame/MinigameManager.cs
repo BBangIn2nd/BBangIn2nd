@@ -9,7 +9,7 @@ namespace Key._01.Scripts.MiniGame {
 
         [SerializeField] private Transform panelRoot;
 
-        private readonly Dictionary<GameObject, AbstractMinigame> _minigames = new Dictionary<GameObject, AbstractMinigame>();
+        private readonly Dictionary<MiniGameDataSO, AbstractMinigame> _minigames = new Dictionary<MiniGameDataSO, AbstractMinigame>();
         private AbstractMinigame _currentMinigame;
 
         private void Awake() {
@@ -33,19 +33,24 @@ namespace Key._01.Scripts.MiniGame {
             Instance = null;
         }
 
-        public void OpenMinigame(GameObject gamePanel, PlayerInventory inventory,
+        public void OpenMinigame(MiniGameDataSO data, PlayerInventory inventory,
             AbstractInteractable interactable) {
             if (!GameManager.Instance.CanFarm) return;
             if (_currentMinigame != null && _currentMinigame.gameObject.activeSelf) return;
 
-            if (!_minigames.TryGetValue(gamePanel, out AbstractMinigame minigame)) {
-                GameObject instance = Instantiate(gamePanel, panelRoot);
+            if (data == null)
+                throw new MissingReferenceException($"{interactable.name}: MiniGameDataSO가 연결되지 않았습니다.");
+            if (data.prefab == null)
+                throw new MissingReferenceException($"{data.name}: Prefab이 연결되지 않았습니다.");
+
+            if (!_minigames.TryGetValue(data, out AbstractMinigame minigame)) {
+                GameObject instance = Instantiate(data.prefab, panelRoot);
                 minigame = instance.GetComponent<AbstractMinigame>();
-                _minigames.Add(gamePanel, minigame);
+                _minigames.Add(data, minigame);
             }
 
             _currentMinigame = minigame;
-            _currentMinigame.StartGame(inventory, interactable);
+            _currentMinigame.StartGame(data, inventory, interactable);
         }
 
         private void StopCurrentMinigame() {
