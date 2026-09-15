@@ -2,7 +2,7 @@
 
 namespace Key._01.Scripts.MiniGame {
     public abstract class AbstractMinigame : MonoBehaviour {
-        [SerializeField] protected MiniGameDataSO data;
+        protected MiniGameDataSO data;
         
         protected GameObject prefab;
         protected string gameName;
@@ -14,14 +14,12 @@ namespace Key._01.Scripts.MiniGame {
         protected Player.Player player;
 
         private Player.PlayerInventory _inventory;
-        private Item.AbstractInteractable _interactable;
+        protected Item.AbstractInteractable _interactable;
 
         protected virtual void Awake() {
             player = FindFirstObjectByType<Player.Player>();
             if (player == null)
                 throw new MissingReferenceException($"{name}: Player가 씬에 없습니다.");
-            if (data == null)
-                throw new MissingReferenceException($"{name}: MiniGameDataSO가 연결되지 않았습니다.");
         }
 
         protected virtual void OnEnable() {
@@ -48,7 +46,9 @@ namespace Key._01.Scripts.MiniGame {
             timeLimit = data.timeLimit;
         }
 
-        public void StartGame(Player.PlayerInventory inventory, Item.AbstractInteractable interactable) {
+        public void StartGame(MiniGameDataSO data, Player.PlayerInventory inventory,
+            Item.AbstractInteractable interactable) {
+            this.data = data;
             _inventory = inventory;
             _interactable = interactable;
             gameObject.SetActive(true);
@@ -56,8 +56,8 @@ namespace Key._01.Scripts.MiniGame {
 
         protected bool CompleteGame() {
             isPlaying = false;
-            bool isCollected = _interactable.Collect(_inventory, data.ownerItem);
-            if (isCollected) player.SkillLevelCompo.LevelUp(data.ownerItem);
+            bool isCollected = _interactable.Collect(_inventory);
+            if (isCollected) player.SkillLevelCompo.LevelUp(_interactable.ItemData);
             return isCollected;
         }
 
@@ -67,6 +67,7 @@ namespace Key._01.Scripts.MiniGame {
         }
 
         protected virtual void OnDisable() {
+            data = null;
             _inventory = null;
             _interactable = null;
         }
