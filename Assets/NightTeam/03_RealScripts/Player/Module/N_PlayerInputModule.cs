@@ -20,12 +20,12 @@ namespace NightTeam._03_RealScripts.Player.Module
             _holdModule = owner.GetModule<N_HoldModule>();
         }
         
-        
         public void AfterInit()
         {
             playerInput.MoveDir.OnValueChanged += OnHandleMove;
             playerInput.MoveDir.OnValueChanged += OnHandleChangeForward;
             playerInput.OnInteractPressed += OnHandleInteract;
+            playerInput.OnAttackPressed += OnHandleAttack;
         }
 
         private void OnHandleChangeForward(Vector2 prev, Vector2 now)
@@ -43,6 +43,11 @@ namespace NightTeam._03_RealScripts.Player.Module
         private void OnHandleMove(Vector2 prev, Vector2 now)
         {
             _movementModule.SetMovement(now);
+        }
+
+        private void OnHandleAttack()
+        {
+            //TODO : 공격 채우기
         }
     }
 }
