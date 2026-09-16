@@ -290,6 +290,8 @@ MonoBehaviour:
   itemSpawns:
   - prefab: {fileID: 6195673658314120887, guid: b9121d0b7f2a6d948b0f80979c94ba23, type: 3}
     count: 5
+  - prefab: {fileID: 6195673658314120887, guid: 9a357ea3447004946a244eaa27ebf450, type: 3}
+    count: 5
   animalSpawns:
   - prefab: {fileID: 6980449110460165543, guid: c1d09d4f7aef27b408635a02d25bf825, type: 3}
     count: 3
@@ -18976,6 +18978,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 378855649}
   m_CullTransparentMesh: 1
+--- !u!1001 &396538587
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 160210374808282840, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 610133419085202045, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804653877136228384, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5786158331694819277, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_Name
+      value: Dredge
+      objectReference: {fileID: 0}
+    - target: {fileID: 5786158331694819277, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bd43019108d90a04a85cc091128ec0d4, type: 3}
 --- !u!1 &513646356
 GameObject:
   m_ObjectHideFlags: 0
@@ -19584,7 +19655,7 @@ MonoBehaviour:
   interactionCollider: {fileID: 2118767232}
   whatIsItem:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
@@ -53731,6 +53802,9 @@ MonoBehaviour:
     initialSize: 1
     sceneObjects:
     - {fileID: 1002569111}
+  - prefab: {fileID: 6195673658314120887, guid: 9a357ea3447004946a244eaa27ebf450, type: 3}
+    initialSize: 5
+    sceneObjects: []
   minSpawnDistance: 0.5
   maxSpawnAttempts: 30
 --- !u!1 &1991505291
@@ -54726,3 +54800,4 @@ SceneRoots:
   - {fileID: 513646357}
   - {fileID: 521680596}
   - {fileID: 1900441632}
+  - {fileID: 396538587}

@@ -43,10 +43,13 @@ namespace Key._01.Scripts.MiniGame {
             if (data.prefab == null)
                 throw new MissingReferenceException($"{data.name}: Prefab이 연결되지 않았습니다.");
 
-            if (!_minigames.TryGetValue(data, out AbstractMinigame minigame)) {
+            if (!_minigames.TryGetValue(data, out AbstractMinigame minigame) || minigame == null) {
                 GameObject instance = Instantiate(data.prefab, panelRoot);
                 minigame = instance.GetComponent<AbstractMinigame>();
-                _minigames.Add(data, minigame);
+                if (minigame == null)
+                    throw new MissingComponentException($"{data.prefab.name}: AbstractMinigame이 없습니다.");
+
+                _minigames[data] = minigame;
             }
 
             _currentMinigame = minigame;
