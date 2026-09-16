@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
-  m_Name: Chocolate
+  m_Name: AppleOne
   m_EditorClassIdentifier: Assembly-CSharp::MenuSO
-  menuName: im
+  menuName: AppleOne
   price: 2
   rank: 0
   itemSOList:
-  - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
+  - {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
   prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
-  enemyChat: "\uD638\uBC15 \uD558\uB098\n\uC8FC\uC138\uC694."
+  enemyChat: "\uC0AC\uACFC \uD558\uB098."
