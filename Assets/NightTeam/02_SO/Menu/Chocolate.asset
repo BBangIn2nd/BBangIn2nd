@@ -18,4 +18,4 @@ MonoBehaviour:
   itemSOList:
   - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
   prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
-  enemyChat: "\uC548\uB155\uD558\uC138\uC694."
+  enemyChat: "\uD638\uBC15 \uD558\uB098\n\uC8FC\uC138\uC694."
