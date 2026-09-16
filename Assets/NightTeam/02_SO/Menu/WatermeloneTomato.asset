@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: WatermeloneTomato
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: WatermeloneTomato
+  price: 2
+  rank: 0
+  itemSOList:
+  - {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+  - {fileID: 11400000, guid: 9d7851a29164e6c43bd606fb33119e9c, type: 2}
+  prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
+  enemyChat: "\uC218\uBC15\uC774\uB791 \uD1A0\uB9C8\uD1A0\uB85C \n\uD654\uCC44\uB97C
+    \uC8FC\uC138\uC694"
