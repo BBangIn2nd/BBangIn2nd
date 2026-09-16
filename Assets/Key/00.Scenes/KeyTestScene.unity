@@ -296,6 +296,11 @@ MonoBehaviour:
   plantSpawns:
   - prefab: {fileID: 7500000000000000000, guid: 0f31a6e8cde74abf980d4f1c2b765406, type: 3}
     count: 3
+  safePlantSpawns: []
+  itemSpawnRange: {fileID: 24740573}
+  animalSpawnRange: {fileID: 24740573}
+  plantSpawnRange: {fileID: 24740573}
+  safePlantSpawnRange: {fileID: 24740573}
 --- !u!1 &36726427
 GameObject:
   m_ObjectHideFlags: 0
@@ -19230,12 +19235,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 855315530}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1900441632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &874490452
 GameObject:
@@ -19742,7 +19747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadowReveal
   shadowTilemap: {fileID: 1432293950}
-  revealRadius: 1
+  revealRadius: 5
 --- !u!1 &971244569
 GameObject:
   m_ObjectHideFlags: 0
@@ -20436,7 +20441,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1527
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -20708,6 +20713,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.MonsterTaxi.MonsterTaxi
   targetPosition: {fileID: 1645497498}
   data: {fileID: 11400000, guid: f4b1935ab35a1324a8b3f04b2d6dca62, type: 2}
+  blackUI: {fileID: 0}
 --- !u!58 &1285659818
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -53220,6 +53226,7 @@ MonoBehaviour:
   realSecondsPerTick: 30
   gameMinutesPerTick: 15
   nightStage2Duration: 60
+  mainMenuUI: {fileID: 1063777719}
 --- !u!1 &1685452802
 GameObject:
   m_ObjectHideFlags: 0
@@ -53669,6 +53676,7 @@ Transform:
   - {fileID: 1901929743}
   - {fileID: 1666392132}
   - {fileID: 35329057}
+  - {fileID: 855315532}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1901929742
@@ -53723,10 +53731,6 @@ MonoBehaviour:
     initialSize: 1
     sceneObjects:
     - {fileID: 1002569111}
-  - prefab: {fileID: 7500000000000000000, guid: 0f31a6e8cde74abf980d4f1c2b765406, type: 3}
-    initialSize: 1
-    sceneObjects: []
-  spawnRange: {fileID: 24740573}
   minSpawnDistance: 0.5
   maxSpawnAttempts: 30
 --- !u!1 &1991505291
@@ -54354,7 +54358,6 @@ GameObject:
   - component: {fileID: 2124953780}
   - component: {fileID: 2124953783}
   - component: {fileID: 2124953782}
-  - component: {fileID: 2124953781}
   - component: {fileID: 2124953784}
   m_Layer: 5
   m_Name: GameTimeDisplay
@@ -54378,67 +54381,11 @@ RectTransform:
   - {fileID: 1991505292}
   m_Father: {fileID: 1076531124}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -100, y: -50}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -25}
   m_SizeDelta: {x: 160, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2124953781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2124953779}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 0
-  m_TargetGraphic: {fileID: 2124953782}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1901929742}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2124953782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54446,7 +54393,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2124953779}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -54571,7 +54518,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8200000000000000001}
   - component: {fileID: 8200000000000000002}
-  - component: {fileID: 8200000000000000003}
   - component: {fileID: 8200000000000000004}
   m_Layer: 5
   m_Name: PlayerHealthDisplay
@@ -54608,36 +54554,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8200000000000000000}
   m_CullTransparentMesh: 1
---- !u!114 &8200000000000000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8200000000000000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.12, g: 0.03, b: 0.03, a: 0.9}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &8200000000000000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54801,7 +54717,6 @@ SceneRoots:
   - {fileID: 1645497498}
   - {fileID: 780961459}
   - {fileID: 4674235951892363023}
-  - {fileID: 1900441632}
   - {fileID: 1837702319}
   - {fileID: 902976673}
   - {fileID: 1998020849}
@@ -54810,4 +54725,4 @@ SceneRoots:
   - {fileID: 823428229}
   - {fileID: 513646357}
   - {fileID: 521680596}
-  - {fileID: 855315532}
+  - {fileID: 1900441632}
