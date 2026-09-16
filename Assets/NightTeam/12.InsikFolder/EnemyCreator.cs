@@ -8,6 +8,7 @@ namespace NightTeam._12.InsikFolder
     [RequireComponent(typeof(InsikEnemyManagement))]
     public class EnemyCreator : MonoBehaviour
     {
+        [SerializeField] private int CustomerLimit = 1;
         [SerializeField] private GameObject enemyPrefab;
         [SerializeField] private Transform spawnPoint;
         
@@ -31,7 +32,15 @@ namespace NightTeam._12.InsikFolder
 
         private void Ins()
         {
-            StartCoroutine(InstanceWait());
+            --CustomerLimit;
+            if (CustomerLimit > 0)
+            {
+                StartCoroutine(InstanceWait());
+            }
+            else
+            {
+                Debug.Log("손놈의 위압이 사라졌다.");
+            }
             
         }
 
