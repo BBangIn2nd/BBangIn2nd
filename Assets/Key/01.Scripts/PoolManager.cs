@@ -16,6 +16,7 @@ namespace Key._01.Scripts {
         public static PoolManager Instance { get; private set; }
 
         [SerializeField] private PoolEntry[] pools = Array.Empty<PoolEntry>();
+        [SerializeField] private Collider2D spawnRange;
         [SerializeField, Min(0f)] private float minSpawnDistance = 0.5f;
         [SerializeField, Min(1)] private int maxSpawnAttempts = 30;
         private readonly Dictionary<GameObject, Queue<GameObject>> _pools = new Dictionary<GameObject, Queue<GameObject>>();
@@ -31,6 +32,8 @@ namespace Key._01.Scripts {
             }
 
             Instance = this;
+            if (spawnRange == null)
+                throw new MissingReferenceException($"{name}: Spawn Range가 연결되지 않았습니다.");
 
             _poolRoot = new GameObject("Inactive Pool").transform;
             _poolRoot.SetParent(transform, false);
@@ -98,40 +101,36 @@ namespace Key._01.Scripts {
             return instance;
         }
 
-        public GameObject RandomSpawn(GameObject prefab, Collider2D spawnRange) {
+        public GameObject RandomSpawn(GameObject prefab) {
             if (prefab == null) throw new ArgumentNullException(nameof(prefab));
-            if (spawnRange == null) throw new ArgumentNullException(nameof(spawnRange));
 
             Bounds bounds = spawnRange.bounds;
+            Vector2? fallbackPosition = null;
             for (int i = 0; i < maxSpawnAttempts; i++) {
                 float posX = Random.Range(bounds.min.x, bounds.max.x);
                 float posY = Random.Range(bounds.min.y, bounds.max.y);
                 Vector2 position = new Vector2(posX, posY);
 
                 if (!spawnRange.OverlapPoint(position)) continue;
-                if (IsPositionAvailable(prefab, position))
+
+                fallbackPosition = position;
+                if (IsPositionAvailable(position))
                     return Spawn(prefab, new Vector3(position.x, position.y, spawnRange.transform.position.z));
             }
 
-            return null;
-        }
-
-        private bool IsPositionAvailable(GameObject prefab, Vector2 position) {
-            float minDistanceSqr = minSpawnDistance * minSpawnDistance;
-            Renderer candidateRenderer = prefab.GetComponentInChildren<Renderer>();
-            Bounds candidateBounds = default;
-            if (candidateRenderer != null) {
-                candidateBounds = candidateRenderer.bounds;
-                candidateBounds.center += (Vector3)position - prefab.transform.position;
+            if (fallbackPosition.HasValue) {
+                Vector2 position = fallbackPosition.Value;
+                return Spawn(prefab, new Vector3(position.x, position.y, spawnRange.transform.position.z));
             }
 
+            throw new InvalidOperationException($"{spawnRange.name}: 스폰 구역 내부 위치를 찾을 수 없습니다.");
+        }
+
+        private bool IsPositionAvailable(Vector2 position) {
+            float minDistanceSqr = minSpawnDistance * minSpawnDistance;
             foreach (GameObject instance in _activeObjects) {
                 if (instance == null) continue;
                 if (((Vector2)instance.transform.position - position).sqrMagnitude < minDistanceSqr) return false;
-
-                Renderer activeRenderer = instance.GetComponentInChildren<Renderer>();
-                if (candidateRenderer != null && activeRenderer != null
-                    && candidateBounds.Intersects(activeRenderer.bounds)) return false;
             }
 
             return true;

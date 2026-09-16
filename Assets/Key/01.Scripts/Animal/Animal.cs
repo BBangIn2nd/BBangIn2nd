@@ -142,8 +142,11 @@ namespace Key._01.Scripts.Animal {
             _rb.linearVelocity = Vector2.zero;
             _rb.simulated = false;
 
-            if (data.dropItem != null) {
-                FindPlayer().InventoryCompo.AddItem(data.dropItem, data.dropCount);
+            if (data.dropItem != null && data.dropItem.prefab != null) {
+                for (int i = 0; i < data.dropCount; i++) {
+                    Vector2 offset = Random.insideUnitCircle * 0.3f;
+                    PoolManager.Instance.Spawn(data.dropItem.prefab, transform.position + (Vector3)offset);
+                }
             }
 
             PoolManager.Instance.Return(gameObject);

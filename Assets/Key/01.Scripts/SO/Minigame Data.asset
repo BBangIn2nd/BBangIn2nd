@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Minigame Data
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.MiniGame.MiniGameDataSO
   prefab: {fileID: 6684672557098186662, guid: 2fc3d845bad30b943a2cf1c361ae66cb, type: 3}
+  ownerItem: {fileID: 11400000, guid: b7a333a169ad0724fa92a137b73f681c, type: 2}
   gameName: Test
   description: test
   minigameType: 2

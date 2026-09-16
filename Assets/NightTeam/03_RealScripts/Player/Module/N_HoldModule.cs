@@ -16,8 +16,7 @@ public class N_HoldModule : MonoBehaviour, N_IModule
     public GameObject CurrentHoldingObject => IsHolding ? _heldItems.Peek() : null;
 
     private bool _isHoldFood;
-    private GameObject _holdingFood; 
-    public MenuSO HoldingMenu { get; private set; }
+    private GameObject _holdingFood;
     
     public void Initialize(N_ModuleOwner owner)
     {
@@ -47,7 +46,6 @@ public class N_HoldModule : MonoBehaviour, N_IModule
         if (menuSO == null) return;
         if (_isHoldFood) return;
         
-        HoldingMenu = menuSO;
         _isHoldFood = true;
         _holdingFood = Instantiate(menuSO.prefab, transform, false);
 

@@ -1,15 +1,18 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
-using DG.Tweening;
 using NightTeam._03_RealScripts.Enemy;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InsikEnemyManagement : MonoBehaviour
 {
-    public List<GameObject> Enemys = new();
+    public List<GameObject> Enemys = new List<GameObject>();
     [SerializeField] private Transform[] Target;
     [SerializeField] private Transform[] Waypoints;
-    private readonly float _speed = 0.5f;
+    float _speed = 0.5f;
+
+    public event Action OnEnemyGone;
 
     private void Awake()
     {
@@ -19,23 +22,23 @@ public class InsikEnemyManagement : MonoBehaviour
     private void Update()
     {
         if (Enemys.Count == 0) return;
-    }
 
-    public event Action OnEnemyGone;
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            Sequence seq = DOTween.Sequence();
 
-    public void SetEnemy()
-    {
-        var seq = DOTween.Sequence();
-
-        for (var i = 0; i < Waypoints.Length; i++)
-            seq.Append(Enemys[0].transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
-
-        seq.SetLink(Enemys[0].gameObject);
-
-        Enemys[0].GetComponent<N_CustomerInteract>().BubbleChatDestroy();
-        Enemys.RemoveAt(0);
-
-        EnemyGone();
+            for (int i = 0; i < Waypoints.Length; i++)
+            {
+                seq.Append(Enemys[0].transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
+            }
+            
+            seq.SetLink(Enemys[0].gameObject);
+            
+            Enemys[0].GetComponent<N_EnemyInteract>().BubbleChatDestroy();
+            Enemys.RemoveAt(0);
+            
+            EnemyGone();
+        }
     }
 
     private void EnemyGone()
@@ -46,19 +49,23 @@ public class InsikEnemyManagement : MonoBehaviour
 
     private void SetPlace()
     {
-        var seq = DOTween.Sequence();
+        Sequence seq = DOTween.Sequence();
         if (Enemys.Count == 0) return;
-
-        for (var i = 0; i < Enemys.Count; i++)
+        
+        for (int i = 0; i < Enemys.Count; i++)
+        {
             seq.Append(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
+        }
     }
-
+    
     public void ResetPlace()
     {
-        var seq = DOTween.Sequence();
+        Sequence seq = DOTween.Sequence();
         if (Enemys.Count == 0) return;
-
-        for (var i = 0; i < Enemys.Count; i++)
+        
+        for (int i = 0; i < Enemys.Count; i++)
+        {
             seq.Join(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
+        }
     }
 }

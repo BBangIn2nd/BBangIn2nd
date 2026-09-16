@@ -48,7 +48,7 @@ namespace Key._01.Scripts.MiniGame {
         protected override void OnEnable() {
             base.OnEnable();
 
-            int skillLevel = player.SkillLevelCompo.GetSkillLevel(_interactable.ItemData);
+            int skillLevel = player.SkillLevelCompo.GetSkillLevel(data.ownerItem);
             _currentPerClick = perClick + perClickIncreasePerLevel * skillLevel;
             _currentMinusPerFrame = Mathf.Max(0f, minusPerFrame - minusPerFrameDecreasePerLevel * skillLevel);
             _isCleared = false;
