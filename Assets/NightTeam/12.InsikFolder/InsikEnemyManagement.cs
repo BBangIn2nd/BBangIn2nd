@@ -10,9 +10,8 @@ public class InsikEnemyManagement : MonoBehaviour
     [SerializeField] private Transform[] Target;
     [SerializeField] private Transform[] Waypoints;
     private readonly float _speed = 0.5f;
-    private Sequence _lineMovement;
 
-    private void Start()
+    private void Awake()
     {
         SetPlace();
     }
@@ -26,19 +25,14 @@ public class InsikEnemyManagement : MonoBehaviour
 
     public void SetEnemy()
     {
-        if (Enemys.Count == 0) return;
-        _lineMovement?.Kill();
-        GameObject departingCustomer = Enemys[0];
         var seq = DOTween.Sequence();
 
         for (var i = 0; i < Waypoints.Length; i++)
-            seq.Append(departingCustomer.transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
+            seq.Append(Enemys[0].transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
 
-        seq.SetLink(departingCustomer);
-        seq.OnComplete(() => Destroy(departingCustomer));
-        if (Waypoints.Length == 0) Destroy(departingCustomer);
+        seq.SetLink(Enemys[0].gameObject);
 
-        departingCustomer.GetComponent<N_CustomerInteract>().BubbleChatDestroy();
+        Enemys[0].GetComponent<N_CustomerInteract>().BubbleChatDestroy();
         Enemys.RemoveAt(0);
 
         EnemyGone();
@@ -52,34 +46,19 @@ public class InsikEnemyManagement : MonoBehaviour
 
     private void SetPlace()
     {
-        MoveLine(false);
-    }
+        var seq = DOTween.Sequence();
+        if (Enemys.Count == 0) return;
 
-    private void MoveLine(bool moveTogether)
-    {
-        _lineMovement?.Kill();
-        if (Enemys.Count == 0 || Target.Length == 0) return;
-        _lineMovement = DOTween.Sequence().SetLink(gameObject);
-
-        for (var i = 0; i < Mathf.Min(Enemys.Count, Target.Length); i++)
-        {
-            GameObject customer = Enemys[i];
-            var move = customer.transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine);
-            if (i == 0)
-            {
-                move.OnComplete(() =>
-                {
-                    if (customer != null && Enemys.Count > 0 && Enemys[0] == customer)
-                        customer.GetComponent<N_CustomerInteract>().ArriveAtCounter();
-                });
-            }
-            if (moveTogether) _lineMovement.Join(move);
-            else _lineMovement.Append(move);
-        }
+        for (var i = 0; i < Enemys.Count; i++)
+            seq.Append(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
     }
 
     public void ResetPlace()
     {
-        MoveLine(true);
+        var seq = DOTween.Sequence();
+        if (Enemys.Count == 0) return;
+
+        for (var i = 0; i < Enemys.Count; i++)
+            seq.Join(Enemys[i].transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine));
     }
 }

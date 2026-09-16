@@ -1,4 +1,3 @@
-using System;
 using Key._01.Scripts.Item;
 using UnityEngine;
 
@@ -23,9 +22,4 @@ public class MenuSO : ScriptableObject
     
     public GameObject prefab;
     [TextArea] public string enemyChat;
-
-    private void OnValidate()
-    {
-        menuName = name;
-    }
 }

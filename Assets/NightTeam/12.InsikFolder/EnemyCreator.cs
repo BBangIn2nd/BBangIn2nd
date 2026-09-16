@@ -45,7 +45,7 @@ namespace NightTeam._12.InsikFolder
             _creatTime = Random.Range(1f, 10f);
             yield return new WaitForSeconds(_creatTime);
             GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
-            _customerManager.RegisterCustomer(newEnemy.GetComponent<N_CustomerInteract>());
+            newEnemy.GetComponent<N_CustomerInteract>().SetMenu(_customerManager.GetMenu());
             _management.Enemys.Add(newEnemy);
             _management.ResetPlace();
             _creatTime = 0;
