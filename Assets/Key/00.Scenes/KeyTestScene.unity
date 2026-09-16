@@ -39161,7 +39161,7 @@ GameObject:
   - component: {fileID: 1529323442}
   - component: {fileID: 1529323440}
   - component: {fileID: 1529323441}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ShadowOverlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
