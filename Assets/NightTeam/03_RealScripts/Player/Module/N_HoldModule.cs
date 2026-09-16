@@ -64,6 +64,7 @@ public class N_HoldModule : MonoBehaviour, N_IModule
             Destroy(_holdingFood);
             _holdingFood = null;
             _isHoldFood = false;
+            HoldingMenu = null;
 
             return null;
         } 
