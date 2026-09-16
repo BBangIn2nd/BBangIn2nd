@@ -17,6 +17,6 @@ MonoBehaviour:
   rank: 0
   itemSOList:
   - {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
-  - {fileID: 11400000, guid: 9d7851a29164e6c43bd606fb33119e9c, type: 2}
+  - {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
   prefab: {fileID: 4319463541193932170, guid: cbbf94d503c371144b42c3beb0a75bd1, type: 3}
   enemyChat: "\uC548\uB155\uD558\uC138\uC694.\n\uBC18\uAC11\uC2B5\uB2C8\uB2E4."
