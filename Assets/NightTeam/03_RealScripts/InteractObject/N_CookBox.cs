@@ -15,6 +15,7 @@ public class N_CookBox : MonoBehaviour, N_IInteractable
     public bool CanInteract { get; private set;  } = true;
     public void Interact(N_ModuleOwner owner)
     {
+        if (!owner.GetModule<N_HoldModule>().CanPickUp) return;
         _items = owner.GetModule<N_HoldModule>().DropItem();
 
         _menu = makeFood.FindMatchingMenu(_items);

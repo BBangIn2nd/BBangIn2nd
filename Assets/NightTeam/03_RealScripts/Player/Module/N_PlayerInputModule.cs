@@ -10,22 +10,22 @@ namespace NightTeam._03_RealScripts.Player.Module
         private N_MovementModule _movementModule;
         private N_InteractModule _interactModule;
         private N_RenderModule _renderModule;
-        private N_HoldModule _holdModule;
+        private N_AttackModule _attackModule;
 
         public void Initialize(N_ModuleOwner owner)
         {
             _movementModule = owner.GetModule<N_MovementModule>();
             _interactModule = owner.GetModule<N_InteractModule>();
             _renderModule = owner.GetModule<N_RenderModule>();
-            _holdModule = owner.GetModule<N_HoldModule>();
+            _attackModule = owner.GetModule<N_AttackModule>();
         }
-        
         
         public void AfterInit()
         {
             playerInput.MoveDir.OnValueChanged += OnHandleMove;
             playerInput.MoveDir.OnValueChanged += OnHandleChangeForward;
             playerInput.OnInteractPressed += OnHandleInteract;
+            playerInput.OnAttackPressed += OnHandleAttack;
         }
 
         private void OnHandleChangeForward(Vector2 prev, Vector2 now)
@@ -43,6 +43,11 @@ namespace NightTeam._03_RealScripts.Player.Module
         private void OnHandleMove(Vector2 prev, Vector2 now)
         {
             _movementModule.SetMovement(now);
+        }
+
+        private void OnHandleAttack()
+        {
+            _attackModule.TryAttack();
         }
     }
 }
