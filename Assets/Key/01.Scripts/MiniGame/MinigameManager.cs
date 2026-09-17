@@ -39,16 +39,14 @@ namespace Key._01.Scripts.MiniGame {
             if (_currentMinigame != null && _currentMinigame.gameObject.activeSelf) return;
 
             if (data == null)
-                throw new MissingReferenceException($"{interactable.name}: MiniGameDataSO가 연결되지 않았습니다.");
+                throw new MissingReferenceException("MiniGameDataSO null");
             if (data.prefab == null)
-                throw new MissingReferenceException($"{data.name}: Prefab이 연결되지 않았습니다.");
+                throw new MissingReferenceException("Prefab null");
 
             if (!_minigames.TryGetValue(data, out AbstractMinigame minigame) || minigame == null) {
                 GameObject instance = Instantiate(data.prefab, panelRoot);
                 minigame = instance.GetComponent<AbstractMinigame>();
-                if (minigame == null)
-                    throw new MissingComponentException($"{data.prefab.name}: AbstractMinigame이 없습니다.");
-
+                
                 _minigames[data] = minigame;
             }
 

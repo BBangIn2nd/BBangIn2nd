@@ -1,6 +1,6 @@
 using System;
+using Key._01.Scripts.Player;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public enum GameState {
     Day,
@@ -26,10 +26,6 @@ public class GameManager : MonoBehaviour {
     public int CurrentMinute => Mathf.FloorToInt(GameTime % 60f);
     public string CurrentTimeText => $"{CurrentHour:00}:{CurrentMinute:00}";
 
-    public float RemainingDayTime => IsDay
-        ? Mathf.Max(0f, NightStage1StartTime - GameTime)
-        : 0f;
-
     [SerializeField, Range(0, 23)] private int startHour = 10;
 
     [SerializeField, InspectorName("Night Stage 1 Start Hour"), Range(1, 24)]
@@ -50,6 +46,8 @@ public class GameManager : MonoBehaviour {
     [SerializeField, InspectorName("Night Stage 3 Start Delay (Game Minutes)"), Min(1)]
     private int nightStage2Duration = 60;
 
+    [SerializeField] private Player player;
+
     public Action OnGameStart;
     public Action OnDayStart;
     public Action OnNightStart;
@@ -59,7 +57,6 @@ public class GameManager : MonoBehaviour {
     public Action OnNightStage3Start;
 
     public Action OnGameTimeChanged;
-    public Action OnGamePaused;
     public Action OnGameResumed;
 
     private float _realTimeAccumulator;
@@ -95,6 +92,14 @@ public class GameManager : MonoBehaviour {
             DontDestroyOnLoad(this.gameObject);
             GameTime = startHour * 60f;
         }
+    }
+
+    private void OnEnable() {
+        player.HealthCompo.OnDead += PauseGame;
+    }
+    
+    private void OnDisable() {
+        player.HealthCompo.OnDead -= PauseGame;
     }
 
 
@@ -149,7 +154,6 @@ public class GameManager : MonoBehaviour {
 
         CurrentGameState = GameState.NightStage1;
 
-        OnNightStart?.Invoke();
         OnNightStage1Start?.Invoke();
     }
 
@@ -167,13 +171,16 @@ public class GameManager : MonoBehaviour {
         OnNightStage3Start?.Invoke();
     }
 
+    public void NightSceneStart() {
+        OnNightStart?.Invoke();
+    }
+
     public void PauseGame() {
         if (IsGamePaused) return;
 
         _timeScaleBeforePause = Time.timeScale;
         Time.timeScale = 0f;
         IsGamePaused = true;
-        OnGamePaused?.Invoke();
     }
 
     public void ResumeGame() {
