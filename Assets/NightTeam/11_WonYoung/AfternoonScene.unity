@@ -654,7 +654,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &497395778
 RectTransform:
   m_ObjectHideFlags: 0
@@ -905,8 +905,8 @@ MonoBehaviour:
   nightUI: {fileID: 1601463904}
   OwnerTalkText: {fileID: 1538213536}
   OwnTalk:
-  - "\uCD5C\uC131\uC6B1"
-  - "\uBEA8 \uC9DD!\uC9DD!\uC9DD!"
+  - "\uC2F8\uB2E4 \uC2F8! [\uC0C1\uC810\uBA85] \uC2F8\uB2E4 \uC2F8!"
+  - "\u3141\u3134\u3147\u3141\u3134\u3147"
   - "\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147\u3147"
   OwnNoMoneyTalk: []
 --- !u!1 &648648474
