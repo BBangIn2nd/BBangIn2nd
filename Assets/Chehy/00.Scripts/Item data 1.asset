@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item data 1
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
   itemID: 1
-  itemName: "\uC5F0\uADFC"
-  itemDesc: "\uB2EC\uB2EC\uD55C \uC5F0\uADFC"
+  itemName: meat
+  itemDesc: good meat
   prefab: {fileID: 0}
   sprite: {fileID: 21300000, guid: 9dbbe9b2f75421e4084c63c05a4591bb, type: 3}
