@@ -19522,7 +19522,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RevealPainter
   nearRadius: 5.48
-  nearShadowAlpha: 0.95
+  nearShadowAlpha: 0
   player: {fileID: 961746787}
   shadowRenderer: {fileID: 1529323440}
   paintShader: {fileID: 4800000, guid: 017651f2255f5ac40a6ef370d1c748de, type: 3}
