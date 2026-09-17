@@ -13,7 +13,9 @@ namespace NightTeam._03_RealScripts
 
         public event Action OnSprintPressed;
         public event Action OnInteractPressed;
-
+        public event Action OnAttackPressed;
+        
+        
         private void OnEnable()
         {
             if (_controls == null)
@@ -37,7 +39,8 @@ namespace NightTeam._03_RealScripts
 
         public void OnSprint(InputAction.CallbackContext context)
         {
-            OnSprintPressed?.Invoke();
+            if (context.performed)
+                OnSprintPressed?.Invoke();
         }
 
         public void OnInteract(InputAction.CallbackContext context)
@@ -45,6 +48,12 @@ namespace NightTeam._03_RealScripts
             if (!context.started) return;
 
             OnInteractPressed?.Invoke();
+        }
+
+        public void OnAttack(InputAction.CallbackContext context)
+        {
+            if (!context.started) return;
+            OnAttackPressed?.Invoke();
         }
     }
 }
