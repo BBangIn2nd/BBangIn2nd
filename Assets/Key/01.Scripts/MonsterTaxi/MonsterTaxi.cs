@@ -20,7 +20,6 @@ namespace Key._01.Scripts.MonsterTaxi {
         private bool _isCoolingDown;
 
         private void Awake() {
-            blackUI.DOFade(0f, 0.5f);
             _txt = questionUI.GetComponentInChildren<TextMeshProUGUI>();
         }
 
