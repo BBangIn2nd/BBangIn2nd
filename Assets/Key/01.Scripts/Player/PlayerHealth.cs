@@ -86,9 +86,9 @@ namespace Key._01.Scripts.Player {
         }
 
         private void Die() {
-            
+            StopInvincibility();
+            _playerMovement.StopKnockback();
             OnDead?.Invoke();
-            gameObject.SetActive(false); //임시
         }
     }
 }

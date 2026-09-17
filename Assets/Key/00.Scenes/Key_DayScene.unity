@@ -295,8 +295,10 @@ MonoBehaviour:
   itemSpawns:
   - prefab: {fileID: 6195673658314120887, guid: b9121d0b7f2a6d948b0f80979c94ba23, type: 3}
     count: 5
+    spawnRange: {fileID: 24740573}
   - prefab: {fileID: 6195673658314120887, guid: 9a357ea3447004946a244eaa27ebf450, type: 3}
     count: 5
+    spawnRange: {fileID: 24740573}
   animalSpawns:
   - prefab: {fileID: 6980449110460165543, guid: c1d09d4f7aef27b408635a02d25bf825, type: 3}
     count: 3
@@ -304,7 +306,6 @@ MonoBehaviour:
   - prefab: {fileID: 7500000000000000000, guid: 0f31a6e8cde74abf980d4f1c2b765406, type: 3}
     count: 3
   safePlantSpawns: []
-  itemSpawnRange: {fileID: 24740573}
   animalSpawnRange: {fileID: 24740573}
   plantSpawnRange: {fileID: 24740573}
   safePlantSpawnRange: {fileID: 24740573}

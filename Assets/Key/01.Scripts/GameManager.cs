@@ -1,6 +1,5 @@
 using System;
 using DG.Tweening;
-using Key._01.Scripts.Player;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,7 +47,6 @@ public class GameManager : MonoBehaviour {
     [SerializeField, InspectorName("Night Stage 3 Start Delay (Game Minutes)"), Min(1)]
     private int nightStage2Duration = 60;
 
-    [SerializeField] private Player player;
     [SerializeField] private Image blackUI;
 
     public Action OnGameStart;
@@ -96,15 +94,6 @@ public class GameManager : MonoBehaviour {
             GameTime = startHour * 60f;
         }
     }
-
-    private void OnEnable() {
-        player.HealthCompo.OnDead += PauseGame;
-    }
-    
-    private void OnDisable() {
-        player.HealthCompo.OnDead -= PauseGame;
-    }
-
 
     private void Update() {
         if (!IsGameStarted || CurrentGameState == GameState.NightStage3) return;

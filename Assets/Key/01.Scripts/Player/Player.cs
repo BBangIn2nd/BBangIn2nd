@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using Random = UnityEngine.Random;
+using UnityEngine.SceneManagement;
 
 namespace Key._01.Scripts.Player {
     [DefaultExecutionOrder(-100)]
@@ -15,8 +15,7 @@ namespace Key._01.Scripts.Player {
         public PlayerHealth HealthCompo { get; private set; }
         public PlayerInputHandler InputCompo { get; private set; }
         
-        [SerializeField] private int minLoseMoneyAmount;
-        [SerializeField] private int maxLoseMoneyAmount;
+        private const int MaxLoseMoneyAmount = 1000;
         
         private void Awake() {
             InteractCompo = GetComponent<PlayerInteract>();
@@ -37,17 +36,12 @@ namespace Key._01.Scripts.Player {
         }
 
         private int CalcLoseMoneyAmount() {
-            int a = InventoryCompo.CurrentMoney * (1 / 10);
-            a = Random.Range(a - 50 , a + 50);
-            a = Mathf.Clamp(a, minLoseMoneyAmount, maxLoseMoneyAmount);
-            Debug.Log(a);
-            return a;
+            return Mathf.Min(InventoryCompo.CurrentMoney / 10, MaxLoseMoneyAmount);
         }
         
         private void Dead() {
             InventoryCompo.CurrentMoney -= CalcLoseMoneyAmount();
-            Debug.Log(InventoryCompo.CurrentMoney);
-            gameObject.SetActive(false);
+            SceneManager.LoadScene("NightScene");
         }
     }
 }
