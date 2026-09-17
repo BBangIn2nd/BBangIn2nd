@@ -1,13 +1,16 @@
 using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class AboutSampleInventorydsgh : MonoBehaviour
 {
     [SerializeField] private Image[] inventorySlots; // 인벤토리 슬롯임
-    [SerializeField] private PlayerInventory inven; // 이건 은영이 코드 대충 그 슬롯 최대 거시기 하려고 선언
+    [SerializeField] private PlayerInventory inven; // 이건 최대 슬롯 갯수
+    private Dictionary<ItemSO, int> ItemAmountCounter = new Dictionary<ItemSO, int>();
+    [SerializeField] private TextMeshProUGUI[] amountTexts;
 
     public List<ItemSO> items = new(); // 아이템 정보 담을 리스트 만듦
 
@@ -22,15 +25,21 @@ public class AboutSampleInventorydsgh : MonoBehaviour
             return;
         }
 
-        // 데이터 추가
-        items.Add(itemSO);
+        else
+        {
+            // 데이터 추가
+            items.Add(itemSO);
 
-        // UI 갱신
-        UpdateUI();
+            // UI 갱신
+            UpdateUI();
+
+        }
     }
 
     private void UpdateUI()
     {
+        
+
         for (int i = 0; i < inventorySlots.Length; i++)
         {
             if (i < items.Count)
