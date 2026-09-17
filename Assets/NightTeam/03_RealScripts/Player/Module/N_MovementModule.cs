@@ -16,10 +16,12 @@ namespace NightTeam._03_RealScripts.Player.Module
         private bool _isStop;
 
         private CharacterController _charControl;
+        private N_ModuleOwner _owner;
         
         public void Initialize(N_ModuleOwner owner)
         {
             _charControl = owner.GetComponent<CharacterController>();    
+            _owner = owner;
             
             _right = transform.right;
             _forward = transform.forward;
@@ -32,6 +34,11 @@ namespace NightTeam._03_RealScripts.Player.Module
 
         public void MoveUpdate()
         {
+            if (!(_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true))
+            {
+                if (_charControl.enabled) _charControl.Move(Vector3.up * gravity * Time.deltaTime);
+                return;
+            }
             if (_isStop) return;
              
             Move();

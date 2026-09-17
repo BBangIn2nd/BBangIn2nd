@@ -19,4 +19,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
   - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
   prefab: {fileID: 4319463541193932170, guid: cbbf94d503c371144b42c3beb0a75bd1, type: 3}
-  enemyChat: "\uD638\uBC15\uC73C\uB85C \uC8FC\uC2A4 \n\uB9CC\uB4E4\uC5B4 \uC8FC\uC138\uC694."
+  enemyChat:
+  - "\uD560\uB85C\uC708 \uC8FC\uC2A4"

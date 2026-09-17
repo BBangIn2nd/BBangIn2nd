@@ -22,7 +22,7 @@ namespace NightTeam._03_RealScripts.Player.Module
 
         public void StartInteraction()
         {
-            if (_isStop) return;
+            if (_isStop || !(_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true)) return;
 
             _currentInteractable = FindTarget();
             if (_currentInteractable != null && _currentInteractable.CanInteract)
