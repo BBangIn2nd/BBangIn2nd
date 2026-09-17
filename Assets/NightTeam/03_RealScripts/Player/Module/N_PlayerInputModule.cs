@@ -10,14 +10,14 @@ namespace NightTeam._03_RealScripts.Player.Module
         private N_MovementModule _movementModule;
         private N_InteractModule _interactModule;
         private N_RenderModule _renderModule;
-        private N_HoldModule _holdModule;
+        private N_AttackModule _attackModule;
 
         public void Initialize(N_ModuleOwner owner)
         {
             _movementModule = owner.GetModule<N_MovementModule>();
             _interactModule = owner.GetModule<N_InteractModule>();
             _renderModule = owner.GetModule<N_RenderModule>();
-            _holdModule = owner.GetModule<N_HoldModule>();
+            _attackModule = owner.GetModule<N_AttackModule>();
         }
         
         public void AfterInit()
@@ -47,7 +47,7 @@ namespace NightTeam._03_RealScripts.Player.Module
 
         private void OnHandleAttack()
         {
-            //TODO : 공격 채우기
+            _attackModule.TryAttack();
         }
     }
 }

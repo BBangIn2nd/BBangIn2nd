@@ -1,6 +1,7 @@
 ﻿using NightTeam._03_RealScripts.ModuleSystem;
 using NightTeam._03_RealScripts.Weapon;
 using UnityEngine;
+using NightTeam._03_RealScripts.Enemy;
 
 namespace NightTeam._03_RealScripts.Player.Module
 {
@@ -13,6 +14,15 @@ namespace NightTeam._03_RealScripts.Player.Module
     public class N_AttackModule : MonoBehaviour, N_IModule
     {
         private N_ModuleOwner _owner;
+        private N_RefundTroublemaker _refundDuel;
+        public bool HasRefundDuel => _refundDuel != null && _refundDuel.IsEncounterActive;
+
+        public void SetRefundDuel(N_RefundTroublemaker duel) => _refundDuel = duel;
+
+        public void ClearRefundDuel(N_RefundTroublemaker duel)
+        {
+            if (_refundDuel == duel) _refundDuel = null;
+        }
         
         public void Initialize(N_ModuleOwner owner)
         {
@@ -21,10 +31,13 @@ namespace NightTeam._03_RealScripts.Player.Module
 
         public void TryAttack()
         {
-            if (_owner.TryGetComponent(out IWeapon weapon))
+            if (!(_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true)) return;
+            if (HasRefundDuel)
             {
-                
+                _refundDuel.PlayerSwing();
+                return;
             }
+            _owner.GetModule<N_AttackHoldModule>().TryAttack();
         }
     }
 }

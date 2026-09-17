@@ -52,6 +52,7 @@ namespace NightTeam._03_RealScripts
 
         public void OnAttack(InputAction.CallbackContext context)
         {
+            if (!context.started) return;
             OnAttackPressed?.Invoke();
         }
     }

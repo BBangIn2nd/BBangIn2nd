@@ -50,6 +50,12 @@ public class InsikEnemyManagement : MonoBehaviour
         ResetPlace();
     }
 
+    public void RemoveDefeated(N_CustomerInteract customer)
+    {
+        if (customer == null || !Enemys.Remove(customer.gameObject)) return;
+        EnemyGone();
+    }
+
     private void SetPlace()
     {
         MoveLine(false);
@@ -64,6 +70,9 @@ public class InsikEnemyManagement : MonoBehaviour
         for (var i = 0; i < Mathf.Min(Enemys.Count, Target.Length); i++)
         {
             GameObject customer = Enemys[i];
+            if (customer == null) continue;
+            var interaction = customer.GetComponent<N_CustomerInteract>();
+            if (interaction.IsHostile || interaction.IsDead) continue;
             var move = customer.transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine);
             if (i == 0)
             {

@@ -18,4 +18,7 @@ MonoBehaviour:
   itemSOList:
   - {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
   prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
-  enemyChat: "\uACE0\uAE30\uB97C \uBC14\uC2F9\uD558\uAC8C \n\uAD6C\uC6CC\uC8FC\uC138\uC694"
+  enemyChat:
+  - "\uACE0\uAE30 \uD558\uB098\n\uAD6C\uC6CC\uC8FC\uC138\uC694."
+  - "\uACE0\uAE30 \uAD6C\uC6CC\uC8FC\uC138\uC694."
+  - "\uC0AC\uC7A5\uB2D8\n\uACE0\uAE30 \uAD6C\uC6CC\uC8FC\uC138\uC694."
