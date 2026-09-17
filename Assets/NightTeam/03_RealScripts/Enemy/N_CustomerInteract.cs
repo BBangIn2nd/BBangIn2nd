@@ -19,7 +19,7 @@ using TMPro;
 
 namespace NightTeam._03_RealScripts.Enemy
 {
-    public enum TroublemakerKind { Hammer, Bat, Refund }
+    public enum TroublemakerKind { Hammer, Bat, Refund, ShellGame }
 
     public enum CustomerState
     {
@@ -28,13 +28,13 @@ namespace NightTeam._03_RealScripts.Enemy
         Exit,
         Chase,
         Dead,
-        RefundDuel
+        RefundDuel,
+        ShellGame
     }
     
     public class N_CustomerInteract : MonoBehaviour, N_IInteractable
     {
         [SerializeField] private GameObject bubbleChatPrefab;
-        [SerializeField, Min(1f)] private float troublemakerHealth = 100f;
         [SerializeField, Min(0.1f)] private float troublemakerSpeed = 4.5f;
         
         private MenuSO _menu;
@@ -44,13 +44,15 @@ namespace NightTeam._03_RealScripts.Enemy
         private bool _hasReachedCounter;
         private N_TroublemakerCombat _combat;
         private N_RefundTroublemaker _refundDuel;
+        private N_ShellGameTroublemaker _shellGame;
+        private bool _combatDialogueDismissed;
         private bool _defeatCompleted;
         private Coroutine _orderRoutine;
 
         private static readonly string[] Complaints =
         {
             "음식이 너무 짜요",
-            "강수민이 만든 김치찌개같네요",
+            "너희 어머니의 음식 같네요",
         };
 
         public event Action<N_CustomerInteract> OnChecked;
@@ -65,15 +67,18 @@ namespace NightTeam._03_RealScripts.Enemy
         {
             TroublemakerKind.Hammer => "이딴 건 망치로 다 부숴버려!",
             TroublemakerKind.Bat => "한 판 붙자! 배트 들어!",
-            _ => "환불해 줘요! 이거나 받아!"
+            TroublemakerKind.ShellGame => "잘 봐. 이제 섞는다.",
+            _ => "환불해 줘요! 이거나 받아"
         };
         public string WeaponHint => Kind switch
         {
-            TroublemakerKind.Hammer => "1키 망치 · 좌클릭",
+            /*TroublemakerKind.Hammer => "1키 망치 · 좌클릭",
             TroublemakerKind.Bat => "2키 배트 · 좌클릭",
-            _ => "2키 배트 · 가까워지면 좌클릭"
+            TroublemakerKind.ShellGame => "컵을 가리키고 E",
+            _ => "2키 배트 · 가까워지면 좌클릭"*/
         };
-        public bool IsHostile => _customerState == CustomerState.Chase || _customerState == CustomerState.RefundDuel;
+        public bool IsHostile => _customerState == CustomerState.Chase || _customerState == CustomerState.RefundDuel ||
+            _customerState == CustomerState.ShellGame;
         public bool IsDead => _customerState == CustomerState.Dead;
         public bool WasRefunded { get; private set; }
         public bool IsSpeaking => _bubbleChatObj != null && _bubbleChatObj.GetComponent<N_BubbleChat>().IsTyping;
@@ -88,12 +93,41 @@ namespace NightTeam._03_RealScripts.Enemy
             _refundDuel.Configure(this, player, wallet, settings);
         }
 
-        public void SayTroublemakerLine(string message) => ShowBubbleChat(message);
+        public void SayTroublemakerLine(string message)
+        {
+            if (!_combatDialogueDismissed) ShowBubbleChat(message);
+        }
+
+        public void DismissCombatDialogue()
+        {
+            _combatDialogueDismissed = true;
+            BubbleChatDestroy();
+        }
+
+        public void ConfigureShellGame(N_ModuleOwner player, BoxCollider table, N_ShellGameTroublemaker.Settings settings)
+        {
+            if (!IsTroublemaker) return;
+            Kind = TroublemakerKind.ShellGame;
+            _shellGame = GetComponent<N_ShellGameTroublemaker>();
+            if (_shellGame == null) _shellGame = gameObject.AddComponent<N_ShellGameTroublemaker>();
+            _shellGame.Configure(this, player, table, settings);
+        }
+
+        public void FinishShellEncounter(bool won)
+        {
+            if (_customerState != CustomerState.ShellGame) return;
+            FinishMinigameEncounter(won);
+        }
 
         public void FinishRefundEncounter(bool won)
         {
             if (_customerState != CustomerState.RefundDuel) return;
             WasRefunded = !won;
+            FinishMinigameEncounter(won);
+        }
+
+        private void FinishMinigameEncounter(bool won)
+        {
             _customerState = won ? CustomerState.Dead : CustomerState.Exit;
             _defeatCompleted = won;
             CanInteract = false;
@@ -101,14 +135,15 @@ namespace NightTeam._03_RealScripts.Enemy
             OnChecked?.Invoke(this);
         }
 
-        public void ConfigureCombat(N_CustomerNavigation navigation, Transform player, TroublemakerKind kind = TroublemakerKind.Hammer)
+        public void ConfigureCombat(N_CustomerNavigation navigation, Transform player,
+            TroublemakerKind kind = TroublemakerKind.Hammer, float health = 100f)
         {
             if (!IsTroublemaker) return;
             Kind = kind == TroublemakerKind.Bat ? TroublemakerKind.Bat : TroublemakerKind.Hammer;
             _refundDuel = null;
             _combat = GetComponent<N_TroublemakerCombat>();
             if (_combat == null) _combat = gameObject.AddComponent<N_TroublemakerCombat>();
-            _combat.Configure(this, navigation, player, troublemakerHealth,
+            _combat.Configure(this, navigation, player, Mathf.Max(1f, health),
                 troublemakerSpeed * (Kind == TroublemakerKind.Bat ? 1.55f : 1.3f));
         }
 
@@ -135,10 +170,12 @@ namespace NightTeam._03_RealScripts.Enemy
             HasRevealed = true;
             CanInteract = false;
             Complaint = Complaints[Random.Range(0, Complaints.Length)];
-            _customerState = Kind == TroublemakerKind.Refund ? CustomerState.RefundDuel : CustomerState.Chase;
-            ShowBubbleChat(Complaint + "\n" + TypeTaunt + "\n<size=65%>" + WeaponHint + "</size>");
+            _customerState = Kind == TroublemakerKind.Refund ? CustomerState.RefundDuel :
+                Kind == TroublemakerKind.ShellGame ? CustomerState.ShellGame : CustomerState.Chase;
+            ShowBubbleChat(Complaint + "\n" + TypeTaunt);
             OnTroublemakerImpact?.Invoke();
             if (Kind == TroublemakerKind.Refund) _refundDuel?.BeginEncounter();
+            else if (Kind == TroublemakerKind.ShellGame) _shellGame?.BeginEncounter();
             else _combat?.BeginChase();
         }
 
@@ -255,12 +292,9 @@ namespace NightTeam._03_RealScripts.Enemy
         {
             BubbleChatDestroy();
             if (bubbleChatPrefab == null) return;
-            string label = Kind == TroublemakerKind.Hammer ? "망치 진상" : Kind == TroublemakerKind.Bat ? "배트 진상" : "환불 진상";
-            string chat = HasRevealed
-                ? "<size=65%><color=#C0392B>[" + label + "]</color></size>\n" + message : message;
             _bubbleChatObj = Instantiate(bubbleChatPrefab, transform.position + Vector3.up * 8f, Quaternion.identity);
 
-            _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat(chat);
+            _bubbleChatObj.GetComponent<N_BubbleChat>().ShowBubbleChat(message);
         }
 
         // 굉장히 구시대적인 코드 => 나중에 기회된다면 고쳐보기

@@ -9,6 +9,9 @@ namespace NightTeam._03_RealScripts.Weapon
 {
     public class TestWeapon : MonoBehaviour, N_IInteractable, IWeapon
     {
+        [SerializeField] private float distance = 2.6f; 
+        [SerializeField] private float distanceY = 0.6f; 
+        
         [Header("망치")]
         [SerializeField, Min(1f)] private float damage = 35f;
         [SerializeField, Min(0f)] private float knockback = 18f;
@@ -22,8 +25,11 @@ namespace NightTeam._03_RealScripts.Weapon
         private readonly List<Material> _materials = new();
         private Sequence _swing;
         private N_ImpactFeedback _feedback;
-        private Vector3 _restPosition;
-        private Quaternion _restRotation;
+        private N_ModuleOwner _owner;
+        private bool _isRecovering;
+        private float _recoveryProgress;
+        private Vector3 _recoveryOffset;
+        private Quaternion _recoveryRotation;
         private bool _equipped;
         private Transform _visual;
         private Quaternion _attackRotation;
@@ -37,11 +43,10 @@ namespace NightTeam._03_RealScripts.Weapon
         {
             CanInteract = false;
             _equipped = true;
+            _owner = owner;
             transform.localScale = Vector3.one;
             transform.localPosition = new Vector3(0f, 0.6f, 0f);
             transform.localRotation = Quaternion.identity;
-            _restPosition = transform.localPosition;
-            _restRotation = transform.localRotation;
             foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
             CreateHammer();
             _visual = transform.Find("Hammer visual");
@@ -79,8 +84,9 @@ namespace NightTeam._03_RealScripts.Weapon
             _swing.Append(_visual.DOLocalRotate(new Vector3(0f, 0f, -90f), slamTime).SetEase(Ease.InCubic));
             _swing.AppendCallback(() => Hit(impact, forward, owner.transform.position));
             _swing.AppendInterval(impactPause);
-            _swing.AppendCallback(() => _holdGrip = false);
-            _swing.Append(transform.DOLocalMove(_restPosition, recoveryTime).SetEase(Ease.OutCubic));
+            _swing.AppendCallback(BeginRecovery);
+            _swing.Append(DOTween.To(() => _recoveryProgress, value => _recoveryProgress = value,
+                1f, recoveryTime).SetEase(Ease.OutCubic));
             _swing.Join(_visual.DOLocalRotate(Vector3.zero, recoveryTime).SetEase(Ease.OutBack));
             _swing.OnComplete(RestorePose);
         }
@@ -88,6 +94,11 @@ namespace NightTeam._03_RealScripts.Weapon
         private void LateUpdate()
         {
             if (!IsAttacking) return;
+            if (_isRecovering)
+            {
+                UpdateRecovery();
+                return;
+            }
             // 이동 입력이 플레이어를 뒤집어도 내려치는 방향과 실제 타격 위치는 유지합니다.
             transform.rotation = _attackRotation;
             if (_holdGrip) transform.position = _attackGrip;
@@ -96,8 +107,32 @@ namespace NightTeam._03_RealScripts.Weapon
         public void FaceAim(N_ModuleOwner owner, Vector3 direction)
         {
             if (!_equipped || IsAttacking) return;
-            transform.position = owner.transform.position + direction * 0.8f + Vector3.up * 0.6f;
+            transform.position = owner.transform.position + direction * distance + Vector3.up * distanceY;
             transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0f, -90f, 0f);
+        }
+
+        private void BeginRecovery()
+        {
+            _holdGrip = false;
+            _isRecovering = true;
+            _recoveryProgress = 0f;
+            _recoveryOffset = transform.position - _owner.transform.position;
+            _recoveryRotation = transform.rotation;
+        }
+
+        private void UpdateRecovery()
+        {
+            if (_owner == null) return;
+            Quaternion aim = Quaternion.LookRotation(_owner.GetModule<N_AttackHoldModule>().GetAimDirection());
+            Vector3 flatOffset = Vector3.ProjectOnPlane(_recoveryOffset, Vector3.up);
+            Quaternion startAim = flatOffset.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(flatOffset) : aim;
+            // 현재 조준 위치로 곧장 복귀합니다. 반대편을 조준해도 플레이어 중심을 가로지르지 않습니다.
+            Vector3 offset = Quaternion.Slerp(startAim, aim, _recoveryProgress) * Vector3.forward *
+                Mathf.Lerp(flatOffset.magnitude, distance, _recoveryProgress);
+            offset.y = Mathf.Lerp(_recoveryOffset.y, distanceY, _recoveryProgress);
+            transform.position = _owner.transform.position + offset;
+            transform.rotation = Quaternion.Slerp(_recoveryRotation,
+                aim * Quaternion.Euler(0f, -90f, 0f), _recoveryProgress);
         }
 
         private void Hit(Vector3 impact, Vector3 forward, Vector3 attackerPosition)
@@ -167,14 +202,12 @@ namespace NightTeam._03_RealScripts.Weapon
 
         private void RestorePose()
         {
-            if (_equipped)
-            {
-                transform.localPosition = _restPosition;
-                transform.localRotation = _restRotation;
-            }
             IsAttacking = false;
             _holdGrip = false;
+            _isRecovering = false;
             if (_visual != null) _visual.localRotation = Quaternion.identity;
+            if (_equipped && _owner != null)
+                FaceAim(_owner, _owner.GetModule<N_AttackHoldModule>().GetAimDirection());
             _swing = null;
         }
 
