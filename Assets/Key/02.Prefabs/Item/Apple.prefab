@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 983827007702241479}
   - component: {fileID: 8957900822165936397}
   - component: {fileID: 142472978535351227}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Apple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
