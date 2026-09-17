@@ -86,8 +86,9 @@ namespace Key._01.Scripts.Player {
         }
 
         private void Die() {
-            gameObject.SetActive(false); //임시
+            
             OnDead?.Invoke();
+            gameObject.SetActive(false); //임시
         }
     }
 }

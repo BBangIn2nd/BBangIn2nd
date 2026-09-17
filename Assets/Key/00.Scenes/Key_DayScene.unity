@@ -197,8 +197,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 780961459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &24740573
-BoxCollider2D:
+--- !u!60 &24740573
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -231,7 +231,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.33980203, y: -0.5088439}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -241,8 +241,13 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 8.4776745, y: 6.35071}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.04724458, y: 9.173309}
+      - {x: -18.573277, y: -0.1161837}
+      - {x: 0.041670322, y: -9.358014}
+      - {x: 18.337055, y: -0.16342813}
+  m_UseDelaunayMesh: 1
 --- !u!1 &35329056
 GameObject:
   m_ObjectHideFlags: 0

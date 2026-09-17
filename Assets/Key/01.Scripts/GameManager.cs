@@ -3,7 +3,6 @@ using DG.Tweening;
 using Key._01.Scripts.Player;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UIElements.Experimental;
 
 public enum GameState {
     Day,
@@ -124,7 +123,7 @@ public class GameManager : MonoBehaviour {
     public void GameStart() {
         if (IsGameStarted) return;
         
-            blackUI.DOFade(0f, 1f).SetEase(Ease.InQuad).
+            blackUI.DOFade(0f, 1f).SetEase(Ease.InOutBack).
                 OnComplete(() => blackUI.gameObject.SetActive(false));
 
         Date = 1;

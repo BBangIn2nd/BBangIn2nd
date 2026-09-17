@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using DG.Tweening;
 using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
@@ -37,6 +36,7 @@ namespace Key._01.Scripts.MonsterTaxi {
             if (_isCoolingDown || _player == null) return;
             if (!PayCost(inventory)) return;
 
+            blackUI.gameObject.SetActive(true);
             Sequence sequence = DOTween.Sequence();
             sequence.Append(blackUI.DOFade(1f, 0.5f));
             sequence.Append(inventory.gameObject.transform.DOMove(targetPosition.position, 0f));
