@@ -2,12 +2,8 @@
 
 namespace Key._01.Scripts.MiniGame {
     public abstract class AbstractMinigame : MonoBehaviour {
-        protected MiniGameDataSO data;
+        [SerializeField]protected MiniGameDataSO data;
         
-        protected GameObject prefab;
-        protected string gameName;
-        protected string description;
-        protected MinigameType minigameType;
         protected float timeLimit;
         protected float currentTime;
         protected bool isPlaying;
@@ -19,7 +15,7 @@ namespace Key._01.Scripts.MiniGame {
         protected virtual void Awake() {
             player = FindFirstObjectByType<Player.Player>();
             if (player == null)
-                throw new MissingReferenceException($"{name}: Player가 씬에 없습니다.");
+                Debug.Log("No Player");
         }
 
         protected virtual void OnEnable() {
@@ -39,10 +35,6 @@ namespace Key._01.Scripts.MiniGame {
         }
 
         protected virtual void Init() {
-            prefab = data.prefab;
-            gameName = data.gameName;
-            description = data.description;
-            minigameType = data.minigameType;
             timeLimit = data.timeLimit;
         }
 

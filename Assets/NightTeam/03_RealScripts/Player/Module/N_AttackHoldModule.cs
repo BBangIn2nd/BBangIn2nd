@@ -17,6 +17,7 @@ namespace NightTeam._03_RealScripts.Player.Module
         private Vector3 _aimDirection = Vector3.forward;
 
         public bool CanEquip => _owner != null && !IsAttacking &&
+            !(_owner.GetModule<N_InteractModule>()?.HasShellGame ?? false) &&
             !(_owner.GetModule<N_HoldModule>()?.HasCargo ?? false) &&
             (_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true);
 
@@ -66,7 +67,7 @@ namespace NightTeam._03_RealScripts.Player.Module
         private void Update()
         {
             if (!enableWeaponHotkeys || Keyboard.current == null) return;
-            if (Keyboard.current.digit0Key.wasPressedThisFrame || Keyboard.current.numpad0Key.wasPressedThisFrame)
+            if (Keyboard.current.qKey.wasPressedThisFrame || Keyboard.current.numpad0Key.wasPressedThisFrame)
             {
                 SelectEmptyHands();
                 return;

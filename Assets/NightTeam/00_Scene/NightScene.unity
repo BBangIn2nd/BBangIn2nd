@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 25268551}
   - component: {fileID: 25268550}
   - component: {fileID: 25268552}
+  - component: {fileID: 25268553}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -205,7 +206,7 @@ Transform:
   m_GameObject: {fileID: 25268549}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -230,8 +231,30 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Size: {x: 3.98, y: 5.34, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!95 &25268553
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25268549}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ea46d2b609131a34a8a7d045b366f298, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &32097775
 GameObject:
   m_ObjectHideFlags: 0
@@ -742,7 +765,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!65 &78907751
 BoxCollider:
@@ -831,8 +853,8 @@ Transform:
   m_GameObject: {fileID: 78907749}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 50.68}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 50.68}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -1482,6 +1504,21 @@ MonoBehaviour:
     enemyReturnDelay: 0.15
     introductionDelay: 2.6
     inputTuningVersion: 0
+  shellGameTable: {fileID: 0}
+  shellGameSettings:
+    introductionDelay: 2.6
+    showCoinDuration: 1.1
+    shuffleCount: 18
+    firstSwapDuration: 0.55
+    lastSwapDuration: 0.035
+    cupRadius: 0.5
+    cupHeight: 1.3
+    cupSpacing: 2
+    interactionDistance: 6
+    presentationVersion: 0
+  baseTroublemakerHealth: 100
+  doubleHealthChance: 0.3
+  tripleHealthChance: 0.1
   coinManager: {fileID: 0}
   impactDuration: 0.4
   impactStrength: 30
@@ -1663,7 +1700,7 @@ Transform:
   m_GameObject: {fileID: 388807956}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.36, y: 0, z: 1.99}
+  m_LocalPosition: {x: 2.51, y: 0.78, z: 1.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3439,8 +3476,8 @@ Transform:
   m_GameObject: {fileID: 975639847}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 33.12}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 33.12}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -3536,7 +3573,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!1 &996922560
 GameObject:
@@ -3757,7 +3793,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1012741478}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.29548866, y: -0.38575888, z: 0.1319321, w: 0.86398524}
+  m_LocalRotation: {x: 0.29345083, y: -0.38606894, z: 0.13102226, w: 0.86467946}
   m_LocalPosition: {x: 37.98, y: 25.52, z: -22.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4310,6 +4346,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: baf19294be5a4dd6825fb7692c17a812, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Weapon.TestWeapon
+  distance: 1
+  distanceY: 0.6
   damage: 35
   knockback: 11
   hitRadius: 2.6
@@ -4473,8 +4511,8 @@ Transform:
   m_GameObject: {fileID: 1226525206}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 46.94}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 46.94}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -4492,7 +4530,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!65 &1226525209
 BoxCollider:
@@ -5068,8 +5105,8 @@ Transform:
   m_GameObject: {fileID: 1359820167}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 39.41}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 39.41}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -5087,7 +5124,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!65 &1359820170
 BoxCollider:
@@ -5541,8 +5577,8 @@ Transform:
   m_GameObject: {fileID: 1503439715}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 43.16}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 43.16}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -5560,7 +5596,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!65 &1503439718
 BoxCollider:
@@ -5911,6 +5946,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 397174954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1530042778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1530042779}
+  - component: {fileID: 1530042780}
+  m_Layer: 0
+  m_Name: AnimationModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1530042779
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530042778}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1658511842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1530042780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530042778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 188568ea637719a499ba3bff169607c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Player.Module.N_AnimationModule
 --- !u!1 &1537978640
 GameObject:
   m_ObjectHideFlags: 0
@@ -6119,7 +6198,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1658511842}
@@ -6388,6 +6467,7 @@ Transform:
   - {fileID: 2108774915}
   - {fileID: 319940173}
   - {fileID: 388807957}
+  - {fileID: 1530042779}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -45, z: 0}
 --- !u!114 &1658511844
@@ -6576,7 +6656,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1714526001}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2954887, y: -0.38575888, z: 0.13193211, w: 0.8639853}
+  m_LocalRotation: {x: 0.29345083, y: -0.3860689, z: 0.13102223, w: 0.8646795}
   m_LocalPosition: {x: 37.98, y: 25.52, z: -22.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6794,8 +6874,8 @@ Transform:
   m_GameObject: {fileID: 1753807239}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 36.35}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 36.35}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -6891,7 +6971,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!1 &1762088994
 GameObject:
@@ -7100,7 +7179,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!65 &1791630467
 BoxCollider:
@@ -7197,8 +7275,8 @@ Transform:
   m_GameObject: {fileID: 1837851820}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.65847, y: -2.05, z: 29.27}
-  m_LocalScale: {x: 1.9309107, y: 1.1929588, z: 1.4379}
+  m_LocalPosition: {x: 10.65847, y: -1.4, z: 29.27}
+  m_LocalScale: {x: 2.35, y: 1.8, z: 1.4379}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1771467005}
@@ -7294,7 +7372,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
-  troublemakerHealth: 100
   troublemakerSpeed: 4.5
 --- !u!1 &1863820989
 GameObject:

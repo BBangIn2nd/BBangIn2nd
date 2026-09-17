@@ -39,6 +39,9 @@ namespace Key._01.Scripts.Player {
             _inventoryDict.TryGetValue(itemData, out int currentCount);
             _inventoryDict[itemData] = currentCount + count;
             CurrentInventorySize += count;
+            
+            ItemDiscovery.Instance.Discover(itemData.itemID); //아이템 획득시 도감에 추가될수있게 연결시키 코드
+            
             return true;
         }
 

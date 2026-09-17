@@ -8,7 +8,7 @@ namespace NightTeam._03_RealScripts.Enemy
 {
     public class N_CustomerManager : MonoBehaviour
     {
-        public enum TroublemakerStyle { Refund, Chaser, Bat, Mixed }
+        public enum TroublemakerStyle { Refund, Chaser, Bat, Mixed, ShellGame }
         [SerializeField] private InsikEnemyManagement enemyManagement;
         [SerializeField] private MakeFood makeFood;
         private readonly List<MenuSO> _menuList = new();
@@ -19,6 +19,17 @@ namespace NightTeam._03_RealScripts.Enemy
         [SerializeField] private bool forceSingleTroublemakerType;
         [SerializeField] private TroublemakerStyle singleTroublemakerStyle = TroublemakerStyle.Chaser;
         [SerializeField] private N_RefundTroublemaker.Settings refundSettings = new();
+        [Header("야바위 진상")]
+        [Tooltip("비워 두면 씬의 Table 식탁을 자동으로 찾습니다.")]
+        [SerializeField] private BoxCollider shellGameTable;
+        [SerializeField] private N_ShellGameTroublemaker.Settings shellGameSettings = new();
+        [Header("전투형 진상 체력 (망치 / 배트)")]
+        [SerializeField, Min(1f)] private float baseTroublemakerHealth = 100f;
+        [Tooltip("2배 체력 등장 확률. 기본 30%. 2배 + 3배 확률이 100%를 넘으면 비율로 나눕니다.")]
+        [SerializeField, Range(0f, 1f)] private float doubleHealthChance = 0.3f;
+        [Tooltip("3배 체력 등장 확률. 기본 10%. 나머지는 기본 체력입니다.")]
+        [SerializeField, Range(0f, 1f)] private float tripleHealthChance = 0.1f;
+        [Header("등장 연출")]
         [SerializeField] private CoinManager coinManager;
         [SerializeField, Min(0.01f)] private float impactDuration = 0.4f;
         [SerializeField, Min(0f)] private float impactStrength = 0.65f;
@@ -59,9 +70,13 @@ namespace NightTeam._03_RealScripts.Enemy
                 var style = NextTroublemakerStyle();
                 if (style == TroublemakerStyle.Refund)
                     customer.ConfigureRefund(_player != null ? _player.GetComponent<N_Player>() : null, coinManager, refundSettings);
+                else if (style == TroublemakerStyle.ShellGame)
+                    customer.ConfigureShellGame(_player != null ? _player.GetComponent<N_Player>() : null,
+                        shellGameTable, shellGameSettings);
                 else
                     customer.ConfigureCombat(_navigation, _player,
-                        style == TroublemakerStyle.Bat ? TroublemakerKind.Bat : TroublemakerKind.Hammer);
+                        style == TroublemakerStyle.Bat ? TroublemakerKind.Bat : TroublemakerKind.Hammer,
+                        RollTroublemakerHealth());
             }
             customer.OnChecked += OnHandleCheck;
             customer.OnTroublemakerImpact += PlayImpact;
@@ -73,13 +88,14 @@ namespace NightTeam._03_RealScripts.Enemy
                 return singleTroublemakerStyle;
             if (_typeBag.Count == 0)
             {
-                _typeBag.AddRange(new[] { TroublemakerStyle.Chaser, TroublemakerStyle.Bat, TroublemakerStyle.Refund });
+                _typeBag.AddRange(new[] { TroublemakerStyle.Chaser, TroublemakerStyle.Bat,
+                    TroublemakerStyle.Refund, TroublemakerStyle.ShellGame });
                 for (int i = _typeBag.Count - 1; i > 0; i--)
                 {
                     int other = Random.Range(0, i + 1);
                     (_typeBag[i], _typeBag[other]) = (_typeBag[other], _typeBag[i]);
                 }
-                // 세 진상마다 각 종류가 한 번씩 나오고, 묶음 사이에서도 같은 종류가 연속되지 않습니다.
+                // 네 진상마다 각 종류가 한 번씩 나오고, 묶음 사이에서도 같은 종류가 연속되지 않습니다.
                 int last = _typeBag.Count - 1;
                 if (_typeBag[last] == _lastStyle)
                 {
@@ -91,6 +107,15 @@ namespace NightTeam._03_RealScripts.Enemy
             _lastStyle = _typeBag[index];
             _typeBag.RemoveAt(index);
             return _lastStyle;
+        }
+
+        private float RollTroublemakerHealth()
+        {
+            float doubleChance = Mathf.Clamp01(doubleHealthChance);
+            float tripleChance = Mathf.Clamp01(tripleHealthChance);
+            float roll = Random.value * Mathf.Max(1f, doubleChance + tripleChance);
+            float multiplier = roll < tripleChance ? 3f : roll < tripleChance + doubleChance ? 2f : 1f;
+            return Mathf.Max(1f, baseTroublemakerHealth) * multiplier;
         }
 
         private void OnHandleCheck(N_CustomerInteract customer)

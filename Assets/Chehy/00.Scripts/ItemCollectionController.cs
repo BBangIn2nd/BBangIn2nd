@@ -10,7 +10,7 @@ public class ItemCollectionController : MonoBehaviour
     [SerializeField] private ItemCollectionUI entryPrefab;
     [SerializeField] private Transform content;
 
-    // 아이템 ID로 해당 UI 칸을 찾기 위한 기록
+    //아이템 ID로 해당 UI 칸을 찾기 위한 기록
     private readonly Dictionary<int, ItemCollectionUI> views = new();
 
     private ItemDiscovery discovery;
@@ -73,7 +73,7 @@ public class ItemCollectionController : MonoBehaviour
         }
     }
 
-    // 도감을 다시 열었을 때 전체 발견 상태 반영
+    //도감을 다시 열었을 때 전체 발견 상태 반영
     private void RefreshAll()
     {
         foreach (ItemSO item in itemList.list)
