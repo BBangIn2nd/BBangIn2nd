@@ -1,3 +1,4 @@
+using System;
 using Key._01.Scripts.Item;
 using UnityEngine;
 
@@ -21,5 +22,10 @@ public class MenuSO : ScriptableObject
     //public Sprite Icon;//아이콘이다 이멍청이들아
     
     public GameObject prefab;
-    [TextArea] public string enemyChat;
+    [TextArea] public string[] enemyChat;
+
+    private void OnValidate()
+    {
+        menuName = name;
+    }
 }

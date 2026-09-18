@@ -10,29 +10,34 @@ namespace NightTeam._03_RealScripts.Player.Module
         private N_MovementModule _movementModule;
         private N_InteractModule _interactModule;
         private N_RenderModule _renderModule;
-        private N_HoldModule _holdModule;
+        private N_AttackModule _attackModule;
+        
+        private N_AnimationModule _animationModule;
 
         public void Initialize(N_ModuleOwner owner)
         {
             _movementModule = owner.GetModule<N_MovementModule>();
             _interactModule = owner.GetModule<N_InteractModule>();
             _renderModule = owner.GetModule<N_RenderModule>();
-            _holdModule = owner.GetModule<N_HoldModule>();
+            _attackModule = owner.GetModule<N_AttackModule>();
+            _animationModule = owner.GetModule<N_AnimationModule>();
         }
-        
         
         public void AfterInit()
         {
             playerInput.MoveDir.OnValueChanged += OnHandleMove;
-            playerInput.MoveDir.OnValueChanged += OnHandleChangeForward;
+            playerInput.MoveDir.OnValueChanged += OnHandleChangeMoveVal;
             playerInput.OnInteractPressed += OnHandleInteract;
+            playerInput.OnAttackPressed += OnHandleAttack;
         }
 
-        private void OnHandleChangeForward(Vector2 prev, Vector2 now)
+        private void OnHandleChangeMoveVal(Vector2 prev, Vector2 now)
         {
-            if (Mathf.Approximately(now.y, 0f)) return;
+            _animationModule.SetOnMoveHash(!Mathf.Approximately(now.magnitude, 0f));
             
-            _renderModule.ChangeForward(now.y > 0f);
+            if (Mathf.Approximately(now.x, 0f)) return;
+            
+            _renderModule.Flip(now.x > 0f);
         }
 
         private void OnHandleInteract()
@@ -43,6 +48,11 @@ namespace NightTeam._03_RealScripts.Player.Module
         private void OnHandleMove(Vector2 prev, Vector2 now)
         {
             _movementModule.SetMovement(now);
+        }
+
+        private void OnHandleAttack()
+        {
+            _attackModule.TryAttack();
         }
     }
 }

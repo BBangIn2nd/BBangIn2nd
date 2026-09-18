@@ -35,7 +35,8 @@ namespace Key._01.Scripts.MiniGame {
             base.Awake();
 
             if (_currentText == null)
-                throw new MissingReferenceException($"{name}: Current Text가 연결되지 않았습니다.");
+                Debug.Log("No Text");
+            
             _inputHandler = player.GetComponent<PlayerInputHandler>();
             _images = GetComponentsInChildren<Image>(true);
             _imageColors = new Color[_images.Length];

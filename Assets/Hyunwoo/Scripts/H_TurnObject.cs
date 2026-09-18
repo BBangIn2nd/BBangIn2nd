@@ -1,4 +1,3 @@
-using System;
 using Hyunwoo.Scripts.CoreLib;
 using UnityEngine;
 using Random = UnityEngine.Random;

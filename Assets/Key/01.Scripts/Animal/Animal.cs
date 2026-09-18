@@ -136,6 +136,15 @@ namespace Key._01.Scripts.Animal {
                 transform.rotation = Quaternion.Euler(0f, direction.x < 0f ? 180f : 0f, 0f);
         }
 
+        private void OnDrawGizmosSelected() {
+            if (data == null) return;
+
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, data.detectionRange);
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, data.attackRange);
+        }
+
         private void Die() {
             _currentState?.Exit();
             _isDead = true;

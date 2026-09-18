@@ -1,40 +1,105 @@
 using System;
+using System.Net.Mime;
 using DG.Tweening;
-using NightTeam._11_WonYoung.Script.UpgradeScript;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class UIManager : MonoBehaviour
 {
-   public static UIManager Instance { get; private set; }//UI매니져를 싱글톤으로
+    [SerializeField] private GameObject shopUI;
+    [SerializeField] private GameObject morningUI;
+    [SerializeField] private GameObject nightUI;
 
-   [SerializeField] private PlayerUpgradeSystem upgradeSystem; // 플레이어 업글 시스템을 가져옴
+    [SerializeField] private TextMeshProUGUI OwnerTalkText;
 
-   // TODO: GameManager의 GameState가 확정되면 실제 조건으로 교체
-   // 예: () => GameManager.Instance.CurrentState == GameState.Afternoon
+    [SerializeField] private string[] OwnTalk;
+    [SerializeField] private string[] OwnNoMoneyTalk;
 
-   private void Awake()
-   {
-      Instance = this;
-   }
+    private Sequence seq;
+    
+    
+    
+    private void Update()
+    {
+        if (shopUI.activeSelf == true)
+        {
+            return;
+        }
 
-   public void RequestUpgrade(UpgradeType type, UpgradeSO data)//업글 버튼 에서 부르는 함수 여깄음
-   {
-      if (upgradeSystem.TryUpgrade(type, data))//TryUpgrade가 true일때
-         PlayShopEffect();//구매 이펙트 실행
-      else
-         PlayNotEnoughCoinEffect();//업글 못하면 돈 없다고 뜸
-   }
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            OnShop();
+        }
+    }
 
-   private void PlayShopEffect()
-   {
-      Sequence seq = DOTween.Sequence();
-      // 연출 채우기
-      //깔롱한 연출 넣기
-   }
+    private void Awake()
+    {
+        shopUI.SetActive(false);
+        morningUI.SetActive(false);
+        nightUI.SetActive(false);
 
-   private void PlayNotEnoughCoinEffect()
-   {
-      // 코인 부족 연출
-      //상점주가 돈 없다고 말하기
-   }
+        OwnerTalkText.text = "";
+    }
+
+    public void OnShop()
+    {
+        if (shopUI.activeSelf == true)
+        {
+            Debug.Log("이미 켜짐");
+            return;
+        }
+        shopUI.SetActive(true);
+        WhatOwnTalk();
+    }
+    
+    public void OnMorning()
+    {
+        if (morningUI.activeSelf == true) return;
+        morningUI.SetActive(true);
+    }
+
+    public void OnNight()
+    {
+        if(nightUI.activeSelf == true) return;
+        nightUI.SetActive(true);
+    }
+
+    public void UIOff(GameObject targetUI)
+    {
+        if (targetUI != null)
+        {
+            
+            targetUI.SetActive(false);
+        }
+    }
+
+    public void ShopOff()
+    {
+        seq.Kill();
+        OwnerTalkText.text = "";
+        shopUI.SetActive(false);
+    }
+    
+    private void WhatOwnTalk()
+    {
+        int randomIndex =  Random.Range(0, OwnTalk.Length);
+        OwnPrint(OwnTalk[randomIndex]);
+    }
+
+    private void PlayerNoMoney()
+    {
+        int randomIndex =  Random.Range(0, OwnTalk.Length);
+        OwnPrint(OwnNoMoneyTalk[randomIndex]);
+    }
+    
+    
+    
+    private void OwnPrint(string OwnText)
+    {
+        seq = DOTween.Sequence();
+        seq.Append(OwnerTalkText.DOText(OwnText, 1.5f));
+    }
 }
