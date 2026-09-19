@@ -9,7 +9,7 @@ namespace Key._01.Scripts.MiniGame {
 
         [SerializeField] private Transform panelRoot;
 
-        private readonly Dictionary<MiniGameDataSO, AbstractMinigame> _minigames = new Dictionary<MiniGameDataSO, AbstractMinigame>();
+        private readonly Dictionary<GameObject, AbstractMinigame> _minigames = new Dictionary<GameObject, AbstractMinigame>();
         private AbstractMinigame _currentMinigame;
 
         private void Awake() {
@@ -33,25 +33,19 @@ namespace Key._01.Scripts.MiniGame {
             Instance = null;
         }
 
-        public void OpenMinigame(MiniGameDataSO data, PlayerInventory inventory,
+        public void OpenMinigame(GameObject gamePanel, PlayerInventory inventory,
             AbstractInteractable interactable) {
             if (!GameManager.Instance.CanFarm) return;
             if (_currentMinigame != null && _currentMinigame.gameObject.activeSelf) return;
 
-            if (data == null)
-                throw new MissingReferenceException("MiniGameDataSO null");
-            if (data.prefab == null)
-                throw new MissingReferenceException("Prefab null");
-
-            if (!_minigames.TryGetValue(data, out AbstractMinigame minigame) || minigame == null) {
-                GameObject instance = Instantiate(data.prefab, panelRoot);
+            if (!_minigames.TryGetValue(gamePanel, out AbstractMinigame minigame)) {
+                GameObject instance = Instantiate(gamePanel, panelRoot);
                 minigame = instance.GetComponent<AbstractMinigame>();
-                
-                _minigames[data] = minigame;
+                _minigames.Add(gamePanel, minigame);
             }
 
             _currentMinigame = minigame;
-            _currentMinigame.StartGame(data, inventory, interactable);
+            _currentMinigame.StartGame(inventory, interactable);
         }
 
         private void StopCurrentMinigame() {

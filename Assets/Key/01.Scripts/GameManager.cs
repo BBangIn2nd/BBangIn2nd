@@ -1,5 +1,4 @@
 using System;
-using Key._01.Scripts.Player;
 using UnityEngine;
 
 public enum GameState {
@@ -15,54 +14,40 @@ public class GameManager : MonoBehaviour {
     public GameState CurrentGameState { get; private set; } = GameState.Day;
     public float GameTime { get; private set; }
     public int Date { get; private set; } = 1;
-
     public bool IsGameStarted { get; private set; }
     public bool IsGamePaused { get; private set; }
     public bool IsDay => CurrentGameState == GameState.Day;
     public bool IsNight => CurrentGameState != GameState.Day;
     public bool CanFarm => IsGameStarted && CurrentGameState == GameState.Day;
-
     public int CurrentHour => Mathf.FloorToInt(GameTime / 60f) % 24;
     public int CurrentMinute => Mathf.FloorToInt(GameTime % 60f);
     public string CurrentTimeText => $"{CurrentHour:00}:{CurrentMinute:00}";
+    public float RemainingDayTime => IsDay
+        ? Mathf.Max(0f, NightStage1StartTime - GameTime)
+        : 0f;
 
     [SerializeField, Range(0, 23)] private int startHour = 10;
-
-    [SerializeField, InspectorName("Night Stage 1 Start Hour"), Range(1, 24)]
-    private int endHour = 21;
-
-    [SerializeField, InspectorName("Night Stage 1 Start Minute"), Range(0, 59)]
-    private int nightStage1StartMinute;
-
-    [SerializeField, InspectorName("Night Stage 2 Start Hour"), Range(0, 23)]
-    private int nightStage2StartHour = 22;
-
-    [SerializeField, InspectorName("Night Stage 2 Start Minute"), Range(0, 59)]
-    private int nightStage2StartMinute;
-
+    [SerializeField, InspectorName("Night Stage 1 Start Hour"), Range(1, 24)] private int endHour = 21;
+    [SerializeField, InspectorName("Night Stage 1 Start Minute"), Range(0, 59)] private int nightStage1StartMinute;
+    [SerializeField, InspectorName("Night Stage 2 Start Hour"), Range(0, 23)] private int nightStage2StartHour = 22;
+    [SerializeField, InspectorName("Night Stage 2 Start Minute"), Range(0, 59)] private int nightStage2StartMinute;
     [SerializeField, Min(0.1f)] private float realSecondsPerTick = 30f;
     [SerializeField, Min(1)] private int gameMinutesPerTick = 15;
-
-    [SerializeField, InspectorName("Night Stage 3 Start Delay (Game Minutes)"), Min(1)]
-    private int nightStage2Duration = 60;
-
-    [SerializeField] private Player player;
+    [SerializeField, InspectorName("Night Stage 3 Start Delay (Game Minutes)"), Min(1)] private int nightStage2Duration = 60;
 
     public Action OnGameStart;
     public Action OnDayStart;
     public Action OnNightStart;
-
     public Action OnNightStage1Start;
     public Action OnNightStage2Start;
     public Action OnNightStage3Start;
-
     public Action OnGameTimeChanged;
+    public Action OnGamePaused;
     public Action OnGameResumed;
 
     private float _realTimeAccumulator;
     private float _timeScaleBeforePause = 1f;
     private float NightStage1StartTime => endHour * 60f + nightStage1StartMinute;
-
     private float NightStage2StartTime {
         get {
             float startTime = nightStage2StartHour * 60f + nightStage2StartMinute;
@@ -70,10 +55,7 @@ public class GameManager : MonoBehaviour {
             return startTime;
         }
     }
-
     private float NightStage3StartTime => NightStage2StartTime + nightStage2Duration;
-
-    [SerializeField]private GameObject mainMenuUI;
 
     private void OnValidate() {
         endHour = Mathf.Clamp(endHour, startHour + 1, 24);
@@ -93,15 +75,6 @@ public class GameManager : MonoBehaviour {
             GameTime = startHour * 60f;
         }
     }
-
-    private void OnEnable() {
-        player.HealthCompo.OnDead += PauseGame;
-    }
-    
-    private void OnDisable() {
-        player.HealthCompo.OnDead -= PauseGame;
-    }
-
 
     private void Update() {
         if (!IsGameStarted || CurrentGameState == GameState.NightStage3) return;
@@ -129,8 +102,6 @@ public class GameManager : MonoBehaviour {
         OnGameStart?.Invoke();
         OnGameTimeChanged?.Invoke();
         OnDayStart?.Invoke();
-        
-        mainMenuUI.SetActive(false); // 나중에 씬 전환으로 대체하기
     }
 
     public void SetDay() {
@@ -154,6 +125,7 @@ public class GameManager : MonoBehaviour {
 
         CurrentGameState = GameState.NightStage1;
 
+        OnNightStart?.Invoke();
         OnNightStage1Start?.Invoke();
     }
 
@@ -171,16 +143,13 @@ public class GameManager : MonoBehaviour {
         OnNightStage3Start?.Invoke();
     }
 
-    public void NightSceneStart() {
-        OnNightStart?.Invoke();
-    }
-
     public void PauseGame() {
         if (IsGamePaused) return;
 
         _timeScaleBeforePause = Time.timeScale;
         Time.timeScale = 0f;
         IsGamePaused = true;
+        OnGamePaused?.Invoke();
     }
 
     public void ResumeGame() {

@@ -12,11 +12,6 @@ namespace Key._01.Scripts {
         [SerializeField] private SpawnEntry[] itemSpawns = Array.Empty<SpawnEntry>();
         [SerializeField] private SpawnEntry[] animalSpawns = Array.Empty<SpawnEntry>();
         [SerializeField] private SpawnEntry[] plantSpawns = Array.Empty<SpawnEntry>();
-        [SerializeField] private SpawnEntry[] safePlantSpawns = Array.Empty<SpawnEntry>();
-        [SerializeField] private Collider2D itemSpawnRange;
-        [SerializeField] private Collider2D animalSpawnRange;
-        [SerializeField] private Collider2D plantSpawnRange;
-        [SerializeField] private Collider2D safePlantSpawnRange;
 
         private void Start() {
             GameManager.Instance.OnDayStart += SpawnForNewDay;
@@ -32,16 +27,15 @@ namespace Key._01.Scripts {
 
         public void SpawnForNewDay() {
             PoolManager.Instance.ReturnAll();
-            Spawn(itemSpawns, itemSpawnRange);
-            Spawn(animalSpawns, animalSpawnRange);
-            Spawn(plantSpawns, plantSpawnRange);
-            Spawn(safePlantSpawns, safePlantSpawnRange);
+            Spawn(itemSpawns);
+            Spawn(animalSpawns);
+            Spawn(plantSpawns);
         }
 
-        private void Spawn(SpawnEntry[] spawnEntries, Collider2D spawnRange) {
+        private void Spawn(SpawnEntry[] spawnEntries) {
             foreach (SpawnEntry spawnEntry in spawnEntries) {
                 for (int i = 0; i < spawnEntry.count; i++) {
-                    PoolManager.Instance.RandomSpawn(spawnEntry.prefab, spawnRange);
+                    PoolManager.Instance.RandomSpawn(spawnEntry.prefab);
                 }
             }
         }

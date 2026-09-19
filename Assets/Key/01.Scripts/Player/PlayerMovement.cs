@@ -56,7 +56,8 @@ namespace Key._01.Scripts.Player {
                 return;
             }
 
-            _rb.MovePosition(_rb.position + _moveDir * (_isRunning ? runSpeed : moveSpeed) * Time.fixedDeltaTime);
+            Vector2 isoDir = new Vector2(_moveDir.x + _moveDir.y, (_moveDir.y - _moveDir.x) * 0.5f);
+            _rb.MovePosition(_rb.position + isoDir * (_isRunning ? runSpeed : moveSpeed) * Time.fixedDeltaTime);
         }
 
         public void ApplyKnockback(Vector2 direction, float force, float duration) {

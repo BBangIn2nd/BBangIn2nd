@@ -11,8 +11,6 @@ namespace NightTeam._03_RealScripts.Enemy.BubbleChat
         private TextMeshPro _text;
 
         private Sequence _seq;
-
-        public bool IsTyping => _seq != null && _seq.IsActive() && !_seq.IsComplete();
         
         private void OnEnable()
         {
@@ -31,7 +29,7 @@ namespace NightTeam._03_RealScripts.Enemy.BubbleChat
 
         private void OnDestroy()
         {
-            _seq?.Kill();
+            DOTween.Kill(_seq);
         }
     }
 }
