@@ -2,85 +2,110 @@ using System;
 using Hyunwoo.Scripts.CoreLib;
 using Key._01.Scripts.MiniGame;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using InputKey = UnityEngine.InputSystem.Key;
 
 public class WASDMinigame : AbstractMinigame
 {
     [Header("QTE Settings")] 
-    [SerializeField] private int _selectCount; // 맞춰야 하는 횟수
+    [SerializeField] private int _selectCount;
 
-    private static readonly KeyCode[] Directions = {
-        KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D
-    }; // 키코드 저장
+    private static readonly InputKey[] Directions = {
+        InputKey.W, InputKey.A, InputKey.S, InputKey.D
+    };
     
-    private int _currentHitCount; // 맞은거 카운트
-    private KeyCode _currentDirection; // 지금 눌러야 하는 키 저장해주는 변수
+    private int _currentHitCount;
+    private InputKey _currentDirection;
     
-    public event Action<KeyCode> OnDirectionChanged; //키코드 바꿔즈눈거
-    public event Action<int, int> OnHitSucceeded; // (현재 성공 횟수, 목표 횟수)
-    public event Action OnHitFailed; // 실패
+    public event Action<KeyCode> OnDirectionChanged;
+    public event Action<int, int> OnHitSucceeded;
+    public event Action OnHitFailed;
+
+    public KeyCode CurrentDirection => ToKeyCode(_currentDirection);
+    public int CurrentHitCount => _currentHitCount;
+    public int RequiredHitCount => _selectCount;
     
     protected override void Init() 
-    { // 초기화
-        base.Init(); // timeLimit = data.timeLimit 해주는거
-        _currentHitCount = 0; // 맞은 카운트 0으로 하기
-        PickNewDirection();//새로운거 뽑음
+    {
+        base.Init();
+        _currentHitCount = 0;
+        PickNewDirection();
     }
     
     protected override void Update() 
     {
-        base.Update(); /*  if (!isPlaying) return;
-        currentTime -= Time.deltaTime; => 제한시간
-        if (currentTime > 0) return; => 제한시간 체크
-        currentTime = 0; => 제한시간 초기화
-        StopGame(); => 미니게임 멈춤*/ 
-        if (!isPlaying) return; // 플레이 중이 아닐때 return
- 
-        CheckInput(); // 위에꺼 재끼면 여기로
+        base.Update();
+        if (!isPlaying) return;
+        CheckInput();
     }
     
-    private void CheckInput() //들어온 키 맞는지 확인하는거
+    private void CheckInput()
     {
-        foreach (var key in Directions) {// key에 KeyCode[] Directions이거 집어 넣음
-            if (!Input.GetKeyDown(key)) continue;// 눌리지 않았다면 다음 원소를 검사
- 
-            if (key == _currentDirection) { // 눌린게 원한느거랑 같으면
-                HandleCorrectKey(); //이 함수 실행
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        foreach (var key in Directions) {
+            if (!keyboard[key].wasPressedThisFrame) continue;
+
+            Debug.Log($"[WASDMinigame] 누른 키={key}, 필요한 키={_currentDirection}, 일치={key == _currentDirection}");
+
+            
+            if (key == _currentDirection) {
+                HandleCorrectKey();
             } else {
-                OnHitFailed?.Invoke(); // 아니면 실패 이벤트 실행
+                OnHitFailed?.Invoke();
             }
- 
-            break; // 한 프레임에 키 입력 하나만 처리
+
+            break;
         }
     }
  
-    private void HandleCorrectKey() //정답일때 실행할 함수
+    private void HandleCorrectKey()
     {
-        _currentHitCount++;//카운트 하나 올림
-        OnHitSucceeded?.Invoke(_currentHitCount, _selectCount);//성공 이벤트 샐행
+        _currentHitCount++;
+        OnHitSucceeded?.Invoke(_currentHitCount, _selectCount);
  
-        if (_currentHitCount >= _selectCount) //만약 성공 카운트보다 높으면?
+        if (_currentHitCount >= _selectCount)
         {
-            Succeed();//성공!!
+            Succeed();
         } 
         else 
         {
-            PickNewDirection();//성공 아니면?
+            PickNewDirection();
         }
     }
     
-    private void PickNewDirection() //미성공시 실행
+    private void PickNewDirection()
     {
-        _currentDirection = Directions[UnityEngine.Random.Range(0, Directions.Length)];//새로 디렉션 바꿈
-        OnDirectionChanged?.Invoke(_currentDirection);//이벤트 실행
+        _currentDirection = Directions[UnityEngine.Random.Range(0, Directions.Length)];
+        Debug.Log($"[WASDMinigame] 새 방향 = {_currentDirection}");
+        OnDirectionChanged?.Invoke(ToKeyCode(_currentDirection));
     }
  
     private void Succeed() 
     {
-        bool collected = CompleteGame(); // isPlaying = false, 아이템 획득 + 스킬 레벨업
-        if (!collected) 
+        if (_interactable != null)
         {
-            Debug.Log("[WasdDirectionMinigame] 아이템 획득 실패 (인벤토리 조건 등)");
+            bool collected = CompleteGame();
+            if (!collected)
+            {
+                Debug.Log("[WASDMinigame] 아이템 획득 실패 (인벤토리 조건 등)");
+            }
         }
-        StopGame(); // gameObject 비활성화 + OnDisable에서 참조 정리까지 마무리
+        else
+        {
+            Debug.Log("[WASDMinigame] 테스트 모드로 성공 처리 (상호작용 대상 미연결)");
+        }
+
+        StopGame();
     }
+
+    private static KeyCode ToKeyCode(InputKey key) => key switch
+    {
+        InputKey.W => KeyCode.W,
+        InputKey.A => KeyCode.A,
+        InputKey.S => KeyCode.S,
+        InputKey.D => KeyCode.D,
+        _ => KeyCode.None
+    };
 }
