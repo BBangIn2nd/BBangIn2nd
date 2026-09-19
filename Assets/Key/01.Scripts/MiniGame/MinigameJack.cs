@@ -1,8 +1,6 @@
-﻿using DG.Tweening;
-using Key._01.Scripts.Player;
+﻿using Key._01.Scripts.Player;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Key._01.Scripts.MiniGame {
     public class MinigameJack : AbstractMinigame {
@@ -21,9 +19,6 @@ namespace Key._01.Scripts.MiniGame {
 
         [SerializeField] private TextMeshProUGUI _currentText;
         private PlayerInputHandler _inputHandler;
-        private Image[] _images;
-        private Color[] _imageColors;
-        private Sequence _fadeSequence;
         
         private bool _isCleared;
         private float _current;
@@ -38,12 +33,6 @@ namespace Key._01.Scripts.MiniGame {
                 Debug.Log("No Text");
             
             _inputHandler = player.GetComponent<PlayerInputHandler>();
-            _images = GetComponentsInChildren<Image>(true);
-            _imageColors = new Color[_images.Length];
-
-            for (int i = 0; i < _images.Length; i++) {
-                _imageColors[i] = _images[i].color;
-            }
         }
 
         protected override void OnEnable() {
@@ -54,10 +43,6 @@ namespace Key._01.Scripts.MiniGame {
             _currentMinusPerFrame = Mathf.Max(0f, minusPerFrame - minusPerFrameDecreasePerLevel * skillLevel);
             _isCleared = false;
             _isStarted = false;
-            for (int i = 0; i < _images.Length; i++) {
-                _images[i].gameObject.SetActive(true);
-                _images[i].color = _imageColors[i];
-            }
 
             _currentText.text = current.ToString("000.00");
             _inputHandler.Space += OnSpaceKeyPressed;
@@ -89,24 +74,11 @@ namespace Key._01.Scripts.MiniGame {
                 }
 
                 _currentText.text = "Clear!!!";
-                FadeOut();
+                StopGame();
             }
-        }
-
-        private void FadeOut() {
-            _fadeSequence?.Kill();
-            _fadeSequence = DOTween.Sequence();
-
-            foreach (Image image in _images) {
-                _fadeSequence.Join(image.DOFade(0, 0.7f));
-            }
-
-            _fadeSequence.OnComplete(StopGame);
         }
 
         protected override void OnDisable() {
-            _fadeSequence?.Kill();
-            _fadeSequence = null;
             _isCleared = false;
             current = 0;
             _inputHandler.Space -= OnSpaceKeyPressed;

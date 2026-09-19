@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Hyunwoo.Scripts.CoreLib;
 using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
 using UnityEngine;
@@ -11,6 +12,7 @@ namespace Key._01.Scripts.MiniGame {
 
         private readonly Dictionary<MiniGameDataSO, AbstractMinigame> _minigames = new Dictionary<MiniGameDataSO, AbstractMinigame>();
         private AbstractMinigame _currentMinigame;
+        private Transform _inactiveRoot;
 
         private void Awake() {
             if (Instance != null && Instance != this) {
@@ -19,6 +21,10 @@ namespace Key._01.Scripts.MiniGame {
             }
 
             Instance = this;
+            GameObject inactiveRootObject = new GameObject("Inactive Minigame Root");
+            _inactiveRoot = inactiveRootObject.transform;
+            _inactiveRoot.SetParent(transform, false);
+            inactiveRootObject.SetActive(false);
         }
 
         private void Start() {
@@ -44,8 +50,17 @@ namespace Key._01.Scripts.MiniGame {
                 throw new MissingReferenceException("Prefab null");
 
             if (!_minigames.TryGetValue(data, out AbstractMinigame minigame) || minigame == null) {
-                GameObject instance = Instantiate(data.prefab, panelRoot);
+                GameObject instance = Instantiate(data.prefab, _inactiveRoot);
+                instance.SetActive(false);
+                instance.transform.SetParent(panelRoot, false);
                 minigame = instance.GetComponent<AbstractMinigame>();
+                if (minigame == null) {
+                    AbstractMiniGameOwner minigameOwner = instance.GetComponent<AbstractMiniGameOwner>();
+                    if (minigameOwner == null)
+                        throw new MissingComponentException($"{data.prefab.name}: AbstractMinigame null");
+
+                    minigame = instance.AddComponent<MinigameDredge>();
+                }
                 
                 _minigames[data] = minigame;
             }

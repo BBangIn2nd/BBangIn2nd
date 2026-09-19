@@ -9,10 +9,13 @@ namespace Key._01.Scripts.Plant {
 
     public class Plant : MonoBehaviour, IDamageable {
         [SerializeField] private PlantDataSO data;
+        [SerializeField, Min(0f)] private float attackRange = 3f;
+        [SerializeField] private SpriteRenderer attackRangeIndicator;
 
         public PlantStateType CurrentState { get; private set; }
 
         internal PlantDataSO Data => data;
+        internal float AttackRange => attackRange;
         internal Vector2 Position => transform.position;
 
         private SpriteRenderer _sr;
@@ -26,6 +29,8 @@ namespace Key._01.Scripts.Plant {
         private void Awake() {
             _sr = GetComponentInChildren<SpriteRenderer>();
             _sr.sprite = data.sprite;
+            SetAttackRangeIndicatorSize();
+            HideAttackRangeIndicator();
 
             _passiveState = new PlantPassiveState(this);
             _attackState = new PlantAttackState(this);
@@ -70,6 +75,15 @@ namespace Key._01.Scripts.Plant {
             return FindFirstObjectByType<Player.Player>();
         }
 
+        internal void ShowAttackRangeIndicator() {
+            SetAttackRangeIndicatorSize();
+            attackRangeIndicator.enabled = true;
+        }
+
+        internal void HideAttackRangeIndicator() {
+            attackRangeIndicator.enabled = false;
+        }
+
         private void ChangeState(PlantState nextState) {
             _currentState?.Exit();
             _currentState = nextState;
@@ -85,11 +99,21 @@ namespace Key._01.Scripts.Plant {
             ChangeState(_attackState);
         }
 
+        private void SetAttackRangeIndicatorSize() {
+            Vector3 lossyScale = transform.lossyScale;
+            float diameter = attackRange * 2f;
+            attackRangeIndicator.transform.localScale = new Vector3(
+                diameter / Mathf.Abs(lossyScale.x),
+                diameter / Mathf.Abs(lossyScale.y),
+                1f
+            );
+        }
+
         private void OnDrawGizmosSelected() {
             if (data == null) return;
 
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, data.attackRange);
+            Gizmos.DrawWireSphere(transform.position, attackRange);
         }
 
         private void Die() {
