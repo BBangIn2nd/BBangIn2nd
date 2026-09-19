@@ -469,6 +469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!65 &78907751
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -761,7 +762,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c04ab0737e167e348845e0e9d09d375d, type: 2}
+  - {fileID: 2100000, guid: 128417da91481dc499ed82eb342a9d9e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -802,7 +803,7 @@ Transform:
   m_GameObject: {fileID: 195791059}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -17.90847, y: 4.4582, z: -14.489}
+  m_LocalPosition: {x: -17.90847, y: 5.04, z: -14}
   m_LocalScale: {x: 9.187832, y: 1, z: 36.399998}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1006,6 +1007,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24ff7a8cb42aa63428d26a03fd21d4b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCreator
+  CustomerLimit: 1
   enemyPrefab: {fileID: 5915122815103416571, guid: 61f3e601a04dcd448bdd48ba41dcf6ec, type: 3}
   spawnPoint: {fileID: 1689238776}
 --- !u!1 &306204217
@@ -2473,6 +2475,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!1 &1012741478
 GameObject:
   m_ObjectHideFlags: 0
@@ -2817,6 +2820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6f025bde1e03db418b598fb94cdaed9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::N_CookBox
+  makeFood: {fileID: 0}
 --- !u!1 &1168816041
 GameObject:
   m_ObjectHideFlags: 0
@@ -2896,6 +2900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!65 &1226525209
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3175,6 +3180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!65 &1359820170
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3393,7 +3399,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 128417da91481dc499ed82eb342a9d9e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3646,6 +3652,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!65 &1503439718
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4630,7 +4637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd60219f93dfa9f46a17f9ad518c9476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::N_InteractModule
-  range: 5
+  interactBoxSize: {x: 1, y: 1, z: 1}
   interactLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4760,6 +4767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!1 &1762088994
 GameObject:
   m_ObjectHideFlags: 0
@@ -5032,6 +5040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyInteract
   bubbleChatPrefab: {fileID: 1418445034531849761, guid: 5915d7830a93c364aaa882c6b14b2809, type: 3}
+  troublemakerSpeed: 4.5
 --- !u!1 &1863820989
 GameObject:
   m_ObjectHideFlags: 0
@@ -5423,7 +5432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01cb5a627599d544788fed4dc48e9e6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::N_HoldModule
-  testObject: {fileID: 3600285130604880655, guid: 54f910f180abeb44c93753ba9f1cbe1c, type: 3}
+  stackSpacing: 0.5
 --- !u!1001 &545543707904818260
 PrefabInstance:
   m_ObjectHideFlags: 0
