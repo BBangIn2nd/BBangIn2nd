@@ -8,6 +8,8 @@ namespace Key._01.Scripts.Player {
         public int MaxInventorySize { get; private set; }= 5;
         public int CurrentInventorySize { get; private set; } = 0;
 
+        [SerializeField] private AboutSampleInventorydsgh inventorydsgh;
+
         public int CurrentMoney {
             get { return _currentMoney; }
             set {
@@ -31,6 +33,9 @@ namespace Key._01.Scripts.Player {
         public bool AddItem(ItemSO itemData, int count = 1) {
             if (count <= 0 || count > MaxInventorySize - CurrentInventorySize) return false;
 
+            Debug.Log("먹음");
+
+            inventorydsgh.InsertItem(itemData);
             _inventoryDict.TryGetValue(itemData, out int currentCount);
             _inventoryDict[itemData] = currentCount + count;
             CurrentInventorySize += count;
