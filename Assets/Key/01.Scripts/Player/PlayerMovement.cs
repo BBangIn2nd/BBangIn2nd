@@ -15,6 +15,7 @@ namespace Key._01.Scripts.Player {
         private Vector2 _moveDir;
         private Vector2 _knockbackVelocity;
         private float _knockbackTimer;
+        private bool _isMovementLocked;
 
         private bool _isRunning;
 
@@ -31,16 +32,15 @@ namespace Key._01.Scripts.Player {
         private void OnDisable() {
             _player.InputCompo.Move -= OnMoveKeyPressed;
             _player.InputCompo.Sprint -= OnSprintKeyPressed;
+            _isMovementLocked = false;
             StopKnockback();
         }
 
         private void OnMoveKeyPressed(Vector2 moveDir) {
             _moveDir = moveDir;
+            if (_isMovementLocked) return;
 
-            if (_moveDir == Vector2.zero || _moveDir == FacingDirection) return;
-
-            FacingDirection = _moveDir;
-            FacingDirectionChanged?.Invoke(FacingDirection);
+            SetFacingDirection(_moveDir);
         }
 
         private void OnSprintKeyPressed(bool isPressed) {
@@ -56,8 +56,21 @@ namespace Key._01.Scripts.Player {
                 return;
             }
 
-            Vector2 isoDir = new Vector2(_moveDir.x + _moveDir.y, (_moveDir.y - _moveDir.x) * 0.5f);
-            _rb.MovePosition(_rb.position + isoDir * (_isRunning ? runSpeed : moveSpeed) * Time.fixedDeltaTime);
+            if (_isMovementLocked) return;
+
+            _rb.MovePosition(_rb.position + _moveDir * (_isRunning ? runSpeed : moveSpeed) * Time.fixedDeltaTime);
+        }
+
+        public void SetMovementLocked(bool isLocked) {
+            if (_isMovementLocked == isLocked) return;
+
+            _isMovementLocked = isLocked;
+            if (isLocked) {
+                _rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            SetFacingDirection(_moveDir);
         }
 
         public void ApplyKnockback(Vector2 direction, float force, float duration) {
@@ -70,6 +83,13 @@ namespace Key._01.Scripts.Player {
         public void StopKnockback() {
             _knockbackVelocity = Vector2.zero;
             _knockbackTimer = 0f;
+        }
+
+        private void SetFacingDirection(Vector2 direction) {
+            if (direction == Vector2.zero || direction == FacingDirection) return;
+
+            FacingDirection = direction;
+            FacingDirectionChanged?.Invoke(FacingDirection);
         }
     }
 }

@@ -102,28 +102,33 @@ namespace Key._01.Scripts {
         }
 
         public GameObject RandomSpawn(GameObject prefab) {
-            if (prefab == null) throw new ArgumentNullException(nameof(prefab));
+            return RandomSpawn(prefab, spawnRange);
+        }
 
-            Bounds bounds = spawnRange.bounds;
+        public GameObject RandomSpawn(GameObject prefab, Collider2D targetSpawnRange) {
+            if (prefab == null) throw new ArgumentNullException(nameof(prefab));
+            if (targetSpawnRange == null) throw new ArgumentNullException(nameof(targetSpawnRange));
+
+            Bounds bounds = targetSpawnRange.bounds;
             Vector2? fallbackPosition = null;
             for (int i = 0; i < maxSpawnAttempts; i++) {
                 float posX = Random.Range(bounds.min.x, bounds.max.x);
                 float posY = Random.Range(bounds.min.y, bounds.max.y);
                 Vector2 position = new Vector2(posX, posY);
 
-                if (!spawnRange.OverlapPoint(position)) continue;
+                if (!targetSpawnRange.OverlapPoint(position)) continue;
 
                 fallbackPosition = position;
                 if (IsPositionAvailable(position))
-                    return Spawn(prefab, new Vector3(position.x, position.y, spawnRange.transform.position.z));
+                    return Spawn(prefab, new Vector3(position.x, position.y, targetSpawnRange.transform.position.z));
             }
 
             if (fallbackPosition.HasValue) {
                 Vector2 position = fallbackPosition.Value;
-                return Spawn(prefab, new Vector3(position.x, position.y, spawnRange.transform.position.z));
+                return Spawn(prefab, new Vector3(position.x, position.y, targetSpawnRange.transform.position.z));
             }
 
-            throw new InvalidOperationException($"{spawnRange.name}: 스폰 구역 내부 위치를 찾을 수 없습니다.");
+            throw new InvalidOperationException($"{targetSpawnRange.name}: 스폰 구역 내부 위치를 찾을 수 없습니다.");
         }
 
         private bool IsPositionAvailable(Vector2 position) {

@@ -38,10 +38,16 @@ namespace Key._01.Scripts.MiniGame {
             if (!GameManager.Instance.CanFarm) return;
             if (_currentMinigame != null && _currentMinigame.gameObject.activeSelf) return;
 
-            if (!_minigames.TryGetValue(gamePanel, out AbstractMinigame minigame)) {
+            if (gamePanel == null)
+                throw new MissingReferenceException("Minigame Prefab이 연결되지 않았습니다.");
+
+            if (!_minigames.TryGetValue(gamePanel, out AbstractMinigame minigame) || minigame == null) {
                 GameObject instance = Instantiate(gamePanel, panelRoot);
                 minigame = instance.GetComponent<AbstractMinigame>();
-                _minigames.Add(gamePanel, minigame);
+                if (minigame == null)
+                    throw new MissingComponentException($"{gamePanel.name}: AbstractMinigame이 없습니다.");
+
+                _minigames[gamePanel] = minigame;
             }
 
             _currentMinigame = minigame;

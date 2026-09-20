@@ -5,7 +5,8 @@ using UnityEngine;
 
 namespace Key._01.Scripts.Player {
     public class PlayerInventory : MonoBehaviour {
-        public int MaxInventorySize { get; private set; }= 5;
+        [field: SerializeField, Min(1)] public int MaxInventorySize { get; private set; } = 5;
+        [field: SerializeField, Min(1)] public int MaxStackSize { get; private set; } = 16;
         public int CurrentInventorySize { get; private set; } = 0;
 
         [SerializeField] private AboutSampleInventorydsgh inventorydsgh;
@@ -31,14 +32,19 @@ namespace Key._01.Scripts.Player {
        
 
         public bool AddItem(ItemSO itemData, int count = 1) {
-            if (count <= 0 || count > MaxInventorySize - CurrentInventorySize) return false;
+            if (count <= 0) return false;
 
             Debug.Log("먹음");
 
             inventorydsgh.InsertItem(itemData);
             _inventoryDict.TryGetValue(itemData, out int currentCount);
+            int currentSlotCount = GetRequiredSlotCount(currentCount);
+            int nextSlotCount = GetRequiredSlotCount(currentCount + count);
+            int requiredSlotCount = nextSlotCount - currentSlotCount;
+            if (requiredSlotCount > MaxInventorySize - CurrentInventorySize) return false;
+
             _inventoryDict[itemData] = currentCount + count;
-            CurrentInventorySize += count;
+            CurrentInventorySize += requiredSlotCount;
             
             ItemDiscovery.Instance.Discover(itemData.itemID); //아이템 획득시 도감에 추가될수있게 연결시키 코드
             
@@ -49,13 +55,22 @@ namespace Key._01.Scripts.Player {
             if (count <= 0 || !_inventoryDict.TryGetValue(itemData, out int currentCount)
                 || currentCount < count) return false;
 
-            if (currentCount == count)
+            int nextCount = currentCount - count;
+            int releasedSlotCount = GetRequiredSlotCount(currentCount) - GetRequiredSlotCount(nextCount);
+
+            if (nextCount == 0)
                 _inventoryDict.Remove(itemData);
             else
-                _inventoryDict[itemData] = currentCount - count;
+                _inventoryDict[itemData] = nextCount;
 
-            CurrentInventorySize -= count;
+            CurrentInventorySize -= releasedSlotCount;
             return true;
+        }
+
+        private int GetRequiredSlotCount(int count) {
+            if (count <= 0) return 0;
+
+            return count / MaxStackSize + (count % MaxStackSize == 0 ? 0 : 1);
         }
     }
 }
