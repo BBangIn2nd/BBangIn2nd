@@ -11,6 +11,7 @@ namespace Key._01.Scripts.MiniGame {
 
         private readonly Dictionary<MiniGameDataSO, AbstractMinigame> _minigames = new Dictionary<MiniGameDataSO, AbstractMinigame>();
         private AbstractMinigame _currentMinigame;
+        private Transform _inactiveRoot;
 
         private void Awake() {
             if (Instance != null && Instance != this) {
@@ -19,6 +20,10 @@ namespace Key._01.Scripts.MiniGame {
             }
 
             Instance = this;
+            GameObject inactiveRootObject = new GameObject("Inactive Minigame Root");
+            _inactiveRoot = inactiveRootObject.transform;
+            _inactiveRoot.SetParent(transform, false);
+            inactiveRootObject.SetActive(false);
         }
 
         private void Start() {
@@ -43,10 +48,15 @@ namespace Key._01.Scripts.MiniGame {
             if (data.prefab == null)
                 throw new MissingReferenceException($"{data.name}: Prefab이 연결되지 않았습니다.");
 
-            if (!_minigames.TryGetValue(data, out AbstractMinigame minigame)) {
-                GameObject instance = Instantiate(data.prefab, panelRoot);
+            if (!_minigames.TryGetValue(data, out AbstractMinigame minigame) || minigame == null) {
+                GameObject instance = Instantiate(data.prefab, _inactiveRoot);
+                instance.SetActive(false);
+                instance.transform.SetParent(panelRoot, false);
                 minigame = instance.GetComponent<AbstractMinigame>();
-                _minigames.Add(data, minigame);
+                if (minigame == null)
+                    throw new MissingComponentException($"{data.prefab.name}: AbstractMinigame가 없습니다.");
+
+                _minigames[data] = minigame;
             }
 
             _currentMinigame = minigame;

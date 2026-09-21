@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using DG.Tweening;
 using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
