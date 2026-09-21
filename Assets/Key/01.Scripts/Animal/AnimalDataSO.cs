@@ -11,10 +11,10 @@ namespace Key._01.Scripts.Animal {
         [Min(0.1f)] public float fleeDuration = 3f;
         [Min(0.1f)] public float wanderInterval = 2f;
         [Min(0f)] public float detectionRange = 4f;
+        [Min(0f)] public float attackRange = 0.8f;
         [Min(0f)] public float chaseSpeed = 3f;
         [Min(1)] public int attackDamage = 10;
-        [Min(0.1f)] public float attackCastTime = 0.3f;
-        [Min(0.1f)] public float attackCooldown = 0.5f;
+        [Min(0.1f)] public float attackCooldown = 1f;
         [Min(1)] public int dropCount = 1;
 
         public ItemSO dropItem;

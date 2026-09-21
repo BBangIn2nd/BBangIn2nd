@@ -10,7 +10,7 @@ namespace Key._01.Scripts.Player {
         [SerializeField, Min(0f)] private float interactionDistance = 0.65f;
 
         private Player _player;
-        private readonly Collider2D[] _overlapResults = new Collider2D[32];
+        private readonly Collider2D[] _overlapResults = new Collider2D[8];
         
         private void Awake() {
             _player = GetComponent<Player>();
@@ -29,23 +29,17 @@ namespace Key._01.Scripts.Player {
 
         public void OnInteractKeyPressed() {
             int hitCount = interactionCollider.Overlap(whatIsItem, _overlapResults);
-            IInteractable closestInteractable = null;
-            float closestDistance = float.MaxValue;
-            Vector2 playerPosition = transform.position;
-
             for (int i = 0; i < hitCount; i++) {
                 Collider2D hitCollider = _overlapResults[i];
-                IInteractable interactable = hitCollider.GetComponentInParent(typeof(IInteractable)) as IInteractable;
-                if (interactable == null) continue;
 
-                float distance = ((Vector2)hitCollider.ClosestPoint(playerPosition) - playerPosition).sqrMagnitude;
-                if (distance >= closestDistance) continue;
+                IInteractable interactable = hitCollider.GetComponent(typeof(IInteractable)) as IInteractable;
+                if (interactable == null) {
+                    continue;
+                }
 
-                closestDistance = distance;
-                closestInteractable = interactable;
+                interactable.Interact(_player.InventoryCompo);
+                return;
             }
-
-            closestInteractable?.Interact(_player.InventoryCompo);
         }
 
         private void SetFacingDirection(Vector2 direction) {
