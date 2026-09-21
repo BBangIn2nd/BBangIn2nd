@@ -1,6 +1,5 @@
 using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
-using NightTeam._03_RealScripts.Enemy;
 
 namespace NightTeam._03_RealScripts.Player.Module
 {
@@ -13,13 +12,6 @@ namespace NightTeam._03_RealScripts.Player.Module
         private N_ModuleOwner _owner;
 
         private bool _isStop;
-        private N_ShellGameTroublemaker _shellGame;
-        public bool HasShellGame => _shellGame != null && _shellGame.IsEncounterActive;
-        public void SetShellGame(N_ShellGameTroublemaker game) => _shellGame = game;
-        public void ClearShellGame(N_ShellGameTroublemaker game)
-        {
-            if (_shellGame == game) _shellGame = null;
-        }
 
         private Collider[] _interactObj = new Collider[20];
 
@@ -31,11 +23,6 @@ namespace NightTeam._03_RealScripts.Player.Module
         public void StartInteraction()
         {
             if (_isStop || !(_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true)) return;
-            if (HasShellGame)
-            {
-                _shellGame.TryInteract(_owner);
-                return;
-            }
 
             _currentInteractable = FindTarget();
             if (_currentInteractable != null && _currentInteractable.CanInteract)
@@ -70,7 +57,7 @@ namespace NightTeam._03_RealScripts.Player.Module
 
             if (num == -1) return null;
 
-            Debug.Log(_interactObj[num].gameObject.name);
+            //Debug.Log(_interactObj[num].gameObject.name);
             N_IInteractable target = _interactObj[num].gameObject.GetComponent<N_IInteractable>();
 
             return target;

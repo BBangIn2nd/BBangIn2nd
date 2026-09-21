@@ -1,3 +1,4 @@
+using Key._01.Scripts.Player;
 using UnityEngine;
 
 namespace Key._01.Scripts.Animal {
@@ -10,13 +11,10 @@ namespace Key._01.Scripts.Animal {
     [RequireComponent(typeof(Rigidbody2D))]
     public class Animal : MonoBehaviour, IDamageable {
         [SerializeField] private AnimalDataSO data;
-        [SerializeField, Min(0f)] private float attackRange = 0.8f;
-        [SerializeField] private SpriteRenderer attackRangeIndicator;
 
         public AnimalStateType CurrentState { get; private set; }
 
         internal AnimalDataSO Data => data;
-        internal float AttackRange => attackRange;
         internal Vector2 Position => _rb.position;
 
         private Rigidbody2D _rb;
@@ -35,8 +33,6 @@ namespace Key._01.Scripts.Animal {
             _rb.freezeRotation = true;
             _sr = GetComponentInChildren<SpriteRenderer>();
             _sr.sprite = data.sprite;
-            SetAttackRangeIndicatorSize();
-            HideAttackRangeIndicator();
 
             _wanderState = new AnimalWanderState(this);
             _fleeState = new AnimalFleeState(this);
@@ -120,15 +116,6 @@ namespace Key._01.Scripts.Animal {
             _rb.linearVelocity = Vector2.zero;
         }
 
-        internal void ShowAttackRangeIndicator() {
-            SetAttackRangeIndicatorSize();
-            attackRangeIndicator.enabled = true;
-        }
-
-        internal void HideAttackRangeIndicator() {
-            attackRangeIndicator.enabled = false;
-        }
-
         private void ChangeState(AnimalState nextState, Transform target = null) {
             _currentState?.Exit();
             _currentState = nextState;
@@ -149,23 +136,13 @@ namespace Key._01.Scripts.Animal {
                 transform.rotation = Quaternion.Euler(0f, direction.x < 0f ? 180f : 0f, 0f);
         }
 
-        private void SetAttackRangeIndicatorSize() {
-            Vector3 lossyScale = transform.lossyScale;
-            float diameter = attackRange * 2f;
-            attackRangeIndicator.transform.localScale = new Vector3(
-                diameter / Mathf.Abs(lossyScale.x),
-                diameter / Mathf.Abs(lossyScale.y),
-                1f
-            );
-        }
-
         private void OnDrawGizmosSelected() {
             if (data == null) return;
 
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, data.detectionRange);
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, attackRange);
+            Gizmos.DrawWireSphere(transform.position, data.attackRange);
         }
 
         private void Die() {
@@ -174,11 +151,8 @@ namespace Key._01.Scripts.Animal {
             _rb.linearVelocity = Vector2.zero;
             _rb.simulated = false;
 
-            if (data.dropItem != null && data.dropItem.prefab != null) {
-                for (int i = 0; i < data.dropCount; i++) {
-                    Vector2 offset = Random.insideUnitCircle * 0.3f;
-                    PoolManager.Instance.Spawn(data.dropItem.prefab, transform.position + (Vector3)offset);
-                }
+            if (data.dropItem != null) {
+                FindPlayer().InventoryCompo.AddItem(data.dropItem, data.dropCount);
             }
 
             PoolManager.Instance.Return(gameObject);

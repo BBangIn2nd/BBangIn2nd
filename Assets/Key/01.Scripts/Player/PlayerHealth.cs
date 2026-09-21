@@ -6,10 +6,10 @@ using UnityEngine;
 namespace Key._01.Scripts.Player {
     [RequireComponent(typeof(PlayerMovement))]
     public class PlayerHealth : MonoBehaviour, IDamageable {
-        [SerializeField] private int maxHealth = 100;
-        [SerializeField] private float invincibilityDuration = 1f;
-        [SerializeField] private float knockbackForce = 6f;
-        [SerializeField] private float knockbackDuration = 0.2f;
+        [SerializeField, Min(1)] private int maxHealth = 100;
+        [SerializeField, Min(0f)] private float invincibilityDuration = 1f;
+        [SerializeField, Min(0f)] private float knockbackForce = 6f;
+        [SerializeField, Min(0f)] private float knockbackDuration = 0.2f;
 
         public int MaxHealth => maxHealth;
         public int CurrentHealth { get; private set; }
@@ -39,8 +39,7 @@ namespace Key._01.Scripts.Player {
             Vector2 knockbackDirection = (Vector2)transform.position - damageSourcePosition;
             _playerMovement.ApplyKnockback(knockbackDirection, knockbackForce, knockbackDuration);
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
-            if (IsDead) 
-                Die();
+            if (IsDead) OnDead?.Invoke();
         }
 
         public void Heal(int amount) {
@@ -79,16 +78,6 @@ namespace Key._01.Scripts.Player {
         private void OnDisable() {
             StopInvincibility();
             _playerMovement.StopKnockback();
-        }
-        
-        private void  OnEnable() {
-            StartInvincibility();
-        }
-
-        private void Die() {
-            StopInvincibility();
-            _playerMovement.StopKnockback();
-            OnDead?.Invoke();
         }
     }
 }

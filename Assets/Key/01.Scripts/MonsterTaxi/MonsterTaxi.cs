@@ -1,8 +1,8 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using DG.Tweening;
 using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,15 +11,13 @@ namespace Key._01.Scripts.MonsterTaxi {
         [SerializeField] private Transform targetPosition;
         [SerializeField] private MonsterTaxiData data;
         [SerializeField] private Image blackUI;
-        [SerializeField] private Image questionUI;
 
-        private TextMeshProUGUI _txt;
         private Player.Player _player;
         private WaitForSeconds _cooltime = new(1);
         private bool _isCoolingDown;
 
         private void Awake() {
-            _txt = questionUI.GetComponentInChildren<TextMeshProUGUI>();
+            blackUI.DOFade(0f, 0.5f);
         }
 
         private void OnTriggerEnter2D(Collider2D other) {
@@ -36,15 +34,14 @@ namespace Key._01.Scripts.MonsterTaxi {
             if (_isCoolingDown || _player == null) return;
             if (!PayCost(inventory)) return;
 
-            blackUI.gameObject.SetActive(true);
             Sequence sequence = DOTween.Sequence();
             sequence.Append(blackUI.DOFade(1f, 0.5f));
-            sequence.AppendCallback(() => _player.transform.position = targetPosition.position);
+            sequence.Append(inventory.gameObject.transform.DOMove(targetPosition.position, 0f));
             sequence.AppendInterval(0.2f);
-            sequence.Append(blackUI.DOFade(0f, 0.5f));
-            sequence.OnComplete(() => blackUI.gameObject.SetActive(false));
-
+            sequence.OnComplete(() => { blackUI.DOFade(0f, 0.5f); });
+            
             _isCoolingDown = true;
+            _player.transform.position = targetPosition.position;
             StartCoroutine(InteractCoolTime());
         }
 
