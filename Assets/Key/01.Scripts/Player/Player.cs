@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-using UnityEngine.SceneManagement;
+using Key._01.Scripts.UI;
 
 namespace Key._01.Scripts.Player {
     [DefaultExecutionOrder(-100)]
@@ -16,7 +16,10 @@ namespace Key._01.Scripts.Player {
         public PlayerHealth HealthCompo { get; private set; }
         public PlayerInputHandler InputCompo { get; private set; }
 
+        [SerializeField] private DeathUI deathUI;
+
         private const int MaxLoseMoneyAmount = 1000;
+        private const int MinLoseMoneyAmount = 10;
 
         private void Awake() {
             InteractCompo = GetComponent<PlayerInteract>();
@@ -37,12 +40,14 @@ namespace Key._01.Scripts.Player {
         }
 
         private int CalcLoseMoneyAmount() {
-            return Mathf.Min(InventoryCompo.CurrentMoney / 10, MaxLoseMoneyAmount);
+            return Mathf.Min(MinLoseMoneyAmount, MaxLoseMoneyAmount);
         }
 
         private void Dead() {
-            InventoryCompo.CurrentMoney -= CalcLoseMoneyAmount();
-            SceneManager.LoadScene("NightScene");
+            int loseMoneyAmount = CalcLoseMoneyAmount();
+            InventoryCompo.CurrentMoney -= loseMoneyAmount;
+            GameManager.Instance.PauseGame();
+            deathUI.Show(loseMoneyAmount);
         }
     }
 }

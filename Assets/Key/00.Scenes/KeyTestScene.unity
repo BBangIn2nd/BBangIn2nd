@@ -20227,6 +20227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 678f74358b104709b1c241b0552f5ae8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Player.Player
+  deathUI: {fileID: 700000000000000031}
 --- !u!114 &961746793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54151,6 +54152,7 @@ GameObject:
   - component: {fileID: 1621806756}
   - component: {fileID: 1621806758}
   - component: {fileID: 1621806757}
+  - component: {fileID: 700000000000000031}
   m_Layer: 5
   m_Name: DeathUI
   m_TagString: Untagged
@@ -56659,6 +56661,20 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &700000000000000031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621806755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 900ea71279f4494e81acb6edc89d02b6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.UI.DeathUI
+  loseMoneyText: {fileID: 199498368}
+  goNightButton: {fileID: 902180521}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
