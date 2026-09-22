@@ -1,26 +1,38 @@
 using Key._01.Scripts.Item;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AboutInventoryCounter : MonoBehaviour
 {
-    
+
     private AboutSampleInventorydsgh samInven;
 
 
+    [SerializeField] private ItemSO[] so;
     private void Awake()
     {
         samInven = GetComponent<AboutSampleInventorydsgh>();
     }
 
+    private void Update()
+    {
+
+        // 대충 아이템 인벤에 재대로 가는지 ㅌ스트 요ㅕㅇ
+        if (Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            Checker(so[0]);
+        }
+        else if (Keyboard.current.oKey.wasPressedThisFrame)
+        {
+            Checker(so[1]);
+        }
+    }
+
     public void Checker(ItemSO item)
     {
-       // 수량 증가 그 뭐냐 PlayerInventory 같은 딕션어리 형태로 하면 될듯 내가 미력해서 미안하다
-      
-        
-            
-            
-        
 
+        samInven.InsertItem(item);
 
 
     }
