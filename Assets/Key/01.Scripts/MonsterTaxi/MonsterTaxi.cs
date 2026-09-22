@@ -15,10 +15,6 @@ namespace Key._01.Scripts.MonsterTaxi {
         private WaitForSeconds _cooltime = new(1);
         private bool _isCoolingDown;
 
-        private void Awake() {
-            blackUI.DOFade(0f, 0.5f);
-        }
-
         private void OnTriggerEnter2D(Collider2D other) {
             Player.Player player = other.GetComponentInParent<Player.Player>();
             if (player != null) _player = player;
@@ -33,6 +29,7 @@ namespace Key._01.Scripts.MonsterTaxi {
             if (_isCoolingDown || _player == null) return;
             if (!PayCost(inventory)) return;
 
+            blackUI.gameObject.SetActive(true);
             Sequence sequence = DOTween.Sequence();
             sequence.Append(blackUI.DOFade(1f, 0.5f));
             sequence.Append(inventory.gameObject.transform.DOMove(targetPosition.position, 0f));

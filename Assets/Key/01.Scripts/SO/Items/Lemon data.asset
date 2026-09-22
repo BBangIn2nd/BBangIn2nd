@@ -15,6 +15,6 @@ MonoBehaviour:
   itemID: 2
   itemName: Lemon
   itemDesc: yellow fruit
-  minigameData: {fileID: 11400000, guid: 543618205074f30419d9a03633edc0a0, type: 2}
-  prefab: {fileID: 6195673658314120887, guid: b9121d0b7f2a6d948b0f80979c94ba23, type: 3}
+  minigameData: {fileID: 11400000, guid: 59ae54aac3d6dd143b7b60274bb83262, type: 2}
+  prefab: {fileID: 6195673658314120887, guid: 9a357ea3447004946a244eaa27ebf450, type: 3}
   sprite: {fileID: 21300048, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}

@@ -1,6 +1,7 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public enum GameState {
     Day,
@@ -49,6 +50,8 @@ public class GameManager : MonoBehaviour {
 
     [SerializeField, InspectorName("Night Stage 3 Start Delay (Game Minutes)"), Min(1)]
     private int nightStage2Duration = 60;
+
+    [SerializeField] private Image blackUI;
 
     public Action OnGameStart;
     public Action OnDayStart;
@@ -114,6 +117,9 @@ public class GameManager : MonoBehaviour {
 
     public void GameStart() {
         if (IsGameStarted) return;
+
+        blackUI.DOFade(0f, 1f).SetEase(Ease.InOutBack)
+            .OnComplete(() => blackUI.gameObject.SetActive(false));
 
         Date = 1;
         GameTime = startHour * 60f;
