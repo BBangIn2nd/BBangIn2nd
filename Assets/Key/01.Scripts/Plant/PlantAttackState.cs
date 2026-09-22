@@ -50,13 +50,13 @@ namespace Key._01.Scripts.Plant {
         private void StartCast() {
             _isCasting = true;
             _castTimer = Mathf.Max(0.1f, plant.Data.attackCastTime);
-            plant.ShowAttackRangeIndicator();
+            plant.ShowAttackRange();
         }
 
         private void CancelCast() {
             _isCasting = false;
             _castTimer = 0f;
-            plant.HideAttackRangeIndicator();
+            plant.HideAttackRange();
         }
 
         private void FinishAttack(bool canDamage) {

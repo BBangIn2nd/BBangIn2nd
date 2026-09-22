@@ -145,11 +145,7 @@ public class GameManager : MonoBehaviour {
         OnGameTimeChanged?.Invoke();
         OnDayStart?.Invoke();
     }
-
-    public void SetNight() {
-        SetNightStage1();
-    }
-
+    
     public void SetNightStage1() {
         if (!IsGameStarted || CurrentGameState != GameState.Day) return;
 

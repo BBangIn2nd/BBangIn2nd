@@ -29,8 +29,8 @@ namespace Key._01.Scripts.Plant {
         private void Awake() {
             _sr = GetComponentInChildren<SpriteRenderer>();
             _sr.sprite = data.sprite;
-            SetAttackRangeIndicatorSize();
-            HideAttackRangeIndicator();
+            SetAttackRangeSize();
+            HideAttackRange();
 
             _passiveState = new PlantPassiveState(this);
             _attackState = new PlantAttackState(this);
@@ -75,12 +75,12 @@ namespace Key._01.Scripts.Plant {
             return FindFirstObjectByType<Player.Player>();
         }
 
-        internal void ShowAttackRangeIndicator() {
-            SetAttackRangeIndicatorSize();
+        internal void ShowAttackRange() {
+            SetAttackRangeSize();
             attackRangeIndicator.enabled = true;
         }
 
-        internal void HideAttackRangeIndicator() {
+        internal void HideAttackRange() {
             attackRangeIndicator.enabled = false;
         }
 
@@ -99,7 +99,7 @@ namespace Key._01.Scripts.Plant {
             ChangeState(_attackState);
         }
 
-        private void SetAttackRangeIndicatorSize() {
+        private void SetAttackRangeSize() {
             Vector3 lossyScale = transform.lossyScale;
             float diameter = attackRange * 2f;
             attackRangeIndicator.transform.localScale = new Vector3(
