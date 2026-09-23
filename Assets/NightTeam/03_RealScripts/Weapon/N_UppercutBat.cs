@@ -9,6 +9,11 @@ namespace NightTeam._03_RealScripts.Weapon
 {
     public class N_UppercutBat : MonoBehaviour, IWeapon, N_IInteractable
     {
+        [SerializeField] private float distance = 1f;
+        [SerializeField] private float distanceY = 0.55f;
+
+        private int _test = 0;
+        
         private const float SwingHeight = -0.4f;
         [Header("가로 휘두르기")]
         [SerializeField, Min(1f)] private float damage = 45f;
