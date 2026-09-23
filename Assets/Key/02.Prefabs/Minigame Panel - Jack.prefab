@@ -497,7 +497,7 @@ GameObject:
   - component: {fileID: 2720596368696683085}
   - component: {fileID: 2371438692244683316}
   m_Layer: 5
-  m_Name: Jack
+  m_Name: Minigame Panel - Jack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

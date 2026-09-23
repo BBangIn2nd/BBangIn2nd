@@ -9,11 +9,17 @@ namespace Key._01.Scripts {
             [Min(0)] public int count = 1;
         }
 
-        [SerializeField] private SpawnEntry[] itemSpawns = Array.Empty<SpawnEntry>();
+        [Serializable]
+        private class ItemSpawnEntry {
+            public GameObject prefab;
+            [Min(0)] public int count = 1;
+            public Collider2D spawnRange;
+        }
+
+        [SerializeField] private ItemSpawnEntry[] itemSpawns = Array.Empty<ItemSpawnEntry>();
         [SerializeField] private SpawnEntry[] animalSpawns = Array.Empty<SpawnEntry>();
         [SerializeField] private SpawnEntry[] plantSpawns = Array.Empty<SpawnEntry>();
         [SerializeField] private SpawnEntry[] safePlantSpawns = Array.Empty<SpawnEntry>();
-        [SerializeField] private Collider2D itemSpawnRange;
         [SerializeField] private Collider2D animalSpawnRange;
         [SerializeField] private Collider2D plantSpawnRange;
         [SerializeField] private Collider2D safePlantSpawnRange;
@@ -32,10 +38,18 @@ namespace Key._01.Scripts {
 
         public void SpawnForNewDay() {
             PoolManager.Instance.ReturnAll();
-            Spawn(itemSpawns, itemSpawnRange);
+            SpawnItems();
             Spawn(animalSpawns, animalSpawnRange);
             Spawn(plantSpawns, plantSpawnRange);
             Spawn(safePlantSpawns, safePlantSpawnRange);
+        }
+
+        private void SpawnItems() {
+            foreach (ItemSpawnEntry spawnEntry in itemSpawns) {
+                for (int i = 0; i < spawnEntry.count; i++) {
+                    PoolManager.Instance.RandomSpawn(spawnEntry.prefab, spawnEntry.spawnRange);
+                }
+            }
         }
 
         private void Spawn(SpawnEntry[] spawnEntries, Collider2D spawnRange) {
@@ -47,7 +61,7 @@ namespace Key._01.Scripts {
         }
 
         private void EndDay() {
-            foreach (SpawnEntry spawnEntry in itemSpawns) {
+            foreach (ItemSpawnEntry spawnEntry in itemSpawns) {
                 PoolManager.Instance.ReturnAll(spawnEntry.prefab);
             }
         }

@@ -72,10 +72,6 @@ namespace NightTeam._03_RealScripts.Weapon
                     Play(position, strength * 0.8f, duration * 0.65f, volume, sound, false,
                         Vector3.right, CinemachineImpulseDefinition.ImpulseShapes.Bump);
                     break;
-                case TroublemakerKind.ShellGame:
-                    Play(position, strength * 0.35f, duration * 0.5f, volume, sound, false,
-                        Vector3.down, CinemachineImpulseDefinition.ImpulseShapes.Bump);
-                    break;
                 default:
                     Play(position, strength * 0.65f, duration * 0.45f, volume, sound, false,
                         new Vector3(-1f, -0.4f, 0f), CinemachineImpulseDefinition.ImpulseShapes.Recoil);

@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using DG.Tweening;
 using Key._01.Scripts.Item;
 using Key._01.Scripts.Player;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,17 +10,10 @@ namespace Key._01.Scripts.MonsterTaxi {
         [SerializeField] private Transform targetPosition;
         [SerializeField] private MonsterTaxiData data;
         [SerializeField] private Image blackUI;
-        [SerializeField] private Image questionUI;
 
-        private TextMeshProUGUI _txt;
         private Player.Player _player;
         private WaitForSeconds _cooltime = new(1);
         private bool _isCoolingDown;
-
-        private void Awake() {
-            blackUI.DOFade(0f, 0.5f);
-            _txt = questionUI.GetComponentInChildren<TextMeshProUGUI>();
-        }
 
         private void OnTriggerEnter2D(Collider2D other) {
             Player.Player player = other.GetComponentInParent<Player.Player>();
@@ -38,6 +29,7 @@ namespace Key._01.Scripts.MonsterTaxi {
             if (_isCoolingDown || _player == null) return;
             if (!PayCost(inventory)) return;
 
+            blackUI.gameObject.SetActive(true);
             Sequence sequence = DOTween.Sequence();
             sequence.Append(blackUI.DOFade(1f, 0.5f));
             sequence.Append(inventory.gameObject.transform.DOMove(targetPosition.position, 0f));

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
   m_Name: Lemon data
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
-  itemID: 1
+  itemID: 2
   itemName: Lemon
   itemDesc: yellow fruit
   minigameData: {fileID: 11400000, guid: 59ae54aac3d6dd143b7b60274bb83262, type: 2}

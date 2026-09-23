@@ -30,11 +30,7 @@ namespace NightTeam._03_RealScripts.Weapon
         private N_ImpactFeedback _feedback;
         private TrailRenderer _trail;
         private Sequence _swing;
-        private N_ModuleOwner _owner;
-        private bool _isRecovering;
-        private float _recoveryProgress;
-        private Vector3 _recoveryOffset;
-        private Quaternion _recoveryRotation;
+        private Vector3 _restPosition;
         private Quaternion _restRotation;
         private bool _equipped;
 
@@ -45,10 +41,10 @@ namespace NightTeam._03_RealScripts.Weapon
         {
             CanInteract = false;
             _equipped = true;
-            _owner = owner;
             transform.localScale = Vector3.one;
             transform.localPosition = new Vector3(0f, 0.55f, 0f);
             transform.localRotation = Quaternion.Euler(-30f, 0f, -12f);
+            _restPosition = transform.localPosition;
             _restRotation = transform.localRotation;
             foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
             CreateBat();
@@ -84,42 +80,16 @@ namespace NightTeam._03_RealScripts.Weapon
             _swing.AppendInterval(impactPause);
             _swing.Append(transform.DORotateQuaternion(HorizontalPose(aim, 85f), swingTime * 0.5f).SetEase(Ease.OutCubic));
             _swing.AppendCallback(() => _trail.emitting = false);
-            AppendRecovery(recoveryTime);
+            _swing.Append(transform.DOLocalMove(_restPosition, recoveryTime).SetEase(Ease.OutCubic));
+            _swing.Join(transform.DOLocalRotateQuaternion(_restRotation, recoveryTime).SetEase(Ease.OutQuad));
             _swing.OnComplete(RestorePose);
         }
 
         public void FaceAim(N_ModuleOwner owner, Vector3 direction)
         {
             if (!_equipped || IsAttacking) return;
-            transform.position = owner.transform.position + direction * distance + Vector3.up * distanceY;
+            transform.position = owner.transform.position + direction * 0.75f + Vector3.up * 0.55f;
             transform.rotation = Quaternion.LookRotation(direction) * _restRotation;
-        }
-
-        private void AppendRecovery(float duration)
-        {
-            _swing.AppendCallback(() =>
-            {
-                _isRecovering = true;
-                _recoveryProgress = 0f;
-                _recoveryOffset = transform.position - _owner.transform.position;
-                _recoveryRotation = transform.rotation;
-            });
-            _swing.Append(DOTween.To(() => _recoveryProgress, value => _recoveryProgress = value,
-                1f, duration).SetEase(Ease.OutCubic));
-        }
-
-        private void LateUpdate()
-        {
-            if (!_isRecovering || _owner == null) return;
-            Quaternion aim = Quaternion.LookRotation(_owner.GetModule<N_AttackHoldModule>().GetAimDirection());
-            Vector3 flatOffset = Vector3.ProjectOnPlane(_recoveryOffset, Vector3.up);
-            Quaternion startAim = flatOffset.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(flatOffset) : aim;
-            // 이동 중에도 현재 마우스 방향의 대기 자세로 복귀하며, 중심을 거치는 경로를 만들지 않습니다.
-            Vector3 offset = Quaternion.Slerp(startAim, aim, _recoveryProgress) * Vector3.forward *
-                Mathf.Lerp(flatOffset.magnitude, distance, _recoveryProgress);
-            offset.y = Mathf.Lerp(_recoveryOffset.y, distanceY, _recoveryProgress);
-            transform.position = _owner.transform.position + offset;
-            transform.rotation = Quaternion.Slerp(_recoveryRotation, aim * _restRotation, _recoveryProgress);
         }
 
         private static Quaternion HorizontalPose(Quaternion aim, float yaw) =>
@@ -138,7 +108,8 @@ namespace NightTeam._03_RealScripts.Weapon
             _swing = DOTween.Sequence().SetLink(gameObject);
             _swing.Append(transform.DORotateQuaternion(HorizontalPose(aim, 85f), 0.12f).SetEase(Ease.OutQuad));
             _swing.AppendCallback(() => _trail.emitting = false);
-            AppendRecovery(0.1f);
+            _swing.Append(transform.DOLocalMove(_restPosition, 0.1f));
+            _swing.Join(transform.DOLocalRotateQuaternion(_restRotation, 0.1f));
             _swing.OnComplete(RestorePose);
             return true;
         }
@@ -216,11 +187,13 @@ namespace NightTeam._03_RealScripts.Weapon
 
         private void RestorePose()
         {
+            if (_equipped)
+            {
+                transform.localPosition = _restPosition;
+                transform.localRotation = _restRotation;
+            }
             if (_trail != null) { _trail.emitting = false; _trail.Clear(); }
             IsAttacking = false;
-            _isRecovering = false;
-            if (_equipped && _owner != null)
-                FaceAim(_owner, _owner.GetModule<N_AttackHoldModule>().GetAimDirection());
             _swing = null;
         }
 

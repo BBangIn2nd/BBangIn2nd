@@ -19,10 +19,10 @@ MonoBehaviour:
   fleeDuration: 1
   wanderInterval: 2
   detectionRange: 4
-  attackRange: 0.8
   chaseSpeed: 3
   attackDamage: 10
-  attackCooldown: 1
+  attackCastTime: 0.3
+  attackCooldown: 0.5
   dropCount: 1
   dropItem: {fileID: 11400000, guid: 3a5f534da75d40240b54909cb8e7d6bf, type: 2}
   sprite: {fileID: 21300114, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}

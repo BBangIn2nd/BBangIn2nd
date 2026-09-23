@@ -11,6 +11,7 @@ namespace Key._01.Scripts.MiniGame {
         protected override void Awake() {
             base.Awake();
 
+            if (dredge == null) dredge = GetComponent<AbstractMiniGameOwner>();
             if (dredge == null)
                 throw new MissingReferenceException($"{name}: NO Dredge");
         }
@@ -37,8 +38,7 @@ namespace Key._01.Scripts.MiniGame {
             base.OnDisable();
         }
 
-        public override void StopGame() {
-            base.StopGame();
+        protected override void OnFadeOutComplete() {
             Destroy(gameObject);
         }
     }
