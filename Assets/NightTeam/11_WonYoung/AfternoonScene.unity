@@ -557,9 +557,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 376292189}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 439ff3d9e60317945b9bf71ca271ed9c, type: 3}
+  m_Script: {fileID: 11500000, guid: 420daff23a51e7947a82ad05e1ce8731, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  shopUI: {fileID: 1088849200}
+  morningUI: {fileID: 497395777}
+  nightUI: {fileID: 1601463904}
+  OwnerTalkText: {fileID: 1538213536}
+  OwnTalk:
+  - "\uC6B0\uC774\uC6B0\uC774\uC6B0\uC774!!!!"
+  OwnNoMoneyTalk:
+  - "\uBCD1\uC2E0"
 --- !u!1 &481617015
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +604,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.000019073, y: -229.8806}
+  m_AnchoredPosition: {x: 0.000015258789, y: -229.8806}
   m_SizeDelta: {x: 352.32, y: 83.7612}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &481617017
@@ -698,7 +706,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &497395778
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1731,8 +1739,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1369068428}
   - {fileID: 1713348152}
+  - {fileID: 1369068428}
   - {fileID: 849639738}
   - {fileID: 1476222483}
   - {fileID: 1399903598}
@@ -2653,7 +2661,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -135.59119, w: -229.91559}
+  m_margin: {x: 0, y: -209.80066, z: -153.57422, w: -169.97247}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3002,7 +3010,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1601463905
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3219,8 +3227,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.693, y: 0.5}
   m_AnchorMax: {x: 0.97943604, y: 0.9593092}
-  m_AnchoredPosition: {x: 2.2670898, y: -7.789444}
-  m_SizeDelta: {x: 10.205339, y: 15.707613}
+  m_AnchoredPosition: {x: 41.022705, y: -213.58}
+  m_SizeDelta: {x: -14.1853, y: 502.84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1713348153
 MonoBehaviour:

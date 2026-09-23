@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Plant
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Plant.PlantDataSO
   maxHealth: 50
-  attackRange: 3
   attackDamage: 15
-  attackCooldown: 1.5
+  attackCastTime: 0.3
+  attackCooldown: 0.5
   sprite: {fileID: -1190875100781553689, guid: 88d94c46f351f094eb3db2202999b502, type: 3}

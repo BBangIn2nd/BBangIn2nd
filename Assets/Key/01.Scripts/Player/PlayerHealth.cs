@@ -39,7 +39,7 @@ namespace Key._01.Scripts.Player {
             Vector2 knockbackDirection = (Vector2)transform.position - damageSourcePosition;
             _playerMovement.ApplyKnockback(knockbackDirection, knockbackForce, knockbackDuration);
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
-            if (IsDead) OnDead?.Invoke();
+            if (IsDead) Die();
         }
 
         public void Heal(int amount) {
@@ -78,6 +78,12 @@ namespace Key._01.Scripts.Player {
         private void OnDisable() {
             StopInvincibility();
             _playerMovement.StopKnockback();
+        }
+
+        private void Die() {
+            StopInvincibility();
+            _playerMovement.StopKnockback();
+            OnDead?.Invoke();
         }
     }
 }
