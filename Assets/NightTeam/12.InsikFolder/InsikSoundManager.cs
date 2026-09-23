@@ -1,10 +1,32 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum Bgms {TITLE, MORNNING, NIGHT, GAMEOVER, GAMECELAR } // 타이틀, 아침 그 필드, 밤, 게임 오버, 게임 클리어 <= 이거 이넘 순서대로 안넣으면 엉뚱한거 출력됨 막 게임오버 브금에 게임 클리어 브금 나옴
-public enum SoundEffect {FOOTNOTE, DASKSNAP, GETITEM, BUTTEN } // 발소리, 진상 샷건, 아이템 획득, 버튼 <= 이것도 같음
+public enum Bgms 
+{
+    TITLE,
+    MORNNING,
+    NIGHT,
+    GAMEOVER,
+    GAMECELAR,
+    MiniGame
+} // 이거 이넘 순서대로 안넣으면 엉뚱한거 출력됨 막 게임오버 브금에 게임 클리어 브금 나옴
+public enum SoundEffect 
+{
+    TryInteraction,
+    InteractSucces,
+    ClickButten,
+    DeadEffcet,
+    RideTexi,
+    HitedEffect, // 공격 당함
+    AttackEffect, //공격함
+    CowSoundEff,
+    PigSoundEff,
+    GrassFoot,
+    SandFoot
+} 
 
-[RequireComponent(typeof(AudioSource))]
+
+
 public class InsikSoundManager : MonoBehaviour
 {
     public static InsikSoundManager instance;
