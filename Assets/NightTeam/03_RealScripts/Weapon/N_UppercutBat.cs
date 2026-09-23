@@ -11,6 +11,8 @@ namespace NightTeam._03_RealScripts.Weapon
     {
         [SerializeField] private float distance = 1f;
         [SerializeField] private float distanceY = 0.55f;
+
+        private int _test = 0;
         
         private const float SwingHeight = -0.4f;
         [Header("가로 휘두르기")]
