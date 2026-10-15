@@ -1,4 +1,4 @@
-﻿using NightTeam._03_RealScripts.ModuleSystem;
+using NightTeam._03_RealScripts.ModuleSystem;
 using NightTeam._03_RealScripts.Weapon;
 using UnityEngine;
 using NightTeam._03_RealScripts.Enemy;
@@ -32,6 +32,7 @@ namespace NightTeam._03_RealScripts.Player.Module
         public void TryAttack()
         {
             if (!(_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true)) return;
+            if (_owner.GetModule<N_InteractModule>()?.HasShellGame ?? false) return;
             if (HasRefundDuel)
             {
                 _refundDuel.PlayerSwing();

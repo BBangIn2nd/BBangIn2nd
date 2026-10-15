@@ -6,9 +6,9 @@ using Random = UnityEngine.Random;
 
 namespace NightTeam._03_RealScripts.Enemy
 {
-    public class N_CustomerManager : MonoBehaviour
+    public partial class N_CustomerManager : MonoBehaviour
     {
-        public enum TroublemakerStyle { Refund, Chaser, Bat, Mixed }
+        public enum TroublemakerStyle { Refund, Chaser, Bat, Mixed, ShellGame }
         [SerializeField] private InsikEnemyManagement enemyManagement;
         [SerializeField] private MakeFood makeFood;
         private readonly List<MenuSO> _menuList = new();
@@ -38,6 +38,7 @@ namespace NightTeam._03_RealScripts.Enemy
             _menuList.AddRange(makeFood.allMenus);
             var player = FindFirstObjectByType<N_Player>();
             _player = player != null ? player.transform : null;
+            InitializeEncounterEquipment();
             if (coinManager == null) coinManager = FindFirstObjectByType<CoinManager>();
             if (coinManager == null) coinManager = gameObject.AddComponent<CoinManager>();
             _navigation = GetComponent<N_CustomerNavigation>();
@@ -55,14 +56,7 @@ namespace NightTeam._03_RealScripts.Enemy
             customer.SetMenu(GetMenu());
             customer.SetTroublemaker(Random.value < troublemakerChance);
             if (customer.IsTroublemaker)
-            {
-                var style = NextTroublemakerStyle();
-                if (style == TroublemakerStyle.Refund)
-                    customer.ConfigureRefund(_player != null ? _player.GetComponent<N_Player>() : null, coinManager, refundSettings);
-                else
-                    customer.ConfigureCombat(_navigation, _player,
-                        style == TroublemakerStyle.Bat ? TroublemakerKind.Bat : TroublemakerKind.Hammer);
-            }
+                ConfigureTroublemaker(customer);
             customer.OnChecked += OnHandleCheck;
             customer.OnTroublemakerImpact += PlayImpact;
         }
@@ -73,13 +67,14 @@ namespace NightTeam._03_RealScripts.Enemy
                 return singleTroublemakerStyle;
             if (_typeBag.Count == 0)
             {
-                _typeBag.AddRange(new[] { TroublemakerStyle.Chaser, TroublemakerStyle.Bat, TroublemakerStyle.Refund });
+                _typeBag.AddRange(new[] { TroublemakerStyle.Chaser, TroublemakerStyle.Bat,
+                    TroublemakerStyle.Refund, TroublemakerStyle.ShellGame });
                 for (int i = _typeBag.Count - 1; i > 0; i--)
                 {
                     int other = Random.Range(0, i + 1);
                     (_typeBag[i], _typeBag[other]) = (_typeBag[other], _typeBag[i]);
                 }
-                // 세 진상마다 각 종류가 한 번씩 나오고, 묶음 사이에서도 같은 종류가 연속되지 않습니다.
+                // 네 진상마다 각 종류가 한 번씩 나오고, 묶음 사이에서도 같은 종류가 연속되지 않습니다.
                 int last = _typeBag.Count - 1;
                 if (_typeBag[last] == _lastStyle)
                 {

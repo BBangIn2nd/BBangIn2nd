@@ -22,41 +22,34 @@ namespace NightTeam._03_RealScripts.Weapon
         private readonly List<Material> _materials = new();
         private Sequence _swing;
         private N_ImpactFeedback _feedback;
-        private Vector3 _restPosition;
-        private Quaternion _restRotation;
+        private N_WeaponAimRecovery _aimRecovery;
         private bool _equipped;
         private Transform _visual;
         private Quaternion _attackRotation;
         private Vector3 _attackGrip;
         private bool _holdGrip;
 
-        public bool CanInteract { get; private set; } = true;
+        public bool CanInteract => false;
         public bool IsAttacking { get; private set; }
 
         public void Equip(N_ModuleOwner owner)
         {
-            CanInteract = false;
             _equipped = true;
             transform.localScale = Vector3.one;
-            transform.localPosition = new Vector3(0f, 0.6f, 0f);
+            transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
-            _restPosition = transform.localPosition;
-            _restRotation = transform.localRotation;
+            _aimRecovery = new N_WeaponAimRecovery(transform, owner, Quaternion.Euler(0f, -90f, 0f));
             foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
             CreateHammer();
             _visual = transform.Find("Hammer visual");
             _feedback = GetComponent<N_ImpactFeedback>();
             if (_feedback == null) _feedback = gameObject.AddComponent<N_ImpactFeedback>();
+            _aimRecovery.RestoreAim();
         }
 
         public void Interact(N_ModuleOwner owner)
         {
-            if (!CanInteract) return;
-            var holder = owner.GetModule<N_AttackHoldModule>();
-            if (holder == null) return;
-            if (!holder.GetWeapon(gameObject)) return;
-            CanInteract = false;
-            Destroy(gameObject);
+            // 진상 이벤트에서만 장착합니다. 바닥 무기는 직접 줍지 않습니다.
         }
 
         public void Attack(N_ModuleOwner owner)
@@ -80,7 +73,7 @@ namespace NightTeam._03_RealScripts.Weapon
             _swing.AppendCallback(() => Hit(impact, forward, owner.transform.position));
             _swing.AppendInterval(impactPause);
             _swing.AppendCallback(() => _holdGrip = false);
-            _swing.Append(transform.DOLocalMove(_restPosition, recoveryTime).SetEase(Ease.OutCubic));
+            _aimRecovery.AppendTo(_swing, recoveryTime);
             _swing.Join(_visual.DOLocalRotate(Vector3.zero, recoveryTime).SetEase(Ease.OutBack));
             _swing.OnComplete(RestorePose);
         }
@@ -88,6 +81,11 @@ namespace NightTeam._03_RealScripts.Weapon
         private void LateUpdate()
         {
             if (!IsAttacking) return;
+            if (_aimRecovery.IsRecovering)
+            {
+                _aimRecovery.Tick();
+                return;
+            }
             // 이동 입력이 플레이어를 뒤집어도 내려치는 방향과 실제 타격 위치는 유지합니다.
             transform.rotation = _attackRotation;
             if (_holdGrip) transform.position = _attackGrip;
@@ -96,8 +94,7 @@ namespace NightTeam._03_RealScripts.Weapon
         public void FaceAim(N_ModuleOwner owner, Vector3 direction)
         {
             if (!_equipped || IsAttacking) return;
-            transform.position = owner.transform.position + direction * 0.8f + Vector3.up * 0.6f;
-            transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0f, -90f, 0f);
+            _aimRecovery.ApplyAim(direction);
         }
 
         private void Hit(Vector3 impact, Vector3 forward, Vector3 attackerPosition)
@@ -167,11 +164,7 @@ namespace NightTeam._03_RealScripts.Weapon
 
         private void RestorePose()
         {
-            if (_equipped)
-            {
-                transform.localPosition = _restPosition;
-                transform.localRotation = _restRotation;
-            }
+            _aimRecovery?.RestoreAim();
             IsAttacking = false;
             _holdGrip = false;
             if (_visual != null) _visual.localRotation = Quaternion.identity;

@@ -1461,6 +1461,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48396d8b4fa7453382421c021e19e8c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Enemy.N_EnemyManager
+  shellGameTable: {fileID: 0}
+  shellGameSettings:
+    introductionDelay: 3.8
+    showCoinDuration: 1.1
+    shuffleCount: 18
+    firstSwapDuration: 0.55
+    lastSwapDuration: 0.035
+    cupRadius: 0.9
+    cupHeight: 1.8
+    cupSpacing: 3.4
+    interactionDistance: 6
+    presentationVersion: 0
+  baseTroublemakerHealth: 100
+  doubleHealthChance: 0.3
+  tripleHealthChance: 0.1
   enemyManagement: {fileID: 285461207}
   makeFood: {fileID: 1136291003}
   troublemakerChance: 0.6
@@ -1662,7 +1677,7 @@ Transform:
   m_GameObject: {fileID: 388807956}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.36, y: 0, z: 1.99}
+  m_LocalPosition: {x: 3.14, y: 1.39, z: -0.04}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4309,6 +4324,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: baf19294be5a4dd6825fb7692c17a812, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightTeam._03_RealScripts.Weapon.TestWeapon
+  distance: 2.6
+  distanceY: 0.6
   damage: 35
   knockback: 11
   hitRadius: 2.6

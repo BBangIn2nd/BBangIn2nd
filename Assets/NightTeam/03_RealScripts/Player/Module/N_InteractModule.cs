@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace NightTeam._03_RealScripts.Player.Module
 {
-    public class N_InteractModule : MonoBehaviour, N_IModule
+    public partial class N_InteractModule : MonoBehaviour, N_IModule
     {
         [SerializeField] private Vector3 interactBoxSize = Vector3.one;
         [SerializeField] private LayerMask interactLayer;
@@ -23,6 +23,7 @@ namespace NightTeam._03_RealScripts.Player.Module
         public void StartInteraction()
         {
             if (_isStop || !(_owner.GetComponent<N_PlayerCombat>()?.CanAct ?? true)) return;
+            if (TryShellGameInteraction()) return;
 
             _currentInteractable = FindTarget();
             if (_currentInteractable != null && _currentInteractable.CanInteract)

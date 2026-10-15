@@ -1,4 +1,4 @@
-﻿using NightTeam._03_RealScripts.ModuleSystem;
+using NightTeam._03_RealScripts.ModuleSystem;
 using UnityEngine;
 
 namespace NightTeam._03_RealScripts.Player.Module
@@ -30,9 +30,9 @@ namespace NightTeam._03_RealScripts.Player.Module
 
         private void OnHandleChangeForward(Vector2 prev, Vector2 now)
         {
-            if (Mathf.Approximately(now.y, 0f)) return;
+            if (Mathf.Approximately(now.x, 0f)) return;
             
-            _renderModule.ChangeForward(now.y > 0f);
+            _renderModule.ChangeForward(now.x > 0f);
         }
 
         private void OnHandleInteract()

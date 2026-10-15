@@ -122,7 +122,6 @@ namespace NightTeam._03_RealScripts.Enemy
             if (_feedback == null) _feedback = gameObject.AddComponent<N_ImpactFeedback>();
             SetPhase(DuelPhase.Introduction);
             _attack.SetRefundDuel(this);
-            CreateHud();
         }
 
         private void SetPhase(DuelPhase phase)
@@ -140,6 +139,7 @@ namespace NightTeam._03_RealScripts.Enemy
                 case DuelPhase.Introduction:
                     if (_phaseTime >= Mathf.Max(0f, _settings.introductionDelay) && !_customer.IsSpeaking && !_holder.IsAttacking)
                     {
+                        _customer.BubbleChatDestroy();
                         CreateProjectile();
                         StartFlight(DuelPhase.Incoming, EnemyPoint);
                     }
@@ -157,7 +157,6 @@ namespace NightTeam._03_RealScripts.Enemy
                     if (_phaseTime >= 1.3f) CompleteEncounter();
                     break;
             }
-            UpdateHud();
         }
 
         public bool PlayerSwing()
@@ -403,7 +402,6 @@ namespace NightTeam._03_RealScripts.Enemy
             if (!_suspended || _player == null) return;
             _suspended = false;
             _attack.SetRefundDuel(this);
-            CreateHud();
             if (Phase == DuelPhase.Incoming || Phase == DuelPhase.Outgoing || Phase == DuelPhase.EnemyReturn)
             {
                 CreateProjectile();
