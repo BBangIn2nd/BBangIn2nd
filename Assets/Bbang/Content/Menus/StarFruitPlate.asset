@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: StarFruitPlate
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubcc4\ube5b \uacfc\uc77c \uc811\uc2dc"
+  description: "\ubcc4\uc0ac\ud0d5 \uc5f4\ub9e4\uc640 \uc218\uc815 \ud3ec\ub3c4\ub97c \ubcf4\uae30 \uc88b\uac8c \uc370\uc5b4 \ub2f4\uc558\ub2e4."
+  sprite: {fileID: 21300032, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 2300
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 47a7f8562f9a065c38d1580546c12952, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 21b5dc5c2ab34ae7aad687b20b4c2c3c, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 0
+  findableNote: 0
+  tier: 4
+  cookMethod: 1
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 47a7f8562f9a065c38d1580546c12952, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ubc18\uc9dd\uc774\ub294 \uacfc\uc77c\ub85c\uc694!"

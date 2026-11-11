@@ -2,6 +2,7 @@
 
 using DG.Tweening;
 using TMPro;
+using UnityEngine.InputSystem;
 
 namespace Key._01.Scripts.MiniGame {
     public abstract class AbstractMinigame : MonoBehaviour {
@@ -58,10 +59,20 @@ namespace Key._01.Scripts.MiniGame {
         protected virtual void Update() {
             if (!isPlaying) return;
 
+            if (player == null || player.HealthCompo.IsDead || _interactable == null
+                || !_interactable.gameObject.activeInHierarchy
+                || Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) {
+                StopGame();
+                return;
+            }
+
+            if (timeLimit <= 0f) return;
+
             currentTime -= Time.deltaTime;
             if (currentTime > 0) return;
 
             currentTime = 0;
+            GameManager.Instance?.Notify("채집 시간이 끝났어요. E로 다시 도전할 수 있어요.");
             StopGame();
         }
 
@@ -82,6 +93,7 @@ namespace Key._01.Scripts.MiniGame {
         }
 
         protected bool CompleteGame() {
+            if (!isPlaying || _interactable == null || _inventory == null) return false;
             isPlaying = false;
             bool isCollected = _interactable.Collect(_inventory);
             if (isCollected) player.SkillLevelCompo.LevelUp(_interactable.ItemData);
@@ -90,6 +102,7 @@ namespace Key._01.Scripts.MiniGame {
 
         public virtual void StopGame() {
             isPlaying = false;
+            MinigameManager.Instance?.RestoreCamera();
             if (_fadeSequence != null && _fadeSequence.IsActive()) return;
 
             _canvasGroup.interactable = false;
@@ -116,6 +129,8 @@ namespace Key._01.Scripts.MiniGame {
         }
 
         protected virtual void OnDisable() {
+            isPlaying = false;
+            MinigameManager.Instance?.RestoreCamera();
             _fadeSequence?.Kill();
             _fadeSequence = null;
             data = null;

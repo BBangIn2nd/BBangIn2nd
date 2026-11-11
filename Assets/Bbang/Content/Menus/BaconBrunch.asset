@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: BaconBrunch
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubca0\uc774\ucee8 \uce58\uc988 \ube0c\ub7f0\uce58"
+  description: "\uce58\uc988\ub97c \ub179\uc778 \ubca0\uc774\ucee8 \ube0c\ub7f0\uce58 \ud55c \ud310."
+  sprite: {fileID: 21300126, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 4200
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 183e80acef9f6b5a5b260bbeab1c85ff, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 1dcd51da120e038fa577d7ec5f6b2545, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 3
+  unlockPrice: 13000
+  findableNote: 0
+  tier: 5
+  cookMethod: 4
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ube0c\ub7f0\uce58 \uc138\ud2b8\uc694!"
+  - "\uce58\uc988 \ub4ec\ubfcd\uc774\uc694!"

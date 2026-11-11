@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: SnowPotatoRoast
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ub208\uac10\uc790 \uc774\ub07c \uad6c\uc774"
+  description: "\uc21c\ub85d \uc774\ub07c\ub97c \uae54\uace0 \uad6c\uc6b4 \ud3ec\uc2ac\ud3ec\uc2ac\ud55c \ub208\uac10\uc790."
+  sprite: {fileID: 21300026, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 1250
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: e97f294f73e9a5747221d04eefefc7e0, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 4c09064c1805ebf887f5817ca7f3969a, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 4
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: e97f294f73e9a5747221d04eefefc7e0, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uac10\uc790 \uad6c\uc774 \uc8fc\uc138\uc694!"

@@ -27,19 +27,25 @@ public class InsikEnemyManagement : MonoBehaviour
     public void SetEnemy()
     {
         if (Enemys.Count == 0) return;
+        var customer = Enemys[0] != null ? Enemys[0].GetComponent<N_CustomerInteract>() : null;
+        if (customer != null) RemoveCustomer(customer);
+    }
+
+    public void RemoveCustomer(N_CustomerInteract customer)
+    {
+        if (customer == null || !Enemys.Remove(customer.gameObject)) return;
         _lineMovement?.Kill();
-        GameObject departingCustomer = Enemys[0];
+        GameObject departingCustomer = customer.gameObject;
         var seq = DOTween.Sequence();
 
-        for (var i = 0; i < Waypoints.Length; i++)
-            seq.Append(departingCustomer.transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
+        if (Waypoints != null)
+            for (var i = 0; i < Waypoints.Length; i++)
+                if (Waypoints[i] != null)
+                    seq.Append(departingCustomer.transform.DOMove(Waypoints[i].position, _speed).SetEase(Ease.Linear));
 
         seq.SetLink(departingCustomer);
         seq.OnComplete(() => Destroy(departingCustomer));
-        if (Waypoints.Length == 0) Destroy(departingCustomer);
-
-        departingCustomer.GetComponent<N_CustomerInteract>().BubbleChatDestroy();
-        Enemys.RemoveAt(0);
+        if (Waypoints == null || Waypoints.Length == 0) Destroy(departingCustomer);
 
         EnemyGone();
     }
@@ -64,15 +70,17 @@ public class InsikEnemyManagement : MonoBehaviour
     private void MoveLine(bool moveTogether)
     {
         _lineMovement?.Kill();
-        if (Enemys.Count == 0 || Target.Length == 0) return;
+        var manager = GetComponent<N_CustomerManager>();
+        if (manager != null && !manager.IsServiceRunning) return;
+        if (Enemys.Count == 0 || Target == null || Target.Length == 0) return;
         _lineMovement = DOTween.Sequence().SetLink(gameObject);
 
         for (var i = 0; i < Mathf.Min(Enemys.Count, Target.Length); i++)
         {
             GameObject customer = Enemys[i];
-            if (customer == null) continue;
+            if (customer == null || Target[i] == null) continue;
             var interaction = customer.GetComponent<N_CustomerInteract>();
-            if (interaction.IsHostile || interaction.IsDead) continue;
+            if (interaction == null || interaction.IsHostile || interaction.IsDead) continue;
             var move = customer.transform.DOMove(Target[i].position, _speed).SetEase(Ease.OutSine);
             if (i == 0)
             {
@@ -91,4 +99,8 @@ public class InsikEnemyManagement : MonoBehaviour
     {
         MoveLine(true);
     }
+
+    public void StopLine() => _lineMovement?.Kill();
+
+    private void OnDestroy() => StopLine();
 }

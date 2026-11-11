@@ -1,0 +1,663 @@
+{
+    "version": 1,
+    "date": 15,
+    "money": 0,
+    "debt": 500000,
+    "phase": 0,
+    "revenue": 1321,
+    "served": 3,
+    "lost": 1,
+    "hasRestaurantCondition": true,
+    "restaurantCondition": 100,
+    "repairCost": 0,
+    "equippedWeapon": -1,
+    "storedWeapon": -1,
+    "time": 480.0,
+    "bag": [],
+    "storage": [
+        {
+            "id": 203,
+            "count": 8
+        },
+        {
+            "id": 136,
+            "count": 36
+        },
+        {
+            "id": 201,
+            "count": 37
+        },
+        {
+            "id": 116,
+            "count": 2
+        },
+        {
+            "id": 137,
+            "count": 6
+        },
+        {
+            "id": 112,
+            "count": 1
+        },
+        {
+            "id": 133,
+            "count": 33
+        },
+        {
+            "id": 114,
+            "count": 13
+        },
+        {
+            "id": 140,
+            "count": 4
+        },
+        {
+            "id": 141,
+            "count": 11
+        },
+        {
+            "id": 206,
+            "count": 5
+        },
+        {
+            "id": 143,
+            "count": 1
+        },
+        {
+            "id": 171,
+            "count": 17
+        },
+        {
+            "id": 174,
+            "count": 30
+        },
+        {
+            "id": 208,
+            "count": 62
+        },
+        {
+            "id": 111,
+            "count": 6
+        },
+        {
+            "id": 103,
+            "count": 10
+        },
+        {
+            "id": 204,
+            "count": 31
+        },
+        {
+            "id": 173,
+            "count": 12
+        },
+        {
+            "id": 130,
+            "count": 1
+        },
+        {
+            "id": 124,
+            "count": 2
+        },
+        {
+            "id": 121,
+            "count": 8
+        },
+        {
+            "id": 139,
+            "count": 9
+        },
+        {
+            "id": 135,
+            "count": 6
+        },
+        {
+            "id": 120,
+            "count": 9
+        },
+        {
+            "id": 152,
+            "count": 1
+        },
+        {
+            "id": 205,
+            "count": 5
+        },
+        {
+            "id": 155,
+            "count": 1
+        },
+        {
+            "id": 134,
+            "count": 7
+        },
+        {
+            "id": 207,
+            "count": 1
+        },
+        {
+            "id": 166,
+            "count": 1
+        },
+        {
+            "id": 162,
+            "count": 2
+        },
+        {
+            "id": 165,
+            "count": 1
+        }
+    ],
+    "proficiency": [
+        {
+            "id": 109,
+            "count": 10
+        },
+        {
+            "id": 102,
+            "count": 10
+        },
+        {
+            "id": 104,
+            "count": 10
+        },
+        {
+            "id": 136,
+            "count": 10
+        },
+        {
+            "id": 117,
+            "count": 10
+        },
+        {
+            "id": 107,
+            "count": 10
+        },
+        {
+            "id": 100,
+            "count": 10
+        },
+        {
+            "id": 114,
+            "count": 10
+        },
+        {
+            "id": 108,
+            "count": 3
+        },
+        {
+            "id": 132,
+            "count": 3
+        },
+        {
+            "id": 116,
+            "count": 1
+        },
+        {
+            "id": 137,
+            "count": 4
+        },
+        {
+            "id": 138,
+            "count": 1
+        },
+        {
+            "id": 123,
+            "count": 10
+        },
+        {
+            "id": 112,
+            "count": 10
+        },
+        {
+            "id": 103,
+            "count": 10
+        },
+        {
+            "id": 133,
+            "count": 10
+        },
+        {
+            "id": 105,
+            "count": 10
+        },
+        {
+            "id": 140,
+            "count": 10
+        },
+        {
+            "id": 141,
+            "count": 8
+        },
+        {
+            "id": 106,
+            "count": 6
+        },
+        {
+            "id": 142,
+            "count": 10
+        },
+        {
+            "id": 113,
+            "count": 2
+        },
+        {
+            "id": 171,
+            "count": 10
+        },
+        {
+            "id": 174,
+            "count": 10
+        },
+        {
+            "id": 170,
+            "count": 10
+        },
+        {
+            "id": 173,
+            "count": 10
+        },
+        {
+            "id": 143,
+            "count": 1
+        },
+        {
+            "id": 111,
+            "count": 8
+        },
+        {
+            "id": 131,
+            "count": 2
+        },
+        {
+            "id": 147,
+            "count": 3
+        },
+        {
+            "id": 144,
+            "count": 9
+        },
+        {
+            "id": 121,
+            "count": 10
+        },
+        {
+            "id": 172,
+            "count": 10
+        },
+        {
+            "id": 118,
+            "count": 10
+        },
+        {
+            "id": 130,
+            "count": 1
+        },
+        {
+            "id": 125,
+            "count": 2
+        },
+        {
+            "id": 151,
+            "count": 1
+        },
+        {
+            "id": 110,
+            "count": 1
+        },
+        {
+            "id": 119,
+            "count": 2
+        },
+        {
+            "id": 145,
+            "count": 1
+        },
+        {
+            "id": 149,
+            "count": 1
+        },
+        {
+            "id": 150,
+            "count": 4
+        },
+        {
+            "id": 148,
+            "count": 1
+        },
+        {
+            "id": 135,
+            "count": 6
+        },
+        {
+            "id": 115,
+            "count": 1
+        },
+        {
+            "id": 120,
+            "count": 7
+        },
+        {
+            "id": 152,
+            "count": 1
+        },
+        {
+            "id": 160,
+            "count": 6
+        },
+        {
+            "id": 155,
+            "count": 2
+        },
+        {
+            "id": 139,
+            "count": 8
+        },
+        {
+            "id": 167,
+            "count": 1
+        },
+        {
+            "id": 124,
+            "count": 1
+        },
+        {
+            "id": 134,
+            "count": 4
+        },
+        {
+            "id": 166,
+            "count": 3
+        },
+        {
+            "id": 162,
+            "count": 2
+        },
+        {
+            "id": 165,
+            "count": 5
+        },
+        {
+            "id": 164,
+            "count": 2
+        }
+    ],
+    "discoveries": [
+        109,
+        102,
+        122,
+        203,
+        101,
+        104,
+        136,
+        201,
+        117,
+        107,
+        108,
+        132,
+        116,
+        137,
+        138,
+        123,
+        112,
+        100,
+        103,
+        133,
+        105,
+        114,
+        140,
+        141,
+        206,
+        106,
+        142,
+        113,
+        171,
+        174,
+        208,
+        170,
+        143,
+        111,
+        131,
+        147,
+        144,
+        121,
+        173,
+        172,
+        118,
+        130,
+        125,
+        204,
+        151,
+        110,
+        119,
+        145,
+        149,
+        150,
+        148,
+        135,
+        115,
+        120,
+        152,
+        205,
+        160,
+        155,
+        139,
+        167,
+        124,
+        134,
+        207,
+        166,
+        162,
+        165,
+        164,
+        154
+    ],
+    "revealedTiles": [],
+    "revealedAreas": [
+        {
+            "key": "Assets/Key/00.Scenes/KeyTestScene.unity/ShadowOverlay",
+            "positions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            ]
+        }
+    ],
+    "worldSeed": 407420180,
+    "fog": "/wD/AP8A/wD/AP8A/wCDAAEQMQAB/gEDLwABgAH/AR8vAAHgAf8BHy8AAfgB/wF/LwAB/AH/AX8vAAH8Av8vAAP/AQMtAAGAA/8BjwEBLAABwAP/Ad8BfywAAeAF/wEDKwAB8AX/AQcrAAHwBf8BBysAAfwF/wEPKwAB/gX/AR8rAAb/AT8qAAHABv8BPyoAAeAG/wE/KgAB4Ab/AT8qAAHwBv8BPyoAAfwG/wE/KgAB/gb/AT8qAAH+Bv8BHykAARAH/wEfKQAI/wEPKAABwAT/AfgD/wEPKAABwAT/AfgD/wEHCQAB/gEBHQAB4AP/AX8B8AP/AQEIAAGAAf8B4wE/HAAB8AP/AT8B8AL/AX8JAAGAAv8BfxwAAfAD/wEfAfAC/wF/CQABwAP/AQEbAAH4A/8BBwHwAv8BPwkAAfAD/wEBGwAB+AP/AQcB8AL/AT8JAAH8A/8BAxsAAfgD/wEHAfgC/wEfCQAB/gP/AQMbAAH4A/8BBwH4Av8BDwkAAf4D/wEPGwAB+AP/AQcB/AL/AQMJAAT/AQ8bAAH4A/8BBwH8Av8KAAT/AR8bAAH4A/8BAwH8Av8KAAT/AQ8bAAHwA/8BBwH8Av8KAAT/AR8bAAHwA/8BBwH+Af8BfwoABP8BPxsAAcAD/wEHAf4B/wF/CgAE/wE/GwABgAP/AQMB/gH/AX8KAAT/AT8bAAHAA/8BAwH+Af8BfwoAAf4D/wF/HAAD/wEBAf4B/wF/CgAB/gP/AX8bAAHAA/8BAAH+Af8BfwoAAfwD/wE/GwABgAL/AX8BAAH8Av8KAAH4A/8BfxsAAYAC/wF/AQAB/AL/AQEJAAHwA/8BfxsAAYAC/wE/AQAB+AL/AQEJAAHAA/8BPxwAAv8BBwEAAfAC/wEBCgAB/gL/AX8cAAL/AgAB8AL/AQEKAAP/AT8cAAL/AgAB8AL/AQEKAAH+Av8BPxwAAf8BPwIAAfgC/wEBCgAD/wEfHAAB/AE/AgAB+AL/CgAB8AP/AR8cAAHwAR8CAAHwAv8BAQYAAYABAQEAAfgD/wEfHAABUAEHAgAB8AL/AQMGAAHwAQ8BAAH+A/8BHyAAAfAC/wEHBgAB+AF/AQAE/wEPIAAB4AL/AQ8EAAHgAR8B/gH/AYME/wEHIAABwAL/AR8EAAHgA/8BhwT/AQEgAAHAAv8BPwQAAfgD/wHfA/8B/SIAAv8BfwQAAfwH/wEBIQABgAP/BAAB/Af/AQEiAAP/BAAB/Af/IwAD/wEBAwAB/gf/IwAB/gL/BAAH/wF/IwAB/gL/AQECAAGAB/8BfyMAAfwC/wEHAgABgAf/AT8jAAH4Av8BDwEAARgBwAf/AR8jAAHwAv8BPwGEAX8BwAf/AQ8jAAHgBf8BwQf/AQ8jAAGABf8Bwwf/AT8jAAGABf8Bzwf/AR8jAAGABf8Bzwf/AT8kAA3/AT8kAA3/AX8kAA3/AX8kAAH8DP8BfyQAAf4M/wF/JAAB/Az/AT8kAAHwDP8BPyQAAfAM/wE/JAABwAz/AT8kAAHADP8BHyUAAf4L/wEPJQAB+Av/AQclAAHwC/8BASEAAYABfgIAAeAK/wHvIgABgAH/AQMBAAHACv8BHyIAAeAB/wEHAYAL/wEfIgAB4AH/AQcB8Av/AR8iAAHwAf8BTwL/AcMJ/wEfIgAB8AH/AecM/wEfIgAB/A7/AQ8iAAH8Dv8BHyIAAfwO/wEPIgAB/A7/AQ8iAAH8Dv8BHyIAAfwO/wEfIgAB/A7/AQ8iAAH8Dv8BByIAAfwO/wEHIgAB/A7/AQciAAH8Dv8BASIAAfgO/wEBIgAB+A7/IwAB8A7/IwAB8A3/AX8jAAHwDf8BfyMAAfAN/wE/IwAB4A7/IwAB4A7/AQMiAAHgDv8BByIAAYAO/wEPIwAB/wH7DP8BHyMAAewB+Az/AR8kAAH+DP8BHyQADf8BPyQADf8BHyMAAYAN/wEfJAAN/wE/IwABgA3/AT8jAAHgDf8BPyMAAeAN/wE/IgABIAHwCP8B9wT/AT8iAAH+Cf8B9QT/AT8iAAr/AeME/wF/IQABwAr/AeAE/wF/IQAB4An/AX8B4AT/AX8hAAHgCv8B4AX/IQAB8BD/IQAB+BD/IQAB+BD/IQAB/BD/IQAB/A//AX8hAAH8D/8BPyEAAfwP/wF/IQAB/A//AX8hAAH8EP8hAAH8D/8BfyEAAfwQ/yEAAfwQ/yEAAfgP/wF/IQAB8BD/IQAB8BD/IQAB4A//AX8hAAHwD/8BfyEAAfgP/wF/IQAB/A//AR8hABD/AQ8gAAGAEP8BByAAAYAQ/wEHIAABgBD/AQMgAAGABv8Bswn/AQEgAAHABv8Bgwn/IQABwAb/AYEJ/wkAARAXAAHABv8BgQn/CQAB/gEDFgAB4Ab/AcEJ/wgAAYAB/wEHFgABwAb/AcEJ/wgAAYAB/wEPFgABgAL/AX8D/wHhCP8BfwgAAeAB/wEfFwAG/wHgCP8BfwgAAfAB/wE/FwAG/wHxCP8BPwgAAfgB/wF/FwAG/wH9CP8BfwgAAfgB/wF/FwAB/g7/AT8IAAH8Af8BfxcAAf4O/wEfCAAB/AL/FwAB/g7/AQcIAAH8Af8BfxcAD/8BAwgAAfwC/xYAAcAO/wF/CQAB/AL/FgABgA7/AT8JAAH+Av8WAAHADv8BnwkAAf4C/xYAAcAP/wEDCAAB/gH/AX8WAAHAD/8BDwcAAYAC/wF/FgABwA//AT8HAAGAAv8BPxYAAcAP/wF/BwABgAL/AT8WAAHAEP8IAAL/AX8WAAHAEP8BAQYAAcAC/wF/FgABwBD/AQMGAAGAAv8BfxYAAYAQ/wEHBgABgAL/AX8WAAGAEP8BBwYAAYAD/xcAEP8BBwYAAYAD/xAAAQIGAAT/AfcL/wEPBgABgAL/AX8QAAE/BgAB/gP/AfcL/wEPBgABgAP/DwAB4AH/BgAB/g//AR8GAAGAA/8PAAHwAf8BBwUAAf4P/wE/BwAC/wF/DwAB8AH/AQ8FAAH4D/8BHwcAA/8PAAH8Af8BLwUAAfgP/wE/BwAB/gH/AX8PAAH4Af8BPwUAAfAP/wF/BwAB/gL/DwAB/AL/AQEEAAHgEP8HAAH+Av8PAAH8Av8BBQQAAcAQ/wcAAf4C/w8AAf4C/wEHBAABgBD/BwAC/wF/DwAD/wEPBAABgBD/AQEFAAGAA/8PAAP/AQ8FAAH+D/8BAQUAAYAD/wEBDQABgAP/AT8FAAH+D/8BAQUAAcAD/wEDDQABgAP/AT8FAAH+D/8BAQUAAdAD/wEBDQABgAP/AT8FAAH8D/8BAQQABf8BAw0AAcAE/wUAAfwP/wF/AwABgAX/AQcNAAHABP8BDgQAAfwQ/wMAAeAF/wEHDQABgAT/AT8EAAH4EP8BAwIAAeAF/wEPDQABgAX/BAAB8BD/AQcCAAH4Bf8BDw0AAYAF/wEBAwAB+BD/AQ8CAAH8Bf8BDw0AAYAF/wEHAwAB+BD/AT8CAAH8Bf8BDw0AAYAF/wELAwAB/BD/AX8CAAH+Bf8BDw0AAcAF/wE/AwAB/BH/AgAB/gX/AQ8NAAGABf8BfwMAAf4R/wEBAYAG/wEPAQQMAAGABv8BAQIAAf4R/wEDAYAG/wFPAT8MAAGABv8BAwIAAf4R/wEDAYAG/wH3Af8B/gEDCgABgAb/AQcCAAH8Ef8BDwHACf8BHwoAAcAG/wEPAgAB/BH/AQ8B4Ab/AfsC/wEfCgABgAb/AR8CAAH8HP8BfwEBCQABwAb/AT8CAAH8Hf8BAwkAAcAH/wIAAfwd/wEPCQAB4Af/AgAB/B3/AR8BEAgAAfAH/wEBAQAB+B3/Ab8BfwgAAfAH/wEDAQAB+B//CAAB8AL/AecE/wEDAQAB8B//AQMHAAHwAv8B7wT/AQcBAAHgH/8BBwcAAfgC/wGHBP8BBwEAAfAf/wEfBwAB8AL/AQMBdgH8Av8BDwEAAfwf/wEfAYABDgUAAfAC/wEDAQAB+AL/AQ8BAAH8H/8BPwHgAT8FAAHwAv8BAQEAAeAC/wEPAQAh/wH4AX8FAAHgAv8BAQEAAYAC/wEPAQAh/wH9Af8FAAHgAv8DAAL/AR8BwAT/Af4c/wH9Af8FAAHgAf8BfwMAAv8BfwHgA/8BJwH+Hv8FAAHgAv8DAAH+Bv8BAAH8Hv8FAAHgAv8BAQIAAfwF/wF/AQAB/B7/BQAB4AL/AQECAAH8Bf8BHwEAAfge/wUAAeAC/wEDAgAB+AX/AQ8BAAHwHv8FAAHgAv8BAwIAAfgF/wEHAQAB4B7/BQAB4AL/AQMCAAH4Bf8BAwEAAcAV/wHpAfsH/wUAAcAC/wEHAgAB8AX/AQEBAAGAFf8BgQj/BQABwAL/AQcCAAHgBf8BAQEAAYAV/wHBCP8FAAGAAv8BAwIAAeAF/wIAAYAU/wF/AeAI/wUAAcAC/wEHAgABwAT/AX8DABT/AX8B4Aj/BQAB4AL/AQcCAAGABP8BPwMAFP8BPwHwCP8FAAHgAv8BBwMABP8BDwMAAfwT/wEPAfAI/wUAAfAC/wEDAwAB/gP/AR8B/wERAQAB8BP/AQcB8Aj/BQAB+AL/AQMDAAH+A/8BvwL/AQMBwBP/AQEB8Aj/BQAB+AL/AQcDAAH0Bv8BHwEAE/8BAQHwCP8FAAH8Av8BBwMAAfAG/wF/AQAS/wE/AQAB8Aj/BQAB/AL/AQMDAAGABv8BfwEAEv8BHwEAAf4I/wUAAf4C/wEDAwABgAf/AQAB/hH/AQcBgAn/BQAB/gL/BAABwAb/AX8BAAH8Ef8BAQHACf8FAAH+Av8EAAHgB/8BAAH8Ef8BAAHgCP8BfwUAAf4B/wF/BAAB4Af/AQAB+An/AfgG/wE/AQAB8Aj/AX8FAAH+Af8BHwQAAfAH/wEBAeAI/wF/AfwG/wEPAQAB/Aj/AT8FAAH+Af8BHwMAAYAB+gf/AQAB8Aj/AX8B+Ab/AQ8BAAH8CP8BfwUAAf4B/wEHAwAB4Aj/AQAB8Aj/AX8B+Ab/AR8B8AH9CP8BfwUAAf4B/wEPAgABpAH4CP8BAQHwCf8B0wb/AT8B/An/AX8FAAH+Af8BDwIACv8BAQHwEP8BHwH8Cf8BfwUAAfwB/wEfAQAB4Ar/AfEK/wE/Bv8Bvwr/AX8FAAL/AT8BAAHoCv8B/Qr/AX8B/gX/Ab8K/wF/BQAB/gH/AT8BwAX/AX8R/wH8Ef8FAAH+Af8BHwHgBf8BPxH/AfgK/wE/AfwF/wUAAfwB/wE/AfgF/wEfAfwQ/wGAAf0J/wE/Af4F/wUAAf4B/wEfAfwF/wEPAfgQ/wEBAfgJ/wEPAf4F/wUAAfwB/wE/Af4F/wEPAeAQ/wEAAfAJ/wEfAf4F/wUAAfwB/wEfAf4F/wEPAeAQ/wEBAfAH/wHfAf8BBwH+Bf8FAAH8Af8BHwb/AQcBgAj/AX8B/gb/AQEBwAn/AQcG/wUAAfwB/wE/Bv8BBwEAAawB4Qb/AScB/gb/AQABwAf/Ad8B/wEDAf4F/wUAAfwB/wEfBv8BAwIAAYAG/wEDAf4G/wIAAdgI/wEHAf4F/wUAAfwB/wE/Bv8BAwMABv8BgQf/AgABgAT/Af4D/wHHBv8FAAH+Af8BPwb/AQEDAAH+BP8BJwGAB/8DAAT/AfwK/wUAAfwB/wEfBv8EAAH+Bf8BwwT/Af4C/wMABP8B/gr/BQAB/AH/AR8E/wF/AR0EAAH8Bf8B5wT/AfwB/wF/AwAP/wUAAfwB/wEfBP8BBwUAAfgF/wHvBP8B/AL/AwAP/wUAAf4B/wE/A/8BdgECBQAB8An/AX8B8AH/AX8DAAH+Dv8FAAH8BP8BPwcAAfAJ/wF/AfAB/wE/AwAB/A7/BQAB/AT/AR8HAAHwCf8BHwHgAf8BHwMAAWAO/wUAAfwE/wE/BwAB8An/AR8BwAH/AR8EAAH+Df8FAAH4BP8BPwcAAfAJ/wEPAYAB/wEPAwABwA7/BQAB+AT/AT8HAAHwCf8BAwEAAf8BAwMAAeAO/wUAAfAE/wEfBwAB+An/AQEBAAH8BAAB8An/Af4E/wUAAfAE/wEfBwAB+An/AQEGAAH4CP8BHwH8BP8FAAHwBP8BDwcAAfgJ/wcAAfgI/wEfAfwE/wUAAfgE/wEfBwAB/An/BwAB+AX/Ae8C/wEPAf4E/wUAAfAE/wEfBwAB/An/BwAB/Aj/AYcF/wUAAfAE/wEfBwAB/gn/BwAB/AX/Ae8C/wHHBf8FAAHwBP8BDwcAAfwJ/wcAAf4F/wHvAv8B5wX/BQAB+AH/Ab8C/wEPBwAB/gn/BgABwAb/AecC/wHxBf8FAAH4Af8BfwL/AQcHAAH+CP8BfwYAAfAG/wHnAv8B+QX/BQAB8AT/AQMHAAH+CP8BfwYAAfAG/wHDAv8B+AT/AX8FAAHwBP8BBwcAAf4J/wYAAfgG/wGCAv8B/AX/BQAB8AT/AQcHAAH+Cf8GAAH8Bv8BAAH/AX8B/AX/BQAB8AT/AQcHAAH8Cf8BAQUAAf4F/wE/AQAB/AE/AfwF/wUAAfAE/wEHBwAB/An/AQMFAAH+Bf8BHwEAAfwBPwH8Bf8FAAHgBP8BBwYAAYAB/gn/AQMEAAHABv8BBwEAAZABAgH8Bf8FAAH4BP8BBwYAAcAK/wEPBAAB+Ab/AQcDAAH+Bf8FAAH8BP8BAwYAAeAH/wH7Av8BfwQAAf4G/wEDAwAB/AX/BQAB/gT/AQEGAAHwB/8B+AP/BAAH/wEHAwAB/AX/BQAB/gT/AQEGAAHwBP8B8wL/AfgD/wEBAgABgAf/AQcDAAH+Bf8EAAGABf8HAAH4Av8B7wH/AfEB/wE/AfAD/wEDAgAB4Af/AQMDAAH+Bf8EAAHABP8BfwcAAfgC/wHvAf8BwAH/AR8B8AP/AQcCAAH4B/8BBwIAAcAG/wQAAcAE/wF/BwAB/AH/AX8BggE7AYAB/wEfAeAD/wEHAgAB+Af/AQcCAAHgBv8EAAHgBP8BPwcAAfwB/wF/AwAB9AEAAcAD/wEHAgAB+Af/AQcBAAECAfAC/wHvAfwC/wQAAeAE/wEPBwAB/gH/AX8FAAGAAf4C/wEHAgAB+Af/AQcBwAFfAfgC/wEDAfgC/wQAAeAE/wEHBwAB/AH/AX8GAAH+Av8BBwIAAfgH/wEHAfAB/wH9Av8BFwHwAv8EAAHgBP8BAQcAAf4B/wF/BgAB/AL/AQMCAAH4B/8BAwHwBP8BPwHgAv8EAAHwBP8IAAL/AX8GAAH4Av8BAwIAAfgH/wHnBf8BfwHCAv8EAAHwA/8BfwgAAf4B/wE/BgAB8AL/AQMCAAH4B/8B9wb/Ad8C/wQAAfAD/wF/CAAC/wE/BgAB+AL/AQECAAH4Dv8BfwHuAf8EAAHwA/8BPwcAAYAC/wEfBgAB/gL/AQECAAHwDv8BfwHwAf8EAAHwA/8BPwgAAv8BDwYAAf4C/wMAAfgP/wHhAf8EAAHwA/8BPwgAAv8BDwYAAfwB/wF/AwAB8A//AeMB/wQAAfAD/wEfCAAC/wEHBgAB/gH/AX8DAAHwD/8B8wH/BAAB8AP/AQ8IAAL/AQcGAAH+Af8BfwMAAeAP/wHjAf8EAAHwA/8BDwgAAv8BAwYAAf4B/wE/AwABgAH7Dv8B9wH/BAAB8AP/AQ8HAAGAAv8BAwYAAf4B/wF/BAAB/A7/AecB/wQAAfgE/wcAAYAC/wEDBgAB/gH/AX8EAAH8Dv8B5wH/BAAB8AT/AQEGAAGAAv8BAwYAAf4C/wQAAfgO/wHnAf8EAAH4BP8BAwYAAcAC/wEHBgAB/gL/BAAB/A7/AeMB/wQAAfwE/wEHBgABgAL/AQcGAAH8Av8BAQMAAfgO/wH3Af8EAAH8BP8BDwYAAYAC/wEHBgAB/AL/BAAB+A7/AeMB/wMAAYAF/wEfBgABgAL/AQcGAAH8Av8BAQMAAfgO/wHnAf8DAAGABf8BHwcAAv8BBwYAAfgC/wQAAfgQ/wMAAeAF/wE/BgAD/wEPBgAD/wEBAwAB+BD/AwAB/AX/AT8EAAKAA/8BDwUAAYAD/wQAAfAQ/wMAAf4F/wE/BAAB+AHPA/8BPwUAAcAD/wEBAwAB8BD/AwAG/wF/BAAB/AX/AQcEAAHAA/8BAwMAAeAQ/wMABv8BfwQABv8BDwQAAeAD/wEDAwABwBD/AgABgAb/AT8EAAb/AR8EAAHwA/8BBwMAAYAQ/wIAAcAG/wE/AwABgAb/AT8EAAHwA/8BBwMAAYAQ/wIAAcAG/wF/AwABwAb/AX8EAAHwA/8BfwMAAYAQ/wIAAcAG/wE/AwABwAb/AX8EAAHwBP8EABD/AgABwAb/AX8DAAHABv8BfwQAAfAE/wEDAgABgBD/AgABwAb/AT8DAAHgB/8EAAHwBP8BAwMAEP8CAAHABv8BHwMAAeAH/wQAAfAE/wEDAwAQ/wIAAcAG/wEPAwAB+Af/BAAB4AT/AQ8DABD/AgABwAb/AQcDAAH4B/8EAAHgBP8BDwMAA/8B9wz/AgAB4Ab/AQcDAAH+B/8EAAHABP8BBwMAAv8BfwH6DP8CAAHABv8BAwMAAf4H/wQAAcAE/wEPAgABgAL/AR8B+Az/AgABwAb/AQEDAAH+B/8BAQQABP8BDwIAAYAC/wEfAfgE/wHfAf8BfwH+BP8CAAHABv8BAQMACP8BAQIAAfgBBwT/AQ8CAAGAAv8BHwH4BP8BvwH/AV8B/AT/AgABgAb/BAAI/wEBAQQBAAH8AR8B/gP/AQcCAAGAAv8BHwH8Bf8BdAEOAfgE/wIAAYAG/wQACP8BgwG/AYAB/wE/AfwD/wEHAgABgAL/AR8B/AX/AQEBAAHwBP8DAAb/BAAI/wGDAf8B4QH/AX8B+AP/AQMCAAHAAv8BDwH+Bf8BAQEAAUABwgP/AwAB/gT/AX8DAAGACP8B4wH/AfMC/wH8A/8BAwIAAYAC/wEPAf4F/wEBAwAD/wMAAfwE/wE/BAAI/wHnBP8B+AP/AQECAAGAAv8BDwH+Bf8BAwIAAcAD/wMAAbAE/wEfBAAI/wH3BP8B/QP/AwABgAL/AX8B/gX/AQ8CAAGAA/8DAAGABP8BHwQAAf4M/wH9Av8BfwMAAYAC/wG/Af4F/wEPAgABwAP/AwABgAT/AQ8EAAH+DP8B/QL/AT8DAAHAA/8B/gX/AQ8BAAH9AcMD/wMAAYAE/wEDBAAB+A//AR8DAAHgCf8BHwHwAf8BxwP/BAAD/wG/BQAB8A//ARcDAAHwCf8BPwH4Af8B7wP/AwABgAP/AR8FAAGAAfkL/wH9Av8BHwMAAfAJ/wE/Af4B/wHfA/8EAAH+Av8BBwYAAfgO/wF/AwAB8An/AR8F/wF/BAAB/gL/AQEGAAH4C/8B+wL/AX8DAAH8Cf8BnwX/AX8EAAH+Av8HAAH4C/8B8wP/AwAB/A//AX8EAAH8Af8BPwcAAfAL/wHzA/8BAQIAAfwP/wE/BAAB/gH/AT8HAAHgC/8BwwP/AQMCAAH+D/8BfwQAAfwB/wEPBwAB8Av/AcMD/wEDAgAR/wQAAfgB/wEBBwAB4Av/AQEB/AL/AQcBAAGAEf8EAAH4Af8BAQcAAeAL/wEBAfwC/wEDAQABgBH/BAAB4AEfCAABgAv/AQEB/AL/AQcBAAHAEf8FAAEHCQAL/wENAfgC/wEHAQAB4BH/DwAP/wEHAQAB4BH/DwAB/g7/AQcBAAHgEf8PAAH+Dv8BBwEAAeAR/w8AAfwO/wEHAQAB4BH/DwAB/A7/AQMBAAHgEf8PAAH8Dv8BBwEAAeAR/w8AAf4O/wEHAQABwBH/DwAB/A7/AQMBAAHAB/8B3wn/DwAB/A7/AQMBAAGAB/8BDwH4CP8PAAH8Dv8BAQIAA/8B4AP/AQ8B8AP/Af0E/w8AAfgB/wHPBf8Bvwb/AQECAAL/AT8BAAP/AQ8B8AP/AfkE/w8AAfgB/wEHA/8B7wH/AQcG/wEBAgAB+AH/AT8BAAH8Av8BDwHwA/8B+AT/",
+    "landmarks": [
+        26,
+        28,
+        24,
+        23,
+        10,
+        2,
+        29,
+        22,
+        9,
+        8,
+        6,
+        16,
+        21,
+        3,
+        11,
+        15,
+        27,
+        14,
+        19
+    ],
+    "recipes": [
+        "ApplePie",
+        "AshFigRoast",
+        "BananaMilk",
+        "BlueberryPie",
+        "BogFrogSaute",
+        "Burger",
+        "ChefSushi",
+        "ClamSoup",
+        "Cookie",
+        "CornGrill",
+        "CrocSteak",
+        "CrystalClamSteam",
+        "CrystalGrapeJuice",
+        "Curry",
+        "EmberFigPunch",
+        "Escargot",
+        "FireSkewer",
+        "FriedRice",
+        "Fries",
+        "FrogFry",
+        "FrostSherbet",
+        "FruitAde",
+        "GoatCheeseToast",
+        "GrapeJuice",
+        "HerbRoast",
+        "HerbTea",
+        "HoneyCake",
+        "Hotdog",
+        "IceCider",
+        "LavaStew",
+        "MashedPotato",
+        "MintTea",
+        "MoonMushroomGrill",
+        "MoonRisotto",
+        "MushroomSaute",
+        "ObsidianGoatGrill",
+        "ObsidianSaute",
+        "Onigiri",
+        "OrangeJuice",
+        "Pancake",
+        "PeachPunch",
+        "PhoenixOmelet",
+        "PhoenixPotatoStew",
+        "PineapplePunch",
+        "PineappleRice",
+        "Pizza",
+        "PomegranateTea",
+        "RabbitStew",
+        "Sandwich",
+        "Seafood",
+        "SnowPotatoRoast",
+        "Spaghetti",
+        "SpicyBeef",
+        "StarFruitPlate",
+        "StarParfait",
+        "StrawberryCake",
+        "StrawberryMilk",
+        "SulfurChiliSaute",
+        "VeggieSalad",
+        "VenisonHotpot",
+        "VenisonMintGrill"
+    ],
+    "reputation": 100,
+    "mastery": [
+        "AppleJuice=3",
+        "AppleOne=6",
+        "ApplePie=3",
+        "Bread=5",
+        "Burger=1",
+        "ClamSoup=2",
+        "Cookie=5",
+        "CornGrill=4",
+        "CrystalClamSteam=2",
+        "CrystalGrapeJuice=1",
+        "DeliciousMeat=11",
+        "FireSkewer=1",
+        "Fries=7",
+        "HerbRoast=1",
+        "HerbTea=6",
+        "Hotdog=4",
+        "Lemonade=3",
+        "ObsidianGoatGrill=1",
+        "OrangeJuice=1",
+        "PeachPunch=2",
+        "PumkinJuice=3",
+        "PumkinOne=3",
+        "SnowPotatoRoast=1",
+        "StarFruitPlate=1",
+        "StrawberryCake=1",
+        "WatermeloneTomato=2"
+    ],
+    "upgrades": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        7,
+        0,
+        2,
+        1
+    ],
+    "staff": [
+        3,
+        2
+    ],
+    "crew": [
+        {
+            "id": 1,
+            "name": "두리",
+            "role": 0,
+            "pace": 5,
+            "taste": 2,
+            "charm": 4,
+            "look": 35
+        },
+        {
+            "id": 2,
+            "name": "밤톨",
+            "role": 1,
+            "pace": 2,
+            "taste": 5,
+            "charm": 2,
+            "look": 17
+        },
+        {
+            "id": 3,
+            "name": "다래",
+            "role": 0,
+            "pace": 5,
+            "taste": 1,
+            "charm": 4,
+            "look": 37
+        },
+        {
+            "id": 4,
+            "name": "매실",
+            "role": 1,
+            "pace": 2,
+            "taste": 5,
+            "charm": 1,
+            "look": 5
+        },
+        {
+            "id": 5,
+            "name": "쑥떡",
+            "role": 0,
+            "pace": 4,
+            "taste": 3,
+            "charm": 4,
+            "look": 36
+        }
+    ],
+    "applicants": [],
+    "staffPosts": 2,
+    "staffPostDay": 9,
+    "stories": [
+        1003,
+        3,
+        1004,
+        3,
+        1002,
+        3,
+        1006,
+        3,
+        1005,
+        1
+    ],
+    "tutorial": 96129,
+    "playerName": "현우",
+    "worldVersion": 2
+}

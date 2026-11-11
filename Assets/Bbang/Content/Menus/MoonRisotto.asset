@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: MoonRisotto
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ub2ec\ube5b \ubc84\uc12f \ub9ac\uc870\ub610"
+  description: "\ucc9c\ucc9c\ud788 \uc800\uc5b4 \ub9cc\ub4e0 \uc740\ube5b \ub9ac\uc870\ub610."
+  sprite: {fileID: 21300150, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 2600
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 4aa47d7c7d69a44da3389200a0f820b0, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 5c2a625a420d824699a4bbc3053557a0, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 1dcd51da120e038fa577d7ec5f6b2545, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 5
+  cookMethod: 6
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 4aa47d7c7d69a44da3389200a0f820b0, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub9ac\uc870\ub610 \ubd80\ud0c1\ud574\uc694."

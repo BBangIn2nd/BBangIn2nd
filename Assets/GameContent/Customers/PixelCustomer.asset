@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45ab7fde2193462c83057eacb496f170, type: 3}
+  m_Name: PixelCustomer
+  m_EditorClassIdentifier: Assembly-CSharp::GameContent.Customers.CustomerDefinitionSO
+  displayName: "\uD53D\uC140 \uC190\uB2D8"
+  species: 0
+  sprite: {fileID: -6644637035815188955, guid: e09b91ed8b8afb94298a8291867789d3, type: 3}
+  spriteHeight: 3
+  spriteOffset: {x: 0, y: 0, z: 0}
+  orders:
+  - menu: {fileID: 11400000, guid: 89bbd56f6e640a744a49467ff8fb5bc1, type: 2}
+    weight: 1
+    dialogue: []
+    overridePayment: 0
+    payment: 0
+  - menu: {fileID: 11400000, guid: 0a28761bb16e15741830bcf5625b0f07, type: 2}
+    weight: 1
+    dialogue: []
+    overridePayment: 0
+    payment: 0
+  - menu: {fileID: 11400000, guid: 97c649558be931946a7c36aecadf69c9, type: 2}
+    weight: 1
+    dialogue: []
+    overridePayment: 0
+    payment: 0
+  - menu: {fileID: 11400000, guid: 0b12a075f7b5d3746b804f02d94181e0, type: 2}
+    weight: 1
+    dialogue: []
+    overridePayment: 0
+    payment: 0
+  orderDialogue:
+  - "{menu} \uC8FC\uC138\uC694."
+  wrongOrderDialogue:
+  - "\uC8FC\uBB38\uD55C \uC74C\uC2DD\uC774 \uC544\uB2C8\uC5D0\uC694. {menu} \uC8FC\uC138\uC694."
+  satisfiedDialogue:
+  - "\uC798 \uBA39\uC5C8\uC2B5\uB2C8\uB2E4!"
+  leavingDialogue:
+  - "\uB2E4\uC74C\uC5D0 \uB2E4\uC2DC \uC62C\uAC8C\uC694."
+  complaints:
+  - "\uC74C\uC2DD\uC774 \uB108\uBB34 \uC9DC\uC694"
+  - "\uAC15\uC218\uBBFC\uC774 \uB9CC\uB4E0 \uAE40\uCE58\uCC0C\uAC1C\uAC19\uB124\uC694"
+  overridePayment: 0
+  payment: 0
+  tip: 0
+  patienceSeconds: 0
+  enableMoodChanges: 0
+  moodCheckInterval: 30
+  cancellationChance: 0
+  bonusTipChance: 0
+  bonusTip: 0
+  overrideTroublemakerChance: 0
+  troublemakerChance: 0

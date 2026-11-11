@@ -12,14 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
   m_Name: AppleJuice
   m_EditorClassIdentifier: Assembly-CSharp::MenuSO
-  menuName: AppleJuice
-  price: 2
+  menuName: "\uc0ac\uacfc\uc8fc\uc2a4"
+  description: "\uc0ac\uacfc \ub450 \uc54c\uc744 \uc9dc\ub0b8 \uc8fc\uc2a4."
+  sprite: {fileID: 21300010, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 500
   rank: 0
-  itemSOList:
-  - {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
-  - {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
+  recipe:
+  - item: {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
+    count: 2
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 0
+  findableNote: 1
+  tier: 1
+  cookMethod: 8
+  glass: 1
   prefab: {fileID: 4319463541193932170, guid: cbbf94d503c371144b42c3beb0a75bd1, type: 3}
   enemyChat:
-  - "\uC2DC\uC6D0\uD55C \uC0AC\uACFC\uBB3C \n\uD558\uB098."
-  - "\uC0AC\uACFC\uC8FC\uC2A4\uB97C\n\uC8FC\uC138\uC694"
-  - "\uC800 \uC624\uB298\n\uCC28\uC600\uC2B5\uB2C8\uB2E4."
+  - "\uc2dc\uc6d0\ud55c \uc0ac\uacfc\uc8fc\uc2a4 \ud558\ub098!"
+  - "\ubaa9\uc774 \ub9d0\ub77c\uc694. \uc0ac\uacfc\uc8fc\uc2a4\uc694."

@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
   m_Name: Tomato
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
-  itemID: 2
-  itemName: wqe
-  itemDesc: qwe
+  itemID: 103
+  itemName: "\uD1A0\uB9C8\uD1A0"
+  itemDesc: "\uC2DD\uB2F9 \uC694\uB9AC\uC5D0 \uC0AC\uC6A9\uD558\uB294 \uD1A0\uB9C8\uD1A0."
+  rarity: 0
+  purchasePrice: 50
+  gatheringMoneyChance: 0.1
+  gatheringMoneyMin: 20
+  gatheringMoneyMax: 50
+  minigameData: {fileID: 11400000, guid: 543618205074f30419d9a03633edc0a0, type: 2}
   prefab: {fileID: 4960908442113588051, guid: cd1fa598ff0fb54448f1a079f43eb601, type: 3}
-  sprite: {fileID: 0}
+  sprite: {fileID: 6067951844833688837, guid: 18330b87eb5c31c4b8ce018ecf748124, type: 3}
+  habitat: 8
+  forageWeight: 10
+  appearsFromDay: 1

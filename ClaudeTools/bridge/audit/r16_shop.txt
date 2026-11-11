@@ -1,0 +1,2 @@
+r16_shop: 글자 27개 · 문제 0 · 겹침 1
+겹침 102x12: Markers/떠돌이 상인 Tag/Speech/Text "숲이 넓다지요? 장화 한 켤레 어때요?"  <>  Markers/비둘기 부동산 Tag/Name/Text "비둘기 부동산"

@@ -17,7 +17,7 @@ public class ItemCollectionController : MonoBehaviour
 
     private void Start()
     {
-        discovery = ItemDiscovery.Instance;
+        discovery = ItemDiscovery.EnsureInstance();
 
         if (discovery == null)
         {
@@ -27,6 +27,7 @@ public class ItemCollectionController : MonoBehaviour
 
         CreateEntries();
 
+        discovery.OnDiscovered -= HandleDiscovered;
         discovery.OnDiscovered += HandleDiscovered;
         RefreshAll();
     }
@@ -37,6 +38,7 @@ public class ItemCollectionController : MonoBehaviour
         if (discovery == null)
             return;
 
+        discovery.OnDiscovered -= HandleDiscovered;
         discovery.OnDiscovered += HandleDiscovered;
         RefreshAll();
     }
@@ -50,6 +52,7 @@ public class ItemCollectionController : MonoBehaviour
     // 처음에 재료별 칸을 한 번만 생성
     private void CreateEntries()
     {
+        if (itemList == null || itemList.list == null || entryPrefab == null || content == null) return;
         foreach (ItemSO item in itemList.list)
         {
             if (item == null || views.ContainsKey(item.itemID))
@@ -63,11 +66,12 @@ public class ItemCollectionController : MonoBehaviour
     // 새로 발견한 재료의 칸만 갱신
     private void HandleDiscovered(int itemId)
     {
+        if (itemList == null || itemList.list == null) return;
         foreach (ItemSO item in itemList.list)
         {
             if (item != null && item.itemID == itemId)
             {
-                views[itemId].Refresh(item, true);
+                if (views.TryGetValue(itemId, out ItemCollectionUI view)) view.Refresh(item, true);
                 return;
             }
         }
@@ -76,13 +80,14 @@ public class ItemCollectionController : MonoBehaviour
     // 도감을 다시 열었을 때 전체 발견 상태 반영
     private void RefreshAll()
     {
+        if (itemList == null || itemList.list == null || discovery == null) return;
         foreach (ItemSO item in itemList.list)
         {
             if (item == null)
                 continue;
 
             bool discovered = discovery.IsDiscovered(item.itemID);
-            views[item.itemID].Refresh(item, discovered);
+            if (views.TryGetValue(item.itemID, out ItemCollectionUI view)) view.Refresh(item, discovered);
         }
     }
 }

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14074c8b654963c4fa30265a87e55ec8, type: 3}
+  m_Name: RestaurantRegion
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.RegionSpawnSO
+  regionName: "\uC2DD\uB2F9 \uC8FC\uBCC0"
+  items:
+  - prefab: {fileID: 6195673658314120887, guid: b9121d0b7f2a6d948b0f80979c94ba23, type: 3}
+    count: 8
+  - prefab: {fileID: 6195673658314120887, guid: 9a357ea3447004946a244eaa27ebf450, type: 3}
+    count: 5
+  - prefab: {fileID: 5085283392457607106, guid: ee86e426d2c64da429de35a4aff32d5e, type: 3}
+    count: 8
+  - prefab: {fileID: 3676083582358905136, guid: e33221365031dd0479f27a2c55762385, type: 3}
+    count: 8
+  - prefab: {fileID: 1250107927554618114, guid: 4a81ef698ef0b8743a16319ac55786d3, type: 3}
+    count: 8
+  - prefab: {fileID: 4501398147254276392, guid: b3ff8a33d077c65458505b2c16ff4525, type: 3}
+    count: 1
+  animals:
+  - prefab: {fileID: 6980449110460165543, guid: c1d09d4f7aef27b408635a02d25bf825, type: 3}
+    count: 3
+  plants:
+  - prefab: {fileID: 7500000000000000000, guid: 0f31a6e8cde74abf980d4f1c2b765406, type: 3}
+    count: 3
+  safePlants: []

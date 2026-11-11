@@ -1,0 +1,3 @@
+b01_prepare: 글자 57개 · 문제 0 · 겹침 2
+겹침 72x29: Row/Right/Row/Text "영업 3분"  <>  Talk/Talk Box/Texts/Text "왔어요? 가져온 건 창고에 넣어 놨어요. 정리는… 그냥 내 맘대로 했어요…"
+겹침 72x9: Row/Right/Row/Text "테이블 5개"  <>  Talk/Talk Box/Texts/Text "왔어요? 가져온 건 창고에 넣어 놨어요. 정리는… 그냥 내 맘대로 했어요…"

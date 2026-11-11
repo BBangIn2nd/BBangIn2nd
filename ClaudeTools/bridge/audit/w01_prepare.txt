@@ -1,0 +1,2 @@
+w01_prepare: 글자 66개 · 문제 0 · 겹침 1
+겹침 49x21: Bounties/Rows/Bounty/Text "250"  <>  Left/오늘의 메뉴 (약 21접시)/Row/Text "오늘의 메뉴 (약 21접시)"

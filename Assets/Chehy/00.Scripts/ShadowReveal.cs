@@ -4,15 +4,52 @@ using UnityEngine.Tilemaps;
 
 public class ShadowReveal : MonoBehaviour
 {
+   [System.Serializable]
+   public class ProgressEntry {
+      public string key;
+      public List<Vector3Int> cells = new();
+   }
    [SerializeField] private Tilemap shadowTilemap; //제거할 타일
    
    [SerializeField, Tooltip("이걸 조절하면 더 그림자 지워지는 범위가 커짐")] 
    private int revealRadius = 2; 
 
-   private readonly HashSet<Vector3Int> revealedCells = new(); //이미 제거한 셀인지 확인 (중복 저장x)
+   private static readonly Dictionary<string, HashSet<Vector3Int>> SavedCells = new();
+   private HashSet<Vector3Int> revealedCells = new(); //이미 제거한 셀인지 확인 (중복 저장x)
    
    private Vector3Int previousCell;
    private bool hasPreviousCell;
+
+   private void Start() {
+      if (shadowTilemap == null) return;
+      string key = gameObject.scene.path + "/" + shadowTilemap.name;
+      if (!SavedCells.TryGetValue(key, out revealedCells)) {
+         revealedCells = new HashSet<Vector3Int>();
+         SavedCells[key] = revealedCells;
+      }
+      foreach (Vector3Int cell in revealedCells) shadowTilemap.SetTile(cell, null);
+   }
+
+   public void ResetTrail() => hasPreviousCell = false;
+
+   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+   public static void ResetProgress() => SavedCells.Clear();
+
+   public static List<ProgressEntry> GetProgress() {
+      List<ProgressEntry> progress = new();
+      foreach (var entry in SavedCells)
+         progress.Add(new ProgressEntry { key = entry.Key, cells = new List<Vector3Int>(entry.Value) });
+      return progress;
+   }
+
+   public static void RestoreProgress(IEnumerable<ProgressEntry> progress) {
+      SavedCells.Clear();
+      if (progress == null) return;
+      foreach (ProgressEntry entry in progress) {
+         if (entry == null || string.IsNullOrEmpty(entry.key)) continue;
+         SavedCells[entry.key] = entry.cells != null ? new HashSet<Vector3Int>(entry.cells) : new HashSet<Vector3Int>();
+      }
+   }
    private void Update()
    {
       if (shadowTilemap == null)

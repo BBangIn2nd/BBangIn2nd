@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: ChefSushi
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc170\ud504\uc758 \ucd08\ubc25 \ud55c\uc0c1"
+  description: "\ubb3c\uac00 \uc7ac\ub8cc\ub85c \uc954 \ucd08\ubc25 \ud55c\uc0c1."
+  sprite: {fileID: 21300094, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 4800
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 332492090a1e3c3f099065c0a3c84f2a, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 5c2a625a420d824699a4bbc3053557a0, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 1f868132a16d9c44f2788bdda46c1ffd, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 15000
+  findableNote: 0
+  tier: 5
+  cookMethod: 2
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ucd08\ubc25 \ud55c\uc0c1 \ubd80\ud0c1\ud574\uc694."
+  - "\uc624\ub298\uc758 \ucd08\ubc25\uc774\uc694!"

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: LotusSteam
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc5f0\ubc25 \uc5f0\uadfc \ucc1c"
+  description: "\uc5f0\ubc25\uacfc \uc5f0\uadfc\uc744 \ud55c \uc1a5\uc5d0 \uca84 \ub0b8 \ub2f4\ubc31\ud55c \ucc1c."
+  sprite: {fileID: 21300016, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 1450
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 8dc12e76ee2d64326f74a9b03170ba89, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: b8fb05d58174fb11f823e03449c08ee7, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 5
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 8dc12e76ee2d64326f74a9b03170ba89, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc5f0\uadfc \ucc1c \ubd80\ud0c1\ud574\uc694."

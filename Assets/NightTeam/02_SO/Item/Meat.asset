@@ -12,9 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
   m_Name: Meat
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
-  itemID: 3
-  itemName: sdf
-  itemDesc: dsf
-  minigameData: {fileID: 0}
+  itemID: 101
+  itemName: "\uB3FC\uC9C0\uACE0\uAE30"
+  itemDesc: "\uC2DD\uB2F9 \uC694\uB9AC\uC5D0 \uC0AC\uC6A9\uD558\uB294 \uB3FC\uC9C0\uACE0\uAE30."
+  rarity: 0
+  purchasePrice: 90
+  gatheringMoneyChance: 0.1
+  gatheringMoneyMin: 20
+  gatheringMoneyMax: 50
+  minigameData: {fileID: 11400000, guid: 543618205074f30419d9a03633edc0a0, type: 2}
   prefab: {fileID: 432049367819831290, guid: b5cef161d2ec72d448bc979acc6cd396, type: 3}
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300074, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  habitat: 0
+  forageWeight: 0
+  appearsFromDay: 1

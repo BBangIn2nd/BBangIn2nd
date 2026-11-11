@@ -1,0 +1,26 @@
+{
+ "guid": "401c7132cb18fc0d95dfa908b8c886ba",
+ "cols": 10,
+ "rows": 2,
+ "index": {
+  "AshFigRoast": 0,
+  "SulfurChiliSaute": 1,
+  "EmberFigPunch": 2,
+  "ObsidianGoatGrill": 3,
+  "PhoenixPotatoStew": 4,
+  "DurianPudding": 5,
+  "ChocoBanana": 6,
+  "MangoSmoothie": 7,
+  "LotusSteam": 8,
+  "BogFrogSaute": 9,
+  "WatercressSalad": 10,
+  "GlacierBingsu": 11,
+  "SnowHoneyApple": 12,
+  "SnowPotatoRoast": 13,
+  "VenisonMintGrill": 14,
+  "CrystalClamSteam": 15,
+  "StarFruitPlate": 16,
+  "MoonMushroomGrill": 17,
+  "WildFeast": 18
+ }
+}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: LavaStew
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc6a9\uc554 \uac10\uc790 \uc2a4\ud29c"
+  description: "\ub69d\ubc30\uae30\uc9f8 \ubd80\uae00\ubd80\uae00 \ub053\ub294 \uc2a4\ud29c."
+  sprite: {fileID: 21300108, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1250
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 6bd79f626f01aed7f49c32ea9a41d831, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 1812c366ad32d0caafe64910ee59af6d, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 5
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 6bd79f626f01aed7f49c32ea9a41d831, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub728\ub048\ud55c \uc2a4\ud29c\uc694!"

@@ -1,0 +1,3 @@
+b25_lasso: 글자 21개 · 문제 1 · 겹침 1
+Minigame Card/Body/Meter/Text "34%" size=44 :: 칸밖 17x3
+겹침 21x43: Region Title/Texts/Title Row/Text "잿빛 화산"  <>  Minigame Card/Header/Titles/Text "서리 사슴 포획"

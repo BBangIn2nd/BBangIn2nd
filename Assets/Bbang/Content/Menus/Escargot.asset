@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Escargot
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc218\uc815 \ub2ec\ud33d\uc774 \uad6c\uc774"
+  description: "\uaecd\ub370\uae30\uc9f8 \uc190\uc9c8\ud574 \uad6c\uc6b4 \ud611\uace1 \ubcc4\ubbf8."
+  sprite: {fileID: 21300152, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 2800
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 26d1ad67669c9c29ef53f307cf3d6b84, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 1aa88ba4481011fa6786ca84d248df42, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 0
+  findableNote: 0
+  tier: 5
+  cookMethod: 2
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 26d1ad67669c9c29ef53f307cf3d6b84, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub2ec\ud33d\uc774 \uc694\ub9ac\uc694. \ub4e4\uc5b4 \ubd24\uc5b4\uc694!"

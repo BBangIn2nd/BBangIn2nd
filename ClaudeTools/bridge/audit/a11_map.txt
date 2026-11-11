@@ -1,0 +1,4 @@
+a11_map: 글자 21개 · 문제 3 · 겹침 0
+Exploration HUD/Bag/Bag Label/Text "0/6" size=22 :: 틀밖[Bag Label] L-33 R-7 B3 T5
+Document/Row/Button 숲 전체 보기/Label "숲 전체 보기" size=22 :: 틀밖[Button 숲 전체 보기] L-50 R-15 B2 T5
+Document/Row/Button 닫기/Label "닫기" size=22 :: 틀밖[Button 닫기] L-15 R-58 B2 T5

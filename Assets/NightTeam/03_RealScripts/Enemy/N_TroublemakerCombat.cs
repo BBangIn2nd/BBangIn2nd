@@ -37,7 +37,6 @@ namespace NightTeam._03_RealScripts.Enemy
         private bool _finishingDefeat;
         private N_TroublemakerLaunch _launch;
         private Vector3 _lastGroundPosition;
-        private float _nextWrongWeaponMessage;
         private N_PlayerCombat _playerCombat;
         private TextMeshProUGUI _attackWarning;
         private float _attackAt;
@@ -289,15 +288,8 @@ namespace NightTeam._03_RealScripts.Enemy
         private bool AcceptWeapon(TroublemakerKind weapon)
         {
             if (!CanTakeDamage) return false;
-            if (_customer.Kind == weapon) return true;
-            if (Time.time >= _nextWrongWeaponMessage)
-            {
-                _nextWrongWeaponMessage = Time.time + 1.5f;
-                _customer.SayTroublemakerLine(_customer.Kind == TroublemakerKind.Hammer
-                    ? "배트는 안 통해! 망치 들고 와!\n<size=65%>1키 망치 · 좌클릭</size>"
-                    : "망치는 안 통해! 배트 들고 와!\n<size=65%>2키 배트 · 좌클릭</size>");
-            }
-            return false;
+            _customer.DismissCombatDialogue();
+            return _customer.Kind == weapon;
         }
 
         public bool TakeDamage(float amount, Vector3 direction, float force)

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
+  m_Name: VolcanoSalt
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
+  itemID: 146
+  itemName: "\ud654\uc0b0 \uc18c\uae08"
+  itemDesc: "\ubd84\ud64d\ube5b\uc774 \ub3c4\ub294 \ud654\uc0b0 \uc554\uc5fc."
+  rarity: 1
+  purchasePrice: 100
+  gatheringMoneyChance: 0.05
+  gatheringMoneyMin: 10
+  gatheringMoneyMax: 40
+  minigameData: {fileID: 0}
+  prefab: {fileID: 0}
+  sprite: {fileID: 21300032, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  habitat: 64
+  forageWeight: 7
+  appearsFromDay: 1
+  gatherStyle: 6

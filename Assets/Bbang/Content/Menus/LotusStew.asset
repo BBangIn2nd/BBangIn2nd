@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: LotusStew
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc5f0\uadfc \uafc0\uc870\ub9bc"
+  description: "\uafc0\uc5d0 \uc878\uc5ec \ubc18\uc9dd\uc774\ub294 \uc5f0\uadfc."
+  sprite: {fileID: 21300128, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1400
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: b8fb05d58174fb11f823e03449c08ee7, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 87b0de6e4bb34cdc3d4c68cd910702c7, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 5
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: b8fb05d58174fb11f823e03449c08ee7, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc5f0\uadfc \uc870\ub9bc \uc8fc\uc138\uc694."

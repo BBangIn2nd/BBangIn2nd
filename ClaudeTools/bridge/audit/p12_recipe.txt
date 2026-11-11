@@ -1,0 +1,2 @@
+p12_recipe: 글자 158개 · 문제 0 · 겹침 1
+겹침 38x9: Texts/Row/Ingredient/Text "귤×2"  <>  Spotlight/Spotlight/Texts/Text "레시피를 획득했다!"

@@ -1,0 +1,2 @@
+b03_realty: 글자 19개 · 문제 1 · 겹침 0
+Deals/Upgrade 식당 넓히기/Button 2,500/Label "2,500" size=22 :: 칸밖 8x0

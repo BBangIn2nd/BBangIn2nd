@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: ItemList
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemListSO
   list:
-  - {fileID: 11400000, guid: b7a333a169ad0724fa92a137b73f681c, type: 2}
-  - {fileID: 11400000, guid: 3a5f534da75d40240b54909cb8e7d6bf, type: 2}
+  - {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
+  - {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+  - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
+  - {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+  - {fileID: 11400000, guid: 9d7851a29164e6c43bd606fb33119e9c, type: 2}
   - {fileID: 11400000, guid: 85f54dff8c11758439e308c37385669b, type: 2}

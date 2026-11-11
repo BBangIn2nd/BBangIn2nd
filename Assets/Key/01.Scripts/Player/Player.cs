@@ -18,9 +18,6 @@ namespace Key._01.Scripts.Player {
 
         [SerializeField] private DeathUI deathUI;
 
-        private const int MaxLoseMoneyAmount = 1000;
-        private const int MinLoseMoneyAmount = 10;
-
         private void Awake() {
             InteractCompo = GetComponent<PlayerInteract>();
             MovementCompo = GetComponent<PlayerMovement>();
@@ -39,15 +36,22 @@ namespace Key._01.Scripts.Player {
             HealthCompo.OnDead -= Dead;
         }
 
-        private int CalcLoseMoneyAmount() {
-            return Mathf.Min(MinLoseMoneyAmount, MaxLoseMoneyAmount);
-        }
-
         private void Dead() {
-            int loseMoneyAmount = CalcLoseMoneyAmount();
-            InventoryCompo.CurrentMoney -= loseMoneyAmount;
-            GameManager.Instance.PauseGame();
-            deathUI.Show(loseMoneyAmount);
+            var lost = new System.Collections.Generic.List<string>();
+            foreach (var pair in InventoryCompo.InventoryDict) lost.Add($"{pair.Key.DisplayName} ×{pair.Value}");
+            InventoryCompo.ClearBag();
+            MiniGame.MinigameManager.Instance?.StopCurrentMinigame();
+            if (GameFlowHUD.Instance != null) {
+                GameFlowHUD.Instance.ShowDeath(lost);
+                return;
+            }
+            if (deathUI != null) {
+                GameManager.Instance.PauseGame();
+                deathUI.Show(0);
+            }
+            else {
+                GameManager.Instance.EnterPreparation();
+            }
         }
     }
 }

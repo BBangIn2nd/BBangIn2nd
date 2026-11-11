@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: WildFeast
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc232 \ub108\uba38 \ub9cc\ucc2c"
+  description: "\uc124\uc6d0 \u00b7 \uc815\uae00 \u00b7 \ud654\uc0b0\uc5d0\uc11c \uac00\uc838\uc628 \uac83\ub9cc\uc73c\ub85c \ucc28\ub9b0 \ud55c \uc0c1."
+  sprite: {fileID: 21300036, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 5200
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: ad728b355c617a40cc8a3046c0b23f18, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: fe38540f0b7122da466ba4f96e404d22, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 3293d05bb01a12cc65262877eb6f5376, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 8000
+  findableNote: 0
+  tier: 6
+  cookMethod: 9
+  glass: 0
+  unlockOnFind: {fileID: 0}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc81c\uc77c \ube44\uc2fc \uac78\ub85c \uc8fc\uc138\uc694."

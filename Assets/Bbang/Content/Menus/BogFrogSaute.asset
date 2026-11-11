@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: BogFrogSaute
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ub2aa \ubc84\uc12f \uac1c\uad6c\ub9ac \ubcf6\uc74c"
+  description: "\ucac4\uae43\ud55c \ub2aa \ubc84\uc12f\uacfc \uac1c\uad6c\ub9ac \ub2e4\ub9ac\ub97c \ud568\uaed8 \ubcf6\uc558\ub2e4."
+  sprite: {fileID: 21300018, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 1350
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: e591ab4b1fa844fa3b2a59f5ffb450a5, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 08f0d6abe72672a808bdec83f40ba86d, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 3
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: e591ab4b1fa844fa3b2a59f5ffb450a5, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub2aa \ubc84\uc12f \ubcf6\uc74c \ub418\ub098\uc694?"

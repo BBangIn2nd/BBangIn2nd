@@ -1,0 +1,5 @@
+r16_prep: 글자 281개 · 문제 0 · 겹침 4
+겹침 41x9: Menu 호박 찜/Texts/Row/Text "300"  <>  Spotlight/Spotlight/Texts/Text "레시피를 획득했다!"
+겹침 59x29: Content/Menu 허브차/Texts/Text "허브차"  <>  Spotlight/Spotlight/Texts/Text "먹물 수정 조개 리조또"
+겹침 39x24: Menu 허브차/Texts/Row/Text "350"  <>  Spotlight/Spotlight/Texts/Text "먹물 수정 조개 리조또"
+겹침 37x35: Scroll/Content/Menu 허브차/Text "×0"  <>  Spotlight/Spotlight/Texts/Text "먹물 수정 조개 리조또"

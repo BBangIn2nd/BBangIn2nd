@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Seafood
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud574\ubb3c \ubaa8\ub460"
+  description: "\ubb3c\uac00\uc758 \uc7ac\ub8cc\ub85c \ucc28\ub9b0 \ud574\ubb3c \uc694\ub9ac."
+  sprite: {fileID: 21300096, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 1550
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 1f868132a16d9c44f2788bdda46c1ffd, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 332492090a1e3c3f099065c0a3c84f2a, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 85f54dff8c11758439e308c37385669b, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 1200
+  findableNote: 1
+  tier: 4
+  cookMethod: 2
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud574\ubb3c \ubaa8\ub460 \ubd80\ud0c1\ud574\uc694."

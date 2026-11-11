@@ -1,0 +1,4 @@
+a15_gather5: 글자 25개 · 문제 2 · 겹침 1
+Bbang UI/HUD/Clock Dial/Time "08:40" size=48 :: 칸밖 -137x8
+Exploration HUD/Bag/Bag Label/Text "6/6" size=22 :: 틀밖[Bag Label] L-33 R-7 B3 T5
+겹침 149x6: HUD/Clock Dial/Day Row/Text "1일차 · 맑은 날"  <>  Bbang UI/HUD/Clock Dial/Time "08:40"

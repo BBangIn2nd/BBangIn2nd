@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: SnowHoneyApple
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ub208\uaf43 \uafc0 \uc0ac\uacfc \uc870\ub9bc"
+  description: "\uc5bc\uc74c \uc0ac\uacfc\ub97c \ub208\uaf43 \uafc0\uc5d0 \ucc9c\ucc9c\ud788 \uc878\uc600\ub2e4."
+  sprite: {fileID: 21300024, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 2100
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 12fc77107f277d7f9f051e43e7ba86b2, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: f98ac5db109fd61c316b97bab974da11, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 4
+  cookMethod: 6
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 12fc77107f277d7f9f051e43e7ba86b2, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub2ec\ucf64\ud55c \uc0ac\uacfc \uc870\ub9bc\uc774\uc694."

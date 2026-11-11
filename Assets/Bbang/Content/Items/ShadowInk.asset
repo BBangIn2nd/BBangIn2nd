@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
+  m_Name: ShadowInk
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
+  itemID: 301
+  itemName: "\uadf8\ub9bc\uc790 \uba39\ubb3c"
+  itemDesc: "\ubc24 \uadf8\ub9bc\uc790\uac00 \ud769\uc5b4\uc9c0\uba70 \ub0a8\uae34 \uba39\ubb3c. \ubcd1 \uc18d\uc5d0\uc11c \uac00\ub054 \ub208\uc744 \ub72c\ub2e4."
+  rarity: 3
+  purchasePrice: 600
+  gatheringMoneyChance: 0
+  gatheringMoneyMin: 0
+  gatheringMoneyMax: 0
+  minigameData: {fileID: 0}
+  prefab: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 97a157de9f494397a1516884538fc82f, type: 3}
+  habitat: 0
+  forageWeight: 0
+  appearsFromDay: 1
+  gatherStyle: 0

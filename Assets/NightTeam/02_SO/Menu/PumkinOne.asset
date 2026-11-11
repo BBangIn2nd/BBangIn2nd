@@ -12,11 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
   m_Name: PumkinOne
   m_EditorClassIdentifier: Assembly-CSharp::MenuSO
-  menuName: PumkinOne
-  price: 2
+  menuName: "\ud638\ubc15 \ucc1c"
+  description: "\ud3ec\uc2ac\ud3ec\uc2ac \ucc10 \ud638\ubc15."
+  sprite: {fileID: 21300056, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 300
   rank: 0
-  itemSOList:
-  - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
+  recipe:
+  - item: {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 1
+  tier: 1
+  cookMethod: 5
+  glass: 0
   prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
   enemyChat:
-  - "\uD560\uB85C\uC708"
+  - "\ud638\ubc15 \ucc1c \ud558\ub098\uc694."
+  - "\ubd80\ub4dc\ub7ec\uc6b4 \uac78\ub85c\uc694."

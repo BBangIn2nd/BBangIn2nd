@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
+  m_Name: BogMushroom
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
+  itemID: 160
+  itemName: "\ub2aa \ubc84\uc12f"
+  itemDesc: "\ucd95\ucd95\ud55c \ud1b5\ub098\ubb34 \uc704\uc5d0 \ub3cb\uc544\uc694."
+  rarity: 1
+  purchasePrice: 120
+  gatheringMoneyChance: 0.05
+  gatheringMoneyMin: 10
+  gatheringMoneyMax: 40
+  minigameData: {fileID: 0}
+  prefab: {fileID: 0}
+  sprite: {fileID: 21300060, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  habitat: 1024
+  forageWeight: 6
+  appearsFromDay: 1
+  gatherStyle: 2

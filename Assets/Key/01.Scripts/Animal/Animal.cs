@@ -14,6 +14,8 @@ namespace Key._01.Scripts.Animal {
         [SerializeField] private SpriteRenderer attackRangeIndicator;
 
         public AnimalStateType CurrentState { get; private set; }
+        /// <summary>포획 미니게임 중에는 제자리에 멈춥니다.</summary>
+        public bool Frozen { get; set; }
 
         internal AnimalDataSO Data => data;
         internal float AttackRange => attackRange;
@@ -33,8 +35,7 @@ namespace Key._01.Scripts.Animal {
             _rb = GetComponent<Rigidbody2D>();
             _rb.gravityScale = 0f;
             _rb.freezeRotation = true;
-            _sr = GetComponentInChildren<SpriteRenderer>();
-            _sr.sprite = data.sprite;
+            RefreshVisual();
             SetAttackRangeIndicatorSize();
             HideAttackRangeIndicator();
 
@@ -44,16 +45,24 @@ namespace Key._01.Scripts.Animal {
         }
 
         private void OnEnable() {
+            if (data == null) {
+                Debug.LogError($"{name}: AnimalDataSO를 연결해 주세요.", this);
+                enabled = false;
+                return;
+            }
             _currentHealth = Mathf.Max(1, data.maxHealth);
+            RefreshVisual();
             _isDead = false;
             _rb.linearVelocity = Vector2.zero;
             _rb.angularVelocity = 0f;
             _rb.simulated = true;
 
-            GameManager.Instance.OnDayStart += EnterDayState;
-            GameManager.Instance.OnNightStage1Start += EnterNightState;
+            if (GameManager.Instance != null) {
+                GameManager.Instance.OnDayStart += EnterDayState;
+                GameManager.Instance.OnNightStage1Start += EnterNightState;
+            }
 
-            if (GameManager.Instance.IsNight)
+            if (GameManager.Instance != null && GameManager.Instance.IsNight)
                 ChangeState(_attackState);
             else
                 ChangeState(_wanderState);
@@ -69,8 +78,29 @@ namespace Key._01.Scripts.Animal {
             }
         }
 
+        public void RefreshVisual() {
+            if (data == null) return;
+            SpriteRenderer source = null;
+            foreach (var candidate in GetComponentsInChildren<SpriteRenderer>(true)) {
+                if (candidate == attackRangeIndicator) continue;
+                source = candidate;
+                break;
+            }
+            _sr = WorldSpriteVisual.Apply(transform, "Animal Visual", source, data.sprite, data.visualHeight);
+        }
+
         private void FixedUpdate() {
+            if (GameManager.Instance != null && !GameManager.Instance.IsGameStarted) return;
+            if (Frozen) { StopMoving(); return; }
             if (!_isDead) _currentState?.FixedUpdate();
+        }
+
+        /// <summary>플레이어에게 놀라 달아납니다(낮 전용).</summary>
+        public void Startle(Transform from) {
+            if (_isDead || _fleeState == null) return;
+            Frozen = false;
+            if (GameManager.Instance != null && GameManager.Instance.IsNight) return;
+            ChangeState(_fleeState, from);
         }
 
         public void TakeDamage(int damage, Transform attacker) {
@@ -82,7 +112,7 @@ namespace Key._01.Scripts.Animal {
                 return;
             }
 
-            if (GameManager.Instance.IsNight)
+            if (GameManager.Instance != null && GameManager.Instance.IsNight)
                 ChangeState(_attackState, attacker);
             else
                 ChangeState(_fleeState, attacker);
@@ -120,13 +150,20 @@ namespace Key._01.Scripts.Animal {
             _rb.linearVelocity = Vector2.zero;
         }
 
+        /// <summary>그림만 살짝 흔듭니다(돌진 전 웅크림). 물리 위치는 그대로입니다.</summary>
+        internal void SetVisualOffset(Vector2 offset) {
+            var juice = GetComponent<Bbang.FX.BbangCharacterJuice>();
+            if (juice != null) juice.Offset = offset;
+        }
+
         internal void ShowAttackRangeIndicator() {
+            if (attackRangeIndicator == null) return;
             SetAttackRangeIndicatorSize();
             attackRangeIndicator.enabled = true;
         }
 
         internal void HideAttackRangeIndicator() {
-            attackRangeIndicator.enabled = false;
+            if (attackRangeIndicator != null) attackRangeIndicator.enabled = false;
         }
 
         private void ChangeState(AnimalState nextState, Transform target = null) {
@@ -150,11 +187,12 @@ namespace Key._01.Scripts.Animal {
         }
 
         private void SetAttackRangeIndicatorSize() {
+            if (attackRangeIndicator == null) return;
             Vector3 lossyScale = transform.lossyScale;
             float diameter = attackRange * 2f;
             attackRangeIndicator.transform.localScale = new Vector3(
-                diameter / Mathf.Abs(lossyScale.x),
-                diameter / Mathf.Abs(lossyScale.y),
+                diameter / Mathf.Max(0.0001f, Mathf.Abs(lossyScale.x)),
+                diameter / Mathf.Max(0.0001f, Mathf.Abs(lossyScale.y)),
                 1f
             );
         }
@@ -175,10 +213,13 @@ namespace Key._01.Scripts.Animal {
             _rb.simulated = false;
 
             if (data.dropItem != null) {
-                FindPlayer().InventoryCompo.AddItem(data.dropItem, data.dropCount);
+                Player.Player player = FindPlayer();
+                if (player == null || !player.InventoryCompo.AddItem(data.dropItem, Mathf.Max(1, data.dropCount)))
+                    HuntingDrop.Create(data.dropItem, Mathf.Max(1, data.dropCount), transform.position);
             }
 
-            PoolManager.Instance.Return(gameObject);
+            if (PoolManager.Instance != null) PoolManager.Instance.Return(gameObject);
+            else gameObject.SetActive(false);
         }
     }
 }

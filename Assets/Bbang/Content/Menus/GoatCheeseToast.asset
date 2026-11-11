@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: GoatCheeseToast
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc0b0\uc591 \uce58\uc988 \ud1a0\uc2a4\ud2b8"
+  description: "\uce58\uc988\uac00 \uc8fc\uc6b1 \ub298\uc5b4\ub098\ub294 \ud1a0\uc2a4\ud2b8."
+  sprite: {fileID: 21300144, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1200
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 1dcd51da120e038fa577d7ec5f6b2545, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 4
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 1dcd51da120e038fa577d7ec5f6b2545, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uce58\uc988 \ud1a0\uc2a4\ud2b8\uc694!"

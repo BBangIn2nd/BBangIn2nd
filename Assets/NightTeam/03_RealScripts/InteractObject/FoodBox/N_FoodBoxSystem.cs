@@ -18,15 +18,23 @@ namespace NightTeam._03_RealScripts.InteractObject.FoodBox
             _foodBoxes = GetComponentsInChildren<N_FoodBox>().ToList();
             _foodBoxes.ForEach(foodBox => foodBox.OnInteract += Interact);
             
-            panel.gameObject.SetActive(false);
+            if (panel != null) panel.gameObject.SetActive(false);
         }
 
         private void Interact(List<ItemSO> itemList)
         {
+            if (panel == null) return;
             panel.gameObject.SetActive(true);
             
             panel.GetData(itemList);
             panel.OwnerDoingStop(); 
+        }
+
+        private void OnDestroy()
+        {
+            if (_foodBoxes == null) return;
+            foreach (N_FoodBox foodBox in _foodBoxes)
+                if (foodBox != null) foodBox.OnInteract -= Interact;
         }
     }
 }

@@ -1,7 +1,18 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class RevealPainter : MonoBehaviour
 {
+    [System.Serializable]
+    public class ProgressEntry {
+        public string key;
+        public List<Vector3> positions = new();
+    }
+    private static readonly Dictionary<string, List<Vector3>> SavedPositions = new();
+    private string _saveKey;
+    private List<Vector3> _paintedPositions;
+    private readonly HashSet<Vector3Int> _paintedCells = new();
+    private bool _restoring;
      [Header("References")]
      
      [Header("Player Shadow Fade")]
@@ -101,6 +112,14 @@ public class RevealPainter : MonoBehaviour
         CreateMaterials();
         CreateRenderTextures();
         ClearRenderTextures();
+        _saveKey = gameObject.scene.path + "/" + shadowRenderer.name;
+        if (!SavedPositions.TryGetValue(_saveKey, out _paintedPositions)) {
+            _paintedPositions = new List<Vector3>();
+            SavedPositions[_saveKey] = _paintedPositions;
+        }
+        _restoring = true;
+        foreach (Vector3 position in _paintedPositions) PaintAt(position);
+        _restoring = false;
 
         previousPlayerPosition = player.position;
         hasPreviousPosition = true;
@@ -222,6 +241,16 @@ public class RevealPainter : MonoBehaviour
 
     private void PaintAt(Vector3 worldPosition)
     {
+        float spacing = Mathf.Max(0.01f, brushRadius * 0.25f);
+        Vector3Int visitedCell = new Vector3Int(Mathf.RoundToInt(worldPosition.x / spacing),
+            Mathf.RoundToInt(worldPosition.y / spacing), Mathf.RoundToInt(worldPosition.z / spacing));
+        if (!_restoring && _paintedPositions != null) {
+            if (_paintedPositions.Count > 0
+                && (worldPosition - _paintedPositions[_paintedPositions.Count - 1]).sqrMagnitude < spacing * spacing) return;
+            if (!_paintedCells.Add(visitedCell)) return;
+            _paintedPositions.Add(worldPosition);
+        }
+        else _paintedCells.Add(visitedCell);
         Vector2 brushUv =
             WorldToUv(worldPosition);
 
@@ -284,6 +313,27 @@ public class RevealPainter : MonoBehaviour
         if (shadowMaterial != null)
         {
             Destroy(shadowMaterial);
+        }
+    }
+
+    public void ResetTrail() => hasPreviousPosition = false;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ResetProgress() => SavedPositions.Clear();
+
+    public static List<ProgressEntry> GetProgress() {
+        List<ProgressEntry> progress = new();
+        foreach (var entry in SavedPositions)
+            progress.Add(new ProgressEntry { key = entry.Key, positions = new List<Vector3>(entry.Value) });
+        return progress;
+    }
+
+    public static void RestoreProgress(IEnumerable<ProgressEntry> progress) {
+        SavedPositions.Clear();
+        if (progress == null) return;
+        foreach (ProgressEntry entry in progress) {
+            if (entry == null || string.IsNullOrEmpty(entry.key)) continue;
+            SavedPositions[entry.key] = entry.positions != null ? new List<Vector3>(entry.positions) : new List<Vector3>();
         }
     }
 

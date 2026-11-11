@@ -1,0 +1,2 @@
+a12_confirm: 글자 19개 · 문제 1 · 겹침 0
+Exploration HUD/Bag/Bag Label/Text "0/6" size=22 :: 틀밖[Bag Label] L-33 R-7 B3 T5

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Pizza
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud53c\uc790"
+  description: "\uce58\uc988\uac00 \ub298\uc5b4\ub098\ub294 \ud53c\uc790."
+  sprite: {fileID: 21300136, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 1250
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 1dcd51da120e038fa577d7ec5f6b2545, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 3
+  unlockPrice: 900
+  findableNote: 1
+  tier: 4
+  cookMethod: 7
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud53c\uc790 \ud55c \ud310\uc774\uc694!"

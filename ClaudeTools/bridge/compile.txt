@@ -1,0 +1,3 @@
+16:55:41 compile started
+16:55:43 Assembly-CSharp-Editor.dll errors=0
+16:55:43 compile finished

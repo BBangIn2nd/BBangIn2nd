@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: InkClamRisotto
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uba39\ubb3c \uc218\uc815 \uc870\uac1c \ub9ac\uc870\ub610"
+  description: "\uc218\uc815 \uc870\uac1c\ub97c \uc62c\ub9b0 \uba39\ubb3c \ub9ac\uc870\ub610. \ud55c \uc21f\uac08\ub9c8\ub2e4 \ubc18\uc9dd\uc778\ub2e4."
+  sprite: {fileID: 21300008, guid: 97a157de9f494397a1516884538fc82f, type: 3}
+  price: 6800
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 9a5a97a4148996aaa0732a26b6e4dea3, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 5c2a625a420d824699a4bbc3053557a0, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 04c4ebb8bb9cd2bed700560deb8a785e, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 6
+  cookMethod: 6
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 9a5a97a4148996aaa0732a26b6e4dea3, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ubc18\uc9dd\uc774\ub294 \uae4c\ub9cc \ub9ac\uc870\ub610\uc694!"

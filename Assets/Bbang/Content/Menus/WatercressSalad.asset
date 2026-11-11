@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: WatercressSalad
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubb3c\ub0c9\uc774 \uc5f0\uadfc \uc0d0\ub7ec\ub4dc"
+  description: "\uc544\uc0ad\ud55c \ubb3c\ub0c9\uc774\uc5d0 \uc587\uac8c \uc36c \uc5f0\uadfc\uc744 \uc5b9\uc5c8\ub2e4."
+  sprite: {fileID: 21300020, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 1200
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 9b29b55cf81513d58d3abe3e90ec0452, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: b8fb05d58174fb11f823e03449c08ee7, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 1
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 9b29b55cf81513d58d3abe3e90ec0452, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc544\uc0ad\ud55c \uc0d0\ub7ec\ub4dc\uc694!"

@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
-  itemID: 0
-  itemName: wqe
-  itemDesc: qwe
+  itemID: 100
+  itemName: "\uC0AC\uACFC"
+  itemDesc: "\uC2DD\uB2F9 \uC694\uB9AC\uC5D0 \uC0AC\uC6A9\uD558\uB294 \uC0AC\uACFC."
+  rarity: 0
+  purchasePrice: 50
+  gatheringMoneyChance: 0.1
+  gatheringMoneyMin: 20
+  gatheringMoneyMax: 50
+  minigameData: {fileID: 11400000, guid: 543618205074f30419d9a03633edc0a0, type: 2}
   prefab: {fileID: 1889442023727124810, guid: 788d9f9877e937a4bb4b243e39e85ac1, type: 3}
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300046, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  habitat: 4
+  forageWeight: 10
+  appearsFromDay: 1

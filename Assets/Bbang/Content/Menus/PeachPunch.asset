@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: PeachPunch
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubcf5\uc22d\uc544 \ud654\ucc44"
+  description: "\ubcf5\uc22d\uc544\uc640 \ubc30\ub97c \ub744\uc6b4 \ud654\ucc44."
+  sprite: {fileID: 21300156, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 900
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: b1c87272fb371b0782a8a532d1b7cbcc, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 4a9187cc8e72d0aae616dfefa755e55d, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 0
+  findableNote: 0
+  tier: 2
+  cookMethod: 8
+  glass: 7
+  unlockOnFind: {fileID: 11400000, guid: b1c87272fb371b0782a8a532d1b7cbcc, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud654\ucc44 \ud55c \uadf8\ub987\uc774\uc694."

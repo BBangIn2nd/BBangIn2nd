@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: MushroomSaute
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubc84\uc12f \ubcf6\uc74c"
+  description: "\ud5a5\uae0b\ud55c \uc232 \ubc84\uc12f \ubcf6\uc74c."
+  sprite: {fileID: 21300062, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 600
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 689418996c06de87053a65c6ea558ec3, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 1812c366ad32d0caafe64910ee59af6d, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 350
+  findableNote: 1
+  tier: 2
+  cookMethod: 3
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ubc84\uc12f \ubcf6\uc74c\uc774\uc694!"

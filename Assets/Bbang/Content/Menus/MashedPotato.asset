@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: MashedPotato
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uac10\uc790 \ud4e8\ub808"
+  description: "\ubd80\ub4dc\ub7fd\uac8c \uc73c\uae6c \uac10\uc790."
+  sprite: {fileID: 21300086, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 650
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 8b8ef79a85c00a302710283842ea068a, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: d5d76ad4587f5ef22d74d6c29cbe1605, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 300
+  findableNote: 1
+  tier: 2
+  cookMethod: 10
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uac10\uc790 \ud4e8\ub808 \uc8fc\uc138\uc694."

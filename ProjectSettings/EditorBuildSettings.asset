@@ -9,9 +9,6 @@ EditorBuildSettings:
     path: Assets/Key/00.Scenes/KeyTestScene.unity
     guid: a4eb2755f44af56449966378f3d98694
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
     path: Assets/NightTeam/00_Scene/NightScene.unity
     guid: e452a23ebd3cc6c42877aa85461fea26
   m_configObjects:

@@ -28,7 +28,7 @@ namespace Key._01.Scripts.Plant {
 
         private void Awake() {
             _sr = GetComponentInChildren<SpriteRenderer>();
-            _sr.sprite = data.sprite;
+            if (_sr != null && data != null) _sr.sprite = data.sprite;
             SetAttackRangeIndicatorSize();
             HideAttackRangeIndicator();
 
@@ -37,14 +37,21 @@ namespace Key._01.Scripts.Plant {
         }
 
         private void OnEnable() {
+            if (data == null) {
+                Debug.LogError($"{name}: PlantDataSO를 연결해 주세요.", this);
+                enabled = false;
+                return;
+            }
             _currentHealth = Mathf.Max(1, data.maxHealth);
             _isDead = false;
 
-            GameManager.Instance.OnDayStart += EnterPassiveState;
-            GameManager.Instance.OnNightStage2Start += EnterAttackState;
+            if (GameManager.Instance != null) {
+                GameManager.Instance.OnDayStart += EnterPassiveState;
+                GameManager.Instance.OnNightStage2Start += EnterAttackState;
+            }
 
-            if (GameManager.Instance.CurrentGameState == GameState.NightStage2
-                || GameManager.Instance.CurrentGameState == GameState.NightStage3)
+            if (GameManager.Instance != null && (GameManager.Instance.CurrentGameState == GameState.NightStage2
+                || GameManager.Instance.CurrentGameState == GameState.NightStage3))
                 ChangeState(_attackState);
             else
                 ChangeState(_passiveState);
@@ -76,12 +83,13 @@ namespace Key._01.Scripts.Plant {
         }
 
         internal void ShowAttackRangeIndicator() {
+            if (attackRangeIndicator == null) return;
             SetAttackRangeIndicatorSize();
             attackRangeIndicator.enabled = true;
         }
 
         internal void HideAttackRangeIndicator() {
-            attackRangeIndicator.enabled = false;
+            if (attackRangeIndicator != null) attackRangeIndicator.enabled = false;
         }
 
         private void ChangeState(PlantState nextState) {
@@ -100,11 +108,12 @@ namespace Key._01.Scripts.Plant {
         }
 
         private void SetAttackRangeIndicatorSize() {
+            if (attackRangeIndicator == null) return;
             Vector3 lossyScale = transform.lossyScale;
             float diameter = attackRange * 2f;
             attackRangeIndicator.transform.localScale = new Vector3(
-                diameter / Mathf.Abs(lossyScale.x),
-                diameter / Mathf.Abs(lossyScale.y),
+                diameter / Mathf.Max(0.0001f, Mathf.Abs(lossyScale.x)),
+                diameter / Mathf.Max(0.0001f, Mathf.Abs(lossyScale.y)),
                 1f
             );
         }
@@ -119,7 +128,8 @@ namespace Key._01.Scripts.Plant {
         private void Die() {
             _currentState?.Exit();
             _isDead = true;
-            PoolManager.Instance.Return(gameObject);
+            if (PoolManager.Instance != null) PoolManager.Instance.Return(gameObject);
+            else gameObject.SetActive(false);
         }
     }
 }

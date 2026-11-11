@@ -24,5 +24,7 @@ MonoBehaviour:
   attackCastTime: 0.3
   attackCooldown: 0.5
   dropCount: 1
-  dropItem: {fileID: 11400000, guid: 3a5f534da75d40240b54909cb8e7d6bf, type: 2}
-  sprite: {fileID: 21300114, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  relentlessChase: 0
+  dropItem: {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+  sprite: {fileID: 3860737567359313864, guid: 09465d0671e073f4a92c23dabdea8fee, type: 3}
+  visualHeight: 1

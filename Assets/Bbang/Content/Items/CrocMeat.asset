@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
+  m_Name: CrocMeat
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
+  itemID: 206
+  itemName: "\uc545\uc5b4 \uace0\uae30"
+  itemDesc: "\uc7a1\uae30 \uc5b4\ub824\uc6b4 \ub9cc\ud07c \uadc0\ud55c \uace0\uae30."
+  rarity: 2
+  purchasePrice: 260
+  gatheringMoneyChance: 0.05
+  gatheringMoneyMin: 10
+  gatheringMoneyMax: 40
+  minigameData: {fileID: 0}
+  prefab: {fileID: 0}
+  sprite: {fileID: 21300100, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  habitat: 0
+  forageWeight: 0
+  appearsFromDay: 1
+  gatherStyle: 0

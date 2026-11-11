@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: SaltSteak
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud654\uc0b0 \uc18c\uae08 \uc2a4\ud14c\uc774\ud06c"
+  description: "\ubd84\ud64d \uc554\uc5fc\ub9cc \ubfcc\ub824 \uad6c\uc6b4 \uc0b0\uc591 \uc2a4\ud14c\uc774\ud06c."
+  sprite: {fileID: 21300116, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1500
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 954421ed5db579e4155fa4d285d08082, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: a638679dc5f261ba6a042318150105f0, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 4
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: a638679dc5f261ba6a042318150105f0, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc18c\uae08 \uc2a4\ud14c\uc774\ud06c \uc8fc\uc138\uc694."

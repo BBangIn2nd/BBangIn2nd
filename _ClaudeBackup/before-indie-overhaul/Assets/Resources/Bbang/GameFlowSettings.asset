@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db357a5822c56234aa457dc280c334bd, type: 3}
+  m_Name: GameFlowSettings
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlowSettingsSO
+  debtAmount: 50000
+  customersPerNight: 12
+  startingMoney: 1000
+  explorationRouteHint: "서쪽 과수원: 사과·레몬 / 남쪽 채소밭: 호박·수박·토마토 / 동쪽 사냥터: 칼을 챙겨 돼지 사냥 / 숲 가장자리: 귀가 택시"
+  preparationTargets:
+  - ingredient: {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
+    count: 3
+  - ingredient: {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
+    count: 2
+  - ingredient: {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+    count: 2
+  maxRestaurantCondition: 100
+  repairStartDay: 3
+  incidentDamageInterval: 15
+  incidentDamageAmount: 10
+  repairCostPerPoint: 5
+  dayScene: KeyTestScene
+  restaurantScene: NightScene
+  customers: {fileID: 11400000, guid: 2b33a90a086d4624a4c2929ec9fa39cb, type: 2}
+  items:
+  - {fileID: 11400000, guid: 94b5fce2553ecd641b42a5f3a60c357a, type: 2}
+  - {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+  - {fileID: 11400000, guid: ffa8437300a07f442b6ffd254f80a2e4, type: 2}
+  - {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+  - {fileID: 11400000, guid: 9d7851a29164e6c43bd606fb33119e9c, type: 2}
+  - {fileID: 11400000, guid: 85f54dff8c11758439e308c37385669b, type: 2}
+  menus:
+  - {fileID: 11400000, guid: 0a28761bb16e15741830bcf5625b0f07, type: 2}
+  - {fileID: 11400000, guid: 89bbd56f6e640a744a49467ff8fb5bc1, type: 2}
+  - {fileID: 11400000, guid: 0b12a075f7b5d3746b804f02d94181e0, type: 2}
+  - {fileID: 11400000, guid: 97c649558be931946a7c36aecadf69c9, type: 2}
+  - {fileID: 11400000, guid: 075e1179f87ec92488e51f896a12cfa9, type: 2}
+  - {fileID: 11400000, guid: 8651349377bcfc042ab524731d5edc17, type: 2}
+  huntingWeapons:
+  - {fileID: 11400000, guid: 4056ff83f35b0804dbccb2a60f2d1b57, type: 2}
+  font: {fileID: 11400000, guid: 16fbdd2d34df0b84082e97232f65125c, type: 2}
+  contractText: "\uCD98\uD314 \uADC0\uD558\n\uC232\uC18D \uB9C8\uC744\uC758 \uC2DD\uB2F9\uC744
+    \uB2F9\uC2E0\uC5D0\uAC8C \uB9E1\uAE41\uB2C8\uB2E4.\n\uB0AE\uC5D0\uB294 \uC7AC\uB8CC\uB97C
+    \uAD6C\uD558\uACE0, \uBC24\uC5D0\uB294 \uC190\uB2D8\uC744 \uB9DE\uC774\uD558\uC138\uC694."
+  warningClause: "\u203B \uC2DD\uB2F9 \uC778\uC218\uC640 \uD568\uAED8 \uACC4\uC57D\uC11C\uC5D0
+    \uC801\uD78C \uCC44\uBB34\uAC00 \uC591\uB3C4\uB429\uB2C8\uB2E4.\n\uBAA8\uB4E0
+    \uBE5A\uC744 \uAC1A\uC73C\uBA74 \uC2DD\uB2F9\uC740 \uC628\uC804\uD788 \uB2F9\uC2E0\uC758
+    \uAC83\uC774 \uB429\uB2C8\uB2E4."
+  neighborGreeting: "\uD53C\uD37C \uD0C0\uCEE4: \uC5B4\uC11C \uC640\uC694, \uCD98\uD314
+    \uC528. \uC7AC\uB8CC\uB294 \uBC16\uC5D0\uC11C \uAD6C\uD560 \uC218 \uC788\uC5B4\uC694.
+    \uB3C4\uAC10\uC744 \uCC59\uAE30\uACE0, \uC5B4\uB450\uC6CC\uC9C0\uAE30 \uC804\uC5D0
+    \uB3CC\uC544\uC624\uC138\uC694."

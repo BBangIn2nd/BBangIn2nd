@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Burger
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud584\ubc84\uac70"
+  description: "\ub450\ud23c\ud55c \uc218\uc81c \ud584\ubc84\uac70."
+  sprite: {fileID: 21300076, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 1400
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 7817f8af1e095520465a261c7c521e5c, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 1000
+  findableNote: 1
+  tier: 4
+  cookMethod: 4
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud584\ubc84\uac70 \uc8fc\uc138\uc694!"

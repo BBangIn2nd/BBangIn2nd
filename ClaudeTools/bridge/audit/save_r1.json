@@ -1,0 +1,121 @@
+{
+    "version": 1,
+    "date": 3,
+    "money": 882038,
+    "debt": 0,
+    "phase": 4,
+    "revenue": 5291,
+    "served": 12,
+    "lost": 0,
+    "hasRestaurantCondition": true,
+    "restaurantCondition": 100,
+    "repairCost": 0,
+    "equippedWeapon": -1,
+    "storedWeapon": -1,
+    "time": 737.8405151367188,
+    "bag": [],
+    "storage": [
+        {
+            "id": 103,
+            "count": 2
+        },
+        {
+            "id": 136,
+            "count": 2
+        },
+        {
+            "id": 109,
+            "count": 1
+        },
+        {
+            "id": 105,
+            "count": 1
+        },
+        {
+            "id": 202,
+            "count": 2
+        }
+    ],
+    "proficiency": [
+        {
+            "id": 103,
+            "count": 3
+        },
+        {
+            "id": 100,
+            "count": 2
+        },
+        {
+            "id": 102,
+            "count": 6
+        },
+        {
+            "id": 104,
+            "count": 1
+        },
+        {
+            "id": 109,
+            "count": 5
+        },
+        {
+            "id": 136,
+            "count": 2
+        },
+        {
+            "id": 105,
+            "count": 1
+        }
+    ],
+    "discoveries": [
+        103,
+        100,
+        102,
+        104,
+        109,
+        136,
+        101,
+        105,
+        202
+    ],
+    "revealedTiles": [],
+    "revealedAreas": [
+        {
+            "key": "Assets/Key/00.Scenes/KeyTestScene.unity/ShadowOverlay",
+            "positions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            ]
+        }
+    ],
+    "worldSeed": 358311985,
+    "fog": "/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AJUAAfAB7wEBLwAB/AH/AQcvAAL/AQ8HAAESJgABgAL/AQ8FAAGhAYEB/wEBJQABwAL/AR8EAAH0A/8BHyMAAWABiAHQA/8EAAH8A/8BPyMAAfgF/wEDAwAB/gP/AX8iAAGABv8BQwGgAQUB+gX/AQEhAAHgCP8B/gb/AQEhAAHwD/8BAyEAAfgP/wEfIQAB/A//AR8hAAH+D/8BPyEAAf4P/wE/IQAQ/wF/IQAR/yEAEf8gAAGAEf8gAAGAEf8hABH/AQEfAAGAEf8BDyAAEv8BAR8AAf4L/wEDAeQB/QP/AQMfAAH+C/8BAQEAAeAD/wEDHwAB/gr/AT8CAAGAA/8BDx8AAfwG/wH3AZ8BvgHfAQMCAAGAA/8BHx8AAfgG/wEHBgABgAP/AT8fAAHwBv8BDwYAAYAE/x8AAYABHwX/AQ8HAAH+A/8BDyAABf8BDwcAAfwD/wE/HwABgAX/AQ8HAAH4A/8Bfx8AAYAF/wEPBwAB8AT/HwABwAX/AQ8HAAHgBP8fAAHABf8BHwcAAcAE/wEDHgABwAX/AT8HAAGABP8BBx4AAcAF/wF/CAAE/wEPHgAB4Ab/CAAB/gP/AR8eAAHgBv8IAAH4A/8Bfx4AAcAG/wgAAeAE/wEBHQABwAb/AQEIAAH+A/8BAR0AAeAG/wEBCAAB/AP/AQMdAAHgAv8BHwP/AQMIAAH8A/8BBx0AAeAC/wEPAfgC/wEHCAAB8AP/AQ8dAAHgAv8BDwH4Av8BBwgAAeAD/wEPHQAB4AL/AQcB8AL/AQ8IAAGgA/8BHx0AAeAC/wEHAeAC/wEPCQAB+gL/AT8dAAHgAv8BAwGAAv8BDwkAAfAD/x0AAcAB/wF/AQABwAL/AQ8JAAHgA/8BARwAAeAB/wF/AQABwAL/AQ8JAAGAA/8BARwAAcAB/wF/AQABwAL/AQcKAAP/AQccAAGAAf8BPwEAAYAC/wEPCgAB/gL/AQ8cAAGAAf8BDwEAAYAC/wEPCgAB/AL/AT8dAAH6AQ8BAAGAA/8BBwkAAfwC/wE/HQABSAEBAgAD/wEfCQAB8AL/AX8hAAP/AT8JAAHgA/8hAAP/AX8JAAHgA/8BHyAAAfwC/wF/CQABwAP/AT8gAAH8A/8KAAP/AX8gAAH8A/8BAwkAAf4D/yAAAfwD/wEHCQAB/gP/AQEfAAH8A/8BDwkAAfgD/wEBHwAB/AP/AQ8JAAHwA/8BAx8AAfwD/wEPCQAB4AP/AQMfAAH8A/8BPwkAAeAD/wEDHwAB/AP/AT8JAAHgA/8BAx8AAfgE/wkAAeAD/wEPHwAB+AT/AQEIAAHgA/8BDx8AAfgE/wEBCAABwAP/AR8fAAHwBP8BAQgAAYAD/wE/HwAB8AT/AQEDAAH4AQEDAAHAA/8Bfx8AAeAE/wEDAgABBAH+AQcEAAT/HwABwAT/AQMBAAGAAv8BBwQAAf4D/wEBHwAE/wEDAQAB6AL/AT8EAAHwA/8BAR8ABP8BAwEwBP8BAwQAAf4C/wEDHwAB/gP/AQEB/gT/AQMEAAH8Av8BAx8AAfwD/wFDBf8BBwQAAfgC/wEHHwAB4AE7Av8B4QX/AQ8EAAHwAv8BHyEAAv8B8wX/AT8EAAHgAv8BPyEAAv8B+wX/AX8EAAHAAv8BfyEACf8EAAGAAv8BfyEACf8FAAP/IQAJ/wEBAwABgAP/IQAJ/wEBBAAD/yEACf8BAQQAAf4C/yEACf8BAwQAAf4C/yEACf8BAwQAAfwC/wEBIAAJ/wEDBAAB+AL/AQEgAAn/AQEEAAHwAv8hAAn/AQMEAAHgAv8BASAABf8BPwHKAv8BAwQAAYAC/wEBIAAE/wF/AQMBgAL/AQMEAAGAAv8BASAABP8BBAEAAYAC/wEBBAABgAL/AQEgAAH+Av8BfwIAAYAC/wEDBAABgAL/IQAD/wEfAgABgAL/AQMEAAGAAv8BASAAAf4C/wEfAgAB4AL/AQMEAAGAAv8BAyAAAfwC/wEHAgAB8AL/AQEEAAHAAv8BByAAAfwC/wEHAgAB4AL/AQMEAAGAAv8BByAAAfAC/wEBAgAB8AL/AQMEAAGAAv8BDyAAAcAC/wMAAfAC/wEDBAABgAL/AX8hAAH3Af8DAAHwAv8BAQUAA/8hAAGAAT4DAAHwAv8BAQQAAcAD/wEBJQAB+AL/AQMEAAHAA/8BByUAAfAC/wEBBAABgAP/AQMlAAHwAv8BBwUAA/8BByUAAeAC/wEHBQAD/wEfJQAB4AL/AQ8FAAH+Av8BfyUAAcAC/wEPBQAB/AP/JQABwAL/AT8FAAH4A/8BAyQAAYAC/wG/BQAB8AP/AQMlAAP/AQEEAAHgA/8BByUAAf4C/wEBBAAB4AP/AQ8lAAH4Av8BAQQAAYAD/wEvJQAB/gL/AQcEAAGAA/8BPyUAAfwC/wEPBQAB/gL/AT8lAAH8Av8BHwUAAfgC/wF/JQAB/AL/AR8FAAH4Av8BfyUAAfgD/wEHBAAB8AL/AX8lAAHwA/8BDwQAAeAC/wF/JQAB8AP/AT8EAAGgAv8BfyUAAcAD/wE/AQIEAAH+Af8BfyUAAYAE/wEHAQABMAIAAfwC/yYABP8BPwE4Af4BAQEAAfAC/yYAAf4G/wEHAQAB8AL/AQElAAHwBv8BDwEAAeAC/yYAAeAG/wEfAQAB4AL/AQElAAHgBv8BPwEAAcAC/wEBJQABgAb/AX8BAAHgAv8BASUAAYAH/wEAAcAC/wEBJgAB/gb/AQEBwAL/AQEmAAH+Bv8BAQGAAv8nAAH4Bv8BAQGAAv8BASYAAfAG/wEDAYAC/wEBJgAB4Ab/AQcBgAL/AQEmAAHABv8BGwGAAv8BAScAAfcF/wE/AYAC/wEBJwAB8AX/AX8BgAL/KAABwAb/AYEC/wEBJwABgAH+Bf8BwQL/AQEoAAHABf8BwwL/AQEoAAGAAeQBPwb/AQErAAH+Bf8BASsAAfwF/wEBKwAB/AX/LAAB+AX/AQErAAHwBf8sAAHwBf8sAAHgBf8sAAHABf8sAAGABP8Bfy0ABP8BPy0AAfgD/wF/LQAB4AP/AX8tAAHgBP8tAAHABP8tAAGABP8BAS0AAf4D/wEBLQAB6AP/AQUtAAHAA/8BBy4AA/8BDy4AAf4C/wEPLgAB/gL/AR8uAAH8Av8BDy4AAfwC/wEPLgAB/AL/AR8uAAH+Av8BHy4AAfwC/wEfLgAB/AL/AQ8uAAH8Av8BHy4AAfgC/wEPLgAB+AL/AQcuAAHwAv8BAy4AAfAC/wEDLgABwAL/AQEuAAGAAf8Bfy8AAYAB/wF/MAAB/QEfMAAB8P8A/wD/AP8A/wD/AP8A/wA+AA==",
+    "landmarks": [
+        22,
+        29
+    ],
+    "recipes": [
+        "PheasantRoast",
+        "VeggieSalad"
+    ],
+    "reputation": 58,
+    "mastery": [],
+    "upgrades": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        7
+    ],
+    "staff": [
+        3,
+        2
+    ],
+    "stories": [],
+    "tutorial": 9601,
+    "playerName": "최현우",
+    "worldVersion": 2
+}

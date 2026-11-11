@@ -1,0 +1,87 @@
+{
+    "version": 1,
+    "date": 1,
+    "money": 2605,
+    "debt": 500000,
+    "phase": 3,
+    "revenue": 1605,
+    "served": 3,
+    "lost": 0,
+    "hasRestaurantCondition": true,
+    "restaurantCondition": 100,
+    "repairCost": 0,
+    "equippedWeapon": -1,
+    "storedWeapon": -1,
+    "time": 549.1277465820313,
+    "bag": [],
+    "storage": [
+        {
+            "id": 201,
+            "count": 4
+        },
+        {
+            "id": 103,
+            "count": 1
+        }
+    ],
+    "proficiency": [
+        {
+            "id": 102,
+            "count": 1
+        },
+        {
+            "id": 103,
+            "count": 1
+        }
+    ],
+    "discoveries": [
+        201,
+        101,
+        102,
+        103
+    ],
+    "revealedTiles": [],
+    "revealedAreas": [
+        {
+            "key": "Assets/Key/00.Scenes/KeyTestScene.unity/ShadowOverlay",
+            "positions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            ]
+        }
+    ],
+    "worldSeed": 502484592,
+    "fog": "/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AKUAASABATAAAfABBzAAAf4BHzAAAf4BPzAAAf8Bfy8AAYAC/y8AAYAC/y8AAcAC/y8AAcAC/wEBLgAB4AL/AQEuAAHgAv8BAS4AAeAC/y8AAfAC/wEBLgAB+AL/AQEuAAH8Av8BAS4AAf4C/wEBLgAD/wEBLgAD/wEBLQABgAP/AQEtAAHAA/8uAAHAA/8BAS0AAcAD/wEBLQABwAP/AQEtAAHAA/8BAS0AAeAD/wEBLQABwAP/AQEtAAHAA/8BAS0AAeAD/wEBLQAB4AP/AQEtAAHgA/8BAS0AAeAD/y4AAeAD/y4AAeAC/wF/LgAB4AL/AX8uAAHgAv8BPy4AAeAC/wEPLgAB4AL/AR8uAAHgAv8BHy4AAeAC/wEfLgAB4AL/AQ8uAAGAAv8BBy4AAYAC/wEHLgABgAL/AQMvAAL/AQEvAAH+Af8wAAHwAV8wAAGAAQv/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDCAA==",
+    "landmarks": [],
+    "recipes": [
+        "RabbitStew"
+    ],
+    "reputation": 56,
+    "mastery": [
+        "DeliciousMeat=2",
+        "PumkinOne=1"
+    ],
+    "upgrades": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "staff": [
+        0,
+        0
+    ],
+    "crew": [],
+    "applicants": [],
+    "staffPosts": 0,
+    "staffPostDay": -1,
+    "stories": [],
+    "tutorial": 25473,
+    "playerName": "조강수",
+    "worldVersion": 2
+}

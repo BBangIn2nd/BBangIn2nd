@@ -12,9 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
   m_Name: Lemon data
   m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
-  itemID: 2
-  itemName: Lemon
+  itemID: 105
+  itemName: "\uB808\uBAAC"
   itemDesc: yellow fruit
+  rarity: 0
+  purchasePrice: 50
+  gatheringMoneyChance: 0
+  gatheringMoneyMin: 0
+  gatheringMoneyMax: 0
   minigameData: {fileID: 11400000, guid: 59ae54aac3d6dd143b7b60274bb83262, type: 2}
   prefab: {fileID: 6195673658314120887, guid: 9a357ea3447004946a244eaa27ebf450, type: 3}
   sprite: {fileID: 21300048, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  habitat: 4
+  forageWeight: 7
+  appearsFromDay: 1

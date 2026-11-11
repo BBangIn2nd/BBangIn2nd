@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: FruitAde
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc232\uc18d \uacfc\uc77c \uc5d0\uc774\ub4dc"
+  description: "\ub124 \uac00\uc9c0 \uacfc\uc77c\uc744 \uacb9\uacb9\uc774 \ub2f4\uc740 \ud2b9\uc120 \uc74c\ub8cc."
+  sprite: {fileID: 21300120, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 3900
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: c0ed53630ae97be4450ff8c7906446e8, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: fef527ddadd5248a99de7718b150f41b, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 85f54dff8c11758439e308c37385669b, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 3edf5804e038d8e20ed08e66c55f18cb, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 11000
+  findableNote: 0
+  tier: 5
+  cookMethod: 8
+  glass: 6
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc81c\uc77c \uc608\uc05c \uc74c\ub8cc\uc694!"
+  - "\uacfc\uc77c \uc5d0\uc774\ub4dc \ud55c \uc794!"

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Curry
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uce74\ub808\ub77c\uc774\uc2a4"
+  description: "\uc7ac\ub8cc\ub97c \ud479 \ub053\uc778 \uce74\ub808."
+  sprite: {fileID: 21300104, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 1300
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 5c2a625a420d824699a4bbc3053557a0, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 8b8ef79a85c00a302710283842ea068a, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: e08c55f28e87bdf23fd0fb7b40425ee5, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 1812c366ad32d0caafe64910ee59af6d, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 900
+  findableNote: 1
+  tier: 4
+  cookMethod: 5
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uce74\ub808\ub77c\uc774\uc2a4 \uc8fc\uc138\uc694."

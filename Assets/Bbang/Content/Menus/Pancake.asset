@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Pancake
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud32c\ucf00\uc774\ud06c"
+  description: "\uc2dc\ub7fd\uc744 \ub4ec\ubfcd \uc62c\ub9b0 \ud32c\ucf00\uc774\ud06c."
+  sprite: {fileID: 21300128, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 850
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 183e80acef9f6b5a5b260bbeab1c85ff, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: d5d76ad4587f5ef22d74d6c29cbe1605, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 3
+  unlockPrice: 500
+  findableNote: 1
+  tier: 3
+  cookMethod: 6
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud32c\ucf00\uc774\ud06c\uc694!"

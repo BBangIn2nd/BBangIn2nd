@@ -1,0 +1,2 @@
+r16_result: 글자 24개 · 문제 0 · 겹침 1
+겹침 100x12: Markers/떠돌이 상인 Tag/Speech/Text "재료요? 그건 숲에서 직접 구하셔야죠."  <>  Markers/비둘기 부동산 Tag/Name/Text "비둘기 부동산"

@@ -1,0 +1,3 @@
+before: 검사한 프레임 800 · 색이 샌 프레임 185 · 문제 1곳
+장면: 타이틀, 설정열기, 전체소리-, 전체소리+, 효과음-, 효과음+, 배경소리-, 배경소리+
+[전체소리-] 프레임 343 ×1295 GameManager/Bbang UI/Pages/Document/Row :: 흑백 재질 아님(Default UI Material) Image Bbang 7/panel 색=FFFFFFFF

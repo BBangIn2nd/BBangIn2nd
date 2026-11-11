@@ -1,0 +1,167 @@
+{
+    "version": 1,
+    "date": 2,
+    "money": 6003930,
+    "debt": 500000,
+    "phase": 1,
+    "revenue": 2991,
+    "served": 6,
+    "lost": 0,
+    "hasRestaurantCondition": true,
+    "restaurantCondition": 100,
+    "repairCost": 0,
+    "equippedWeapon": -1,
+    "storedWeapon": -1,
+    "time": 590.8660278320313,
+    "bag": [],
+    "storage": [
+        {
+            "id": 136,
+            "count": 1
+        },
+        {
+            "id": 137,
+            "count": 1
+        },
+        {
+            "id": 101,
+            "count": 6
+        },
+        {
+            "id": 105,
+            "count": 1
+        },
+        {
+            "id": 201,
+            "count": 8
+        },
+        {
+            "id": 109,
+            "count": 1
+        },
+        {
+            "id": 203,
+            "count": 2
+        },
+        {
+            "id": 142,
+            "count": 2
+        },
+        {
+            "id": 122,
+            "count": 1
+        },
+        {
+            "id": 130,
+            "count": 1
+        }
+    ],
+    "proficiency": [
+        {
+            "id": 136,
+            "count": 1
+        },
+        {
+            "id": 100,
+            "count": 3
+        },
+        {
+            "id": 102,
+            "count": 3
+        },
+        {
+            "id": 105,
+            "count": 1
+        },
+        {
+            "id": 108,
+            "count": 1
+        },
+        {
+            "id": 106,
+            "count": 1
+        },
+        {
+            "id": 142,
+            "count": 2
+        },
+        {
+            "id": 109,
+            "count": 1
+        },
+        {
+            "id": 137,
+            "count": 1
+        },
+        {
+            "id": 130,
+            "count": 1
+        }
+    ],
+    "discoveries": [
+        136,
+        100,
+        102,
+        105,
+        201,
+        108,
+        106,
+        142,
+        122,
+        203,
+        109,
+        101,
+        137,
+        130
+    ],
+    "revealedTiles": [],
+    "revealedAreas": [
+        {
+            "key": "Assets/Key/00.Scenes/KeyTestScene.unity/ShadowOverlay",
+            "positions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            ]
+        }
+    ],
+    "worldSeed": 423544074,
+    "fog": "/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8AiwABgAH+AQEvAAGAAf8BBy8AAeAB/wEDLwAB8AH/AQ8vAAHwAf8BHy8AAfwB/wE/LwAB/AH/AT8vAAH+Af8BPy8AAf4B/wEfLwAC/wE/LwAC/wE/LgABgAL/AT8uAAGAAv8BHy4AAcAC/wEfLgABwAL/AR8uAAHAAv8BHy4AAfAC/wEPLgAB+AL/AT8uAAH4Av8Bfy4AAfwD/y4AAf4D/wEBLQAB/gP/AQMtAAH+A/8BAy0AAf4D/wEDLQAB/gP/AQctAAT/AQctAAH+A/8BBy0AAf4D/wEHLQAB/AP/AQMtAAH+A/8BAy0AAf4D/wEHLQAB/AP/AQEtAAH4A/8BAy0AAfAD/wEBLQAB4AP/AQEtAAHgA/8uAAHgA/8uAAHgAv8BPy4AAfAC/wF/LgAB8AL/AX8uAAHwA/8uAAHwAv8Bfy4AAf4D/y4ABP8tAAGABP8tAAHgA/8Bfy0AAfAE/y0AAfAE/wEBLAAB8AT/AQEsAAH4BP8BAywAAfgE/wEBLAAB+AT/AQMsAAH8BP8BAywAAfgE/wEDLAAB+AT/AQMsAAH4BP8BASwAAfgE/wEBLAAB8AT/AQEsAAHwBP8BASwAAfAE/y0AAfAD/wF/LQAB8AP/AX8tAAHwA/8Bfy0AAfgE/wEBLAAB/AT/AQUsAAH8BP8BBywABf8BDysAAYAF/wEfKwABgAX/AT8rAAHgBf8BPysAAeAF/wF/KwAB8AX/AX8rAAHgBv8rAAHwBv8rAAHwBv8BASoAAfAG/wEDKgAB+AP/AfMC/wEHKgAB8AP/AeEC/wEHKgAB8AP/AfMC/wEPKgAB8AP/AfcC/wEHKgAB8Ab/AQ8qAAHwA/8B+wL/AQ8qAAH4Bv8BDyoAAfAG/wEHKgAB8Ab/AQ8qAAHwBv8BByoAAcAG/wEHKgABwAb/AQcqAAGABv8BAysABv8BAysABv8rAAHABf8BfysAAcAF/wE/KwABwAX/AQ8rAAHABf8BAysAAeAF/wEBKwAB8AX/AQErAAHgBf8sAAHgBf8sAAHgBP8BfywAAeAE/wE/LAAB4AT/AQ8sAAHABP8BAywAAYAE/wEDLQAE/wEBLQAE/y4AAfgB9QH+AT8xAAEN/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AOUA",
+    "landmarks": [],
+    "recipes": [
+        "BlueberryPie",
+        "CornGrill",
+        "Fries",
+        "RabbitStew"
+    ],
+    "reputation": 64,
+    "mastery": [
+        "AppleJuice=1",
+        "AppleOne=1",
+        "CornGrill=1",
+        "PumkinJuice=1",
+        "PumkinOne=2"
+    ],
+    "upgrades": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "staff": [
+        0,
+        0
+    ],
+    "crew": [],
+    "applicants": [],
+    "staffPosts": 0,
+    "staffPostDay": -1,
+    "stories": [],
+    "tutorial": -1,
+    "playerName": "최현우",
+    "worldVersion": 2
+}

@@ -10,6 +10,30 @@ public class ItemDiscovery : MonoBehaviour {
 
    public event Action<int> OnDiscovered; //나중에 ui 스크립트에서 구독받고 실행
 
+   public static ItemDiscovery EnsureInstance() {
+      if (Instance == null) {
+         Instance = FindFirstObjectByType<ItemDiscovery>();
+         if (Instance == null) Instance = new GameObject("Item Discovery").AddComponent<ItemDiscovery>();
+      }
+      return Instance;
+   }
+
+   public int[] GetProgress() {
+      int[] progress = new int[discoveredIds.Count];
+      discoveredIds.CopyTo(progress);
+      return progress;
+   }
+
+   public void RestoreProgress(IEnumerable<int> progress) {
+      discoveredIds.Clear();
+      if (progress == null) return;
+      foreach (int id in progress) Discover(id);
+   }
+
+   public static void ResetProgress() {
+      if (Instance != null) Instance.discoveredIds.Clear();
+   }
+
    private void Awake() {
       if (Instance != null && Instance != this) {
          Destroy(gameObject);

@@ -1,0 +1,2 @@
+v14_book_explore: 글자 41개 · 문제 0 · 겹침 1
+겹침 20x16: Bounties/Rows/Bounty/Text "180"  <>  Left/오늘의 숲 · 맑은 날/Row/Text "오늘의 숲 · 맑은 날"

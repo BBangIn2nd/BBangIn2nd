@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: PhoenixOmelet
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubd88\uc0c8 \uc54c \uc624\ubbc8\ub81b"
+  description: "\ud55c \uc54c\ub85c \ub124 \uba85\uc774 \uba39\ub294 \uac70\ub300\ud55c \uc624\ubbc8\ub81b."
+  sprite: {fileID: 21300110, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 2400
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 1d808ec81ef50a3d1ff0e0b7e60d45df, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: d5d76ad4587f5ef22d74d6c29cbe1605, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 5
+  cookMethod: 6
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 1d808ec81ef50a3d1ff0e0b7e60d45df, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc18c\ubb38\ub09c \uc624\ubbc8\ub81b \uc8fc\uc138\uc694!"
+  - "\ubd88\uc0c8 \uc54c\uc774\uc694? \uadf8\uac78\ub85c!"

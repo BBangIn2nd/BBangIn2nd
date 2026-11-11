@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "date": 1,
+    "money": 1000,
+    "debt": 500000,
+    "phase": 0,
+    "revenue": 0,
+    "served": 0,
+    "lost": 0,
+    "hasRestaurantCondition": true,
+    "restaurantCondition": 100,
+    "repairCost": 0,
+    "equippedWeapon": -1,
+    "storedWeapon": -1,
+    "time": 482.13031005859377,
+    "bag": [],
+    "storage": [],
+    "proficiency": [],
+    "discoveries": [],
+    "revealedTiles": [],
+    "revealedAreas": [
+        {
+            "key": "Assets/Key/00.Scenes/KeyTestScene.unity/ShadowOverlay",
+            "positions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            ]
+        }
+    ],
+    "worldSeed": 367824574,
+    "fog": "/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wAnAAHwARcwAAH8Af8wAAH+Af8wAAL/AQMvAAL/AQMuAAHAAv8BBy4AAcAC/wEHLgAB4AL/AQ8uAAHgAv8BHy4AAcAC/wEfLgAB4AL/AR8uAAHgAv8BHy4AAeAC/wEfLgAB4AL/AR8uAAHgAv8BHy4AAeAC/wEPLgABwAL/AQ8uAAHAAv8BBy4AAYAC/wEDLwAC/wEBLwAB/gH/AQEvAAH+Af8wAAH4AT8wAAHAAQf/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDCAA==",
+    "landmarks": [],
+    "recipes": [],
+    "reputation": 50,
+    "mastery": [],
+    "upgrades": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "staff": [
+        0,
+        0
+    ],
+    "stories": [],
+    "tutorial": 1,
+    "playerName": "최현우",
+    "worldVersion": 2
+}

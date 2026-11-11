@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: HerbTea
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud5c8\ube0c\ucc28"
+  description: "\ub9c8\uc74c\uc774 \ud3b8\ud574\uc9c0\ub294 \ucc28."
+  sprite: {fileID: 21300006, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 350
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 1bb00714aae9d466150cd65eddc58aa1, type: 2}
+    count: 2
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 100
+  findableNote: 1
+  tier: 1
+  cookMethod: 8
+  glass: 4
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud5c8\ube0c\ucc28 \ud55c \uc794\uc774\uc694."

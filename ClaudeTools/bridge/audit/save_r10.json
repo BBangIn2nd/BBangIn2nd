@@ -1,0 +1,130 @@
+{
+    "version": 1,
+    "date": 2,
+    "money": 427478,
+    "debt": 500000,
+    "phase": 0,
+    "revenue": 528,
+    "served": 1,
+    "lost": 0,
+    "hasRestaurantCondition": true,
+    "restaurantCondition": 100,
+    "repairCost": 0,
+    "equippedWeapon": -1,
+    "storedWeapon": -1,
+    "time": 480.0,
+    "bag": [],
+    "storage": [
+        {
+            "id": 107,
+            "count": 1
+        },
+        {
+            "id": 136,
+            "count": 2
+        }
+    ],
+    "proficiency": [
+        {
+            "id": 107,
+            "count": 1
+        },
+        {
+            "id": 136,
+            "count": 1
+        },
+        {
+            "id": 109,
+            "count": 2
+        }
+    ],
+    "discoveries": [
+        107,
+        136,
+        109
+    ],
+    "revealedTiles": [],
+    "revealedAreas": [
+        {
+            "key": "Assets/Key/00.Scenes/KeyTestScene.unity/ShadowOverlay",
+            "positions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            ]
+        }
+    ],
+    "worldSeed": 480940507,
+    "fog": "/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8AXwABKDEAAf8wAAGAAf8BAS8AAeAB/wEDLwAB8AH/AQcuAAEgAf0B/wEPLgAB5AL/AQ8uAAH8Av8BDy4AA/8BHy0AAYAD/wEPLQABwAP/AR8tAAHAA/8BDy0AAeAD/wE/LQABwAP/AT8tAAHgA/8BHy0AAeAD/wEfLQAB4AP/AT8tAAHgA/8Bfy0AAeAE/y0AAeAE/wEBLAABwAT/AQEsAAHABP8BASwAAYAE/wEDLQAE/wEDLQAE/wEDLQAE/wEDLQAB/AP/AQEtAAH4A/8BAS0AAfgD/wEBLQAB8AL/AX8uAAHwAv8Bfy4AAeAC/wEfLgABwAL/AQIuAAHAAf8BfzAAAf8BHzAAAf8BDzAAAfABAv8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/gA=",
+    "landmarks": [],
+    "recipes": [],
+    "reputation": 52,
+    "mastery": [],
+    "upgrades": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        7
+    ],
+    "staff": [
+        1,
+        1
+    ],
+    "crew": [
+        {
+            "id": 1,
+            "name": "도토리",
+            "role": 1,
+            "pace": 4,
+            "taste": 4,
+            "charm": 2,
+            "look": 2
+        },
+        {
+            "id": 5,
+            "name": "기장",
+            "role": 0,
+            "pace": 4,
+            "taste": 3,
+            "charm": 4,
+            "look": 12
+        }
+    ],
+    "applicants": [
+        {
+            "id": 19,
+            "name": "호떡",
+            "role": 0,
+            "pace": 3,
+            "taste": 1,
+            "charm": 4,
+            "look": 2
+        },
+        {
+            "id": 20,
+            "name": "옥수",
+            "role": 0,
+            "pace": 2,
+            "taste": 2,
+            "charm": 3,
+            "look": 14
+        },
+        {
+            "id": 21,
+            "name": "모찌",
+            "role": 0,
+            "pace": 4,
+            "taste": 3,
+            "charm": 2,
+            "look": 25
+        }
+    ],
+    "stories": [],
+    "tutorial": 8577,
+    "playerName": "최현우",
+    "worldVersion": 2
+}

@@ -10,22 +10,23 @@ namespace Key._01.Scripts.UI {
         [SerializeField] private Button goNightButton;
 
         private void Awake() {
-            goNightButton.onClick.AddListener(GoNight);
+            if (goNightButton != null) goNightButton.onClick.AddListener(GoNight);
             gameObject.SetActive(false);
         }
 
         public void Show(int loseMoneyAmount) {
-            loseMoneyText.text = $"{loseMoneyAmount:N0} 코인을 잃었습니다.";
+            if (loseMoneyText != null)
+                loseMoneyText.text = "가방에 있던 재료를 잃었습니다.\n소지금과 보관한 재료는 그대로입니다.";
             gameObject.SetActive(true);
         }
 
         private void GoNight() {
             GameManager.Instance.ResumeGame();
-            SceneManager.LoadScene("NightScene");
+            GameManager.Instance.EnterPreparation();
         }
 
         private void OnDestroy() {
-            goNightButton.onClick.RemoveListener(GoNight);
+            if (goNightButton != null) goNightButton.onClick.RemoveListener(GoNight);
         }
     }
 }

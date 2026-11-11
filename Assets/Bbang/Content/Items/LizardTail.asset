@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
+  m_Name: LizardTail
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
+  itemID: 204
+  itemName: "\ub3c4\ub9c8\ubc40 \uaf2c\ub9ac\uc0b4"
+  itemDesc: "\ubd88\uc5d0 \uac15\ud574 \uc624\ub798 \uad6c\uc6cc\ub3c4 \ucd09\ucd09\ud574\uc694."
+  rarity: 1
+  purchasePrice: 150
+  gatheringMoneyChance: 0.05
+  gatheringMoneyMin: 10
+  gatheringMoneyMax: 40
+  minigameData: {fileID: 0}
+  prefab: {fileID: 0}
+  sprite: {fileID: 21300096, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  habitat: 0
+  forageWeight: 0
+  appearsFromDay: 1
+  gatherStyle: 0

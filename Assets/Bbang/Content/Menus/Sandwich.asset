@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Sandwich
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc0cc\ub4dc\uc704\uce58"
+  description: "\uc18d\uc774 \uaf49 \ucc2c \uc0cc\ub4dc\uc704\uce58."
+  sprite: {fileID: 21300132, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 750
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 183e80acef9f6b5a5b260bbeab1c85ff, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 7817f8af1e095520465a261c7c521e5c, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 400
+  findableNote: 1
+  tier: 2
+  cookMethod: 9
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc0cc\ub4dc\uc704\uce58 \ud558\ub098 \uc2f8 \uc8fc\uc138\uc694."

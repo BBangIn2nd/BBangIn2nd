@@ -5,7 +5,8 @@ namespace Key._01.Scripts.Plant {
         [SerializeField] private SafePlantDataSO data;
 
         private void Awake() {
-            GetComponentInChildren<SpriteRenderer>().sprite = data.sprite;
+            SpriteRenderer sprite = GetComponentInChildren<SpriteRenderer>();
+            if (sprite != null && data != null) sprite.sprite = data.sprite;
         }
     }
 }

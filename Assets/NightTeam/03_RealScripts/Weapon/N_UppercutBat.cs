@@ -9,9 +9,6 @@ namespace NightTeam._03_RealScripts.Weapon
 {
     public class N_UppercutBat : MonoBehaviour, IWeapon, N_IInteractable
     {
-        [SerializeField] private float distance = 1f;
-        [SerializeField] private float distanceY = 0.55f;
-
         private int _test = 0;
         
         private const float SwingHeight = -0.4f;
@@ -30,36 +27,31 @@ namespace NightTeam._03_RealScripts.Weapon
         private N_ImpactFeedback _feedback;
         private TrailRenderer _trail;
         private Sequence _swing;
-        private Vector3 _restPosition;
+        private N_WeaponAimRecovery _aimRecovery;
         private Quaternion _restRotation;
         private bool _equipped;
 
-        public bool CanInteract { get; private set; } = true;
+        public bool CanInteract => false;
         public bool IsAttacking { get; private set; }
 
         public void Equip(N_ModuleOwner owner)
         {
-            CanInteract = false;
             _equipped = true;
             transform.localScale = Vector3.one;
-            transform.localPosition = new Vector3(0f, 0.55f, 0f);
+            transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.Euler(-30f, 0f, -12f);
-            _restPosition = transform.localPosition;
             _restRotation = transform.localRotation;
+            _aimRecovery = new N_WeaponAimRecovery(transform, owner, _restRotation);
             foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
             CreateBat();
             _feedback = GetComponent<N_ImpactFeedback>();
             if (_feedback == null) _feedback = gameObject.AddComponent<N_ImpactFeedback>();
+            _aimRecovery.RestoreAim();
         }
 
         public void Interact(N_ModuleOwner owner)
         {
-            if (!CanInteract) return;
-            var holder = owner.GetModule<N_AttackHoldModule>();
-            if (holder == null) return;
-            if (!holder.GetWeapon(gameObject)) return;
-            CanInteract = false;
-            Destroy(gameObject);
+            // 진상 이벤트에서만 장착합니다. 바닥 무기는 직접 줍지 않습니다.
         }
 
         public void Attack(N_ModuleOwner owner)
@@ -80,17 +72,17 @@ namespace NightTeam._03_RealScripts.Weapon
             _swing.AppendInterval(impactPause);
             _swing.Append(transform.DORotateQuaternion(HorizontalPose(aim, 85f), swingTime * 0.5f).SetEase(Ease.OutCubic));
             _swing.AppendCallback(() => _trail.emitting = false);
-            _swing.Append(transform.DOLocalMove(_restPosition, recoveryTime).SetEase(Ease.OutCubic));
-            _swing.Join(transform.DOLocalRotateQuaternion(_restRotation, recoveryTime).SetEase(Ease.OutQuad));
+            _aimRecovery.AppendTo(_swing, recoveryTime);
             _swing.OnComplete(RestorePose);
         }
 
         public void FaceAim(N_ModuleOwner owner, Vector3 direction)
         {
             if (!_equipped || IsAttacking) return;
-            transform.position = owner.transform.position + direction * 0.75f + Vector3.up * 0.55f;
-            transform.rotation = Quaternion.LookRotation(direction) * _restRotation;
+            _aimRecovery.ApplyAim(direction);
         }
+
+        private void LateUpdate() => _aimRecovery?.Tick();
 
         private static Quaternion HorizontalPose(Quaternion aim, float yaw) =>
             aim * Quaternion.AngleAxis(yaw, Vector3.up) * Quaternion.Euler(90f, 0f, 0f);
@@ -108,8 +100,7 @@ namespace NightTeam._03_RealScripts.Weapon
             _swing = DOTween.Sequence().SetLink(gameObject);
             _swing.Append(transform.DORotateQuaternion(HorizontalPose(aim, 85f), 0.12f).SetEase(Ease.OutQuad));
             _swing.AppendCallback(() => _trail.emitting = false);
-            _swing.Append(transform.DOLocalMove(_restPosition, 0.1f));
-            _swing.Join(transform.DOLocalRotateQuaternion(_restRotation, 0.1f));
+            _aimRecovery.AppendTo(_swing, 0.1f);
             _swing.OnComplete(RestorePose);
             return true;
         }
@@ -187,11 +178,7 @@ namespace NightTeam._03_RealScripts.Weapon
 
         private void RestorePose()
         {
-            if (_equipped)
-            {
-                transform.localPosition = _restPosition;
-                transform.localRotation = _restRotation;
-            }
+            _aimRecovery?.RestoreAim();
             if (_trail != null) { _trail.emitting = false; _trail.Clear(); }
             IsAttacking = false;
             _swing = null;

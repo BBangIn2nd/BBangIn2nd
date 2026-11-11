@@ -12,12 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
   m_Name: WatermeloneTomato
   m_EditorClassIdentifier: Assembly-CSharp::MenuSO
-  menuName: WatermeloneTomato
-  price: 2
+  menuName: "\uc218\ubc15 \ud654\ucc44"
+  description: "\uc218\ubc15\uacfc \ud1a0\ub9c8\ud1a0\ub97c \ub744\uc6b4 \ud654\ucc44."
+  sprite: {fileID: 4022604101939813366, guid: 272a851863ec01a4db7f598d5b3f02ee, type: 3}
+  price: 550
   rank: 0
-  itemSOList:
-  - {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
-  - {fileID: 11400000, guid: 9d7851a29164e6c43bd606fb33119e9c, type: 2}
+  recipe:
+  - item: {fileID: 11400000, guid: 9d7851a29164e6c43bd606fb33119e9c, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 0
+  findableNote: 1
+  tier: 1
+  cookMethod: 8
+  glass: 7
   prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
   enemyChat:
-  - "\uC218\uBC15 \uD654\uCC44 \uD558"
+  - "\uc2dc\uc6d0\ud55c \ud654\ucc44 \uc8fc\uc138\uc694."
+  - "\ub354\uc6cc\uc694\u2026 \ud654\ucc44\uc694!"

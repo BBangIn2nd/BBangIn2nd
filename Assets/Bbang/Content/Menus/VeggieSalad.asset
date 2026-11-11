@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: VeggieSalad
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ucc44\uc18c \uc0d0\ub7ec\ub4dc"
+  description: "\uc544\uc0ad\ud55c \ucc44\uc18c \uc0d0\ub7ec\ub4dc."
+  sprite: {fileID: 21300082, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 650
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 7817f8af1e095520465a261c7c521e5c, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: e08c55f28e87bdf23fd0fb7b40425ee5, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 300
+  findableNote: 1
+  tier: 2
+  cookMethod: 1
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc0d0\ub7ec\ub4dc \ud558\ub098\uc694."
+  - "\uac00\ubccd\uac8c \uba39\uace0 \uc2f6\uc5b4\uc694."

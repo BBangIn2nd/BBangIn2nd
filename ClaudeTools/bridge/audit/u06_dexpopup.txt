@@ -1,0 +1,5 @@
+u06_dexpopup: 글자 185개 · 문제 0 · 겹침 4
+겹침 49x17: Content/Grid/Dex/Text "???"  <>  Dex Popup/Row/Titles/Text "아직 손에 넣어 본 적 없는 재료예요."
+겹침 51x17: Content/Grid/Dex/Text "???"  <>  Dex Popup/Row/Titles/Text "아직 손에 넣어 본 적 없는 재료예요."
+겹침 19x27: Content/Grid/Dex/Text "???"  <>  Pages/Dex Popup/Row/Text "숙련도 0/10"
+겹침 18x9: Content/Grid/Dex/Text "★"  <>  Pages/Dex Popup/Row/Text "이 재료로 만드는 요리"

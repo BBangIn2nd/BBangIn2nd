@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: MidnightLatte
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud55c\ubc24 \ub77c\ub5bc"
+  description: "\uc6b0\uc720\uc5d0 \uadf8\ub9bc\uc790 \uba39\ubb3c\uacfc \uafc0\uc744 \ud480\uc5c8\ub2e4. \uac70\ud488 \uc704\ub85c \ub208\uc774 \ub72c\ub2e4."
+  sprite: {fileID: 21300010, guid: 97a157de9f494397a1516884538fc82f, type: 3}
+  price: 4200
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 9a5a97a4148996aaa0732a26b6e4dea3, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: d5d76ad4587f5ef22d74d6c29cbe1605, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 87b0de6e4bb34cdc3d4c68cd910702c7, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 0
+  findableNote: 0
+  tier: 6
+  cookMethod: 8
+  glass: 2
+  unlockOnFind: {fileID: 11400000, guid: 9a5a97a4148996aaa0732a26b6e4dea3, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ud55c\ubc24 \ub77c\ub5bc \ud55c \uc794\uc774\uc694."

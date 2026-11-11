@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: FireSkewer
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubd88\uaf43 \ub3c4\ub9c8\ubc40 \uaf2c\uce58"
+  description: "\ubd88\uaf43 \uace0\ucd94\ub97c \ubc1c\ub77c \uc22f\ubd88\uc5d0 \uad6c\uc6b4 \uaf2c\uce58."
+  sprite: {fileID: 21300106, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1300
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: e0c8e16f605c0d998b185da5fb5ed6f1, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 33e09e59c9e367755d726d69906a2564, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 4
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 33e09e59c9e367755d726d69906a2564, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub9e4\uc6b4 \uaf2c\uce58 \uc788\uc5b4\uc694?"
+  - "\ubd88\uaf43 \uaf2c\uce58 \ud558\ub098!"

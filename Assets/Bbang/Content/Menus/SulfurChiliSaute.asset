@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: SulfurChiliSaute
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uc720\ud669 \uaf43 \ubd88\uace0\ucd94 \ubcf6\uc74c"
+  description: "\ucf54\ub05d\uc774 \ucc21\ud55c \uaf43\uc78e\uacfc \ubd88\uaf43 \uace0\ucd94\ub97c \uc13c \ubd88\uc5d0 \ubcf6\uc558\ub2e4."
+  sprite: {fileID: 21300002, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 1350
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: d9ce856104c2e3d6ea9eab8364da5dc9, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 33e09e59c9e367755d726d69906a2564, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 3
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: d9ce856104c2e3d6ea9eab8364da5dc9, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub9f5\uace0 \ud5a5\uae0b\ud55c \uac78\ub85c\uc694!"

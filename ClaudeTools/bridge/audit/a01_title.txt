@@ -1,0 +1,2 @@
+a01_title: 글자 9개 · 문제 1 · 겹침 0
+Title Panel/Content/Logo/Text "빵소매트릭" size=104 :: 칸밖 -115x15

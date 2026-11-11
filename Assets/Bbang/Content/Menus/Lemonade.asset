@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Lemonade
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ub808\ubaa8\ub124\uc774\ub4dc"
+  description: "\ud1a1 \uc3d8\ub294 \ub808\ubaac \uc74c\ub8cc."
+  sprite: {fileID: 21300120, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 450
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 85f54dff8c11758439e308c37385669b, type: 2}
+    count: 2
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 0
+  findableNote: 1
+  tier: 1
+  cookMethod: 8
+  glass: 1
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ub808\ubaa8\ub124\uc774\ub4dc \ud558\ub098\uc694!"
+  - "\uc0c1\ud07c\ud55c \uac70 \uc8fc\uc138\uc694."

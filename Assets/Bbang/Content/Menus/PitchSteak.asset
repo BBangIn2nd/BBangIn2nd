@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: PitchSteak
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\uce60\ud751 \uc2a4\ud14c\uc774\ud06c"
+  description: "\uc790\uc815\uc758 \ubc24 \uc9d0\uc2b9 \uace0\uae30\ub97c \ud654\uc0b0 \uc18c\uae08\ub9cc \uccd0\uc11c \uad6c\uc6e0\ub2e4. \uc774 \uc232\uc5d0\uc11c \uac00\uc7a5 \ube44\uc2fc \uc811\uc2dc."
+  sprite: {fileID: 21300012, guid: 97a157de9f494397a1516884538fc82f, type: 3}
+  price: 18000
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 3c459d77caf72f139fc8fc953533423d, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 9a5a97a4148996aaa0732a26b6e4dea3, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: a638679dc5f261ba6a042318150105f0, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 6
+  cookMethod: 4
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 3c459d77caf72f139fc8fc953533423d, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc81c\uc77c \uae4c\ub9e3\uace0 \uc81c\uc77c \ube44\uc2fc \uac70\uc694."
+  - "\uce60\ud751 \uc2a4\ud14c\uc774\ud06c\u2026 \uc815\ub9d0 \uc788\uc5b4\uc694?"

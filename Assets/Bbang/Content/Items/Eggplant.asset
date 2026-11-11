@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db21d8f37d450394e56440bd0464b9, type: 3}
+  m_Name: Eggplant
+  m_EditorClassIdentifier: Assembly-CSharp::Key._01.Scripts.Item.ItemSO
+  itemID: 134
+  itemName: "\uac00\uc9c0"
+  itemDesc: "\uc724\uae30 \ub098\ub294 \ubcf4\ub78f\ube5b \uac00\uc9c0."
+  rarity: 0
+  purchasePrice: 50
+  gatheringMoneyChance: 0.05
+  gatheringMoneyMin: 10
+  gatheringMoneyMax: 40
+  minigameData: {fileID: 0}
+  prefab: {fileID: 0}
+  sprite: {fileID: 21300008, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  habitat: 8
+  forageWeight: 6
+  appearsFromDay: 3
+  gatherStyle: 1

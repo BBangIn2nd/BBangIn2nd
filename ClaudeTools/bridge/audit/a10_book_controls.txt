@@ -1,0 +1,10 @@
+a10_book_controls: 글자 48개 · 문제 7 · 겹침 2
+Exploration HUD/Bag/Bag Label/Text "0/6" size=22 :: 틀밖[Bag Label] L-33 R-7 B3 T5
+Document/Row/Button 조리법/Label "조리법" size=22 :: 틀밖[Button 조리법] L-50 R-15 B2 T5
+Document/Row/Button 도감/Label "도감" size=22 :: 틀밖[Button 도감] L-49 R-15 B2 T5
+Document/Row/Button 탐험/Label "탐험" size=22 :: 틀밖[Button 탐험] L-49 R-15 B2 T5
+Document/Row/Button 조작/Label "조작" size=22 :: 틀밖[Button 조작] L-49 R-15 B2 T5
+Scroll/Content/Row/Text "밤: 들고 있는 요리 버리기" size=26 :: 틀밖[Scroll] L-53 R-739 B49 T-575
+Scroll/Content/Row/Text "메뉴 열기 · 닫기" size=26 :: 틀밖[Scroll] L-72 R-824 B101 T-627
+겹침 43x18: Bounties/Rows/Bounty/Text "250"  <>  Content/Row/Key Shift/Text "Shift"
+겹침 13x9: Bounties/Rows/Bounty/Text "180"  <>  Content/Row/Key E/Text "E"

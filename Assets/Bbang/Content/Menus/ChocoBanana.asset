@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: ChocoBanana
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ucd08\ucf54 \ubc14\ub098\ub098"
+  description: "\uac13 \ubcf6\uc740 \uce74\uce74\uc624\ub97c \ub179\uc5ec \ubc14\ub098\ub098\uc5d0 \uc785\ud614\ub2e4."
+  sprite: {fileID: 21300012, guid: 401c7132cb18fc0d95dfa908b8c886ba, type: 3}
+  price: 1800
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 6495f8ad21fe8382ef3ea09c85ad4dfb, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 6505cc6d164412cb2f6ecb4965c85925, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 1
+  unlockPrice: 0
+  findableNote: 0
+  tier: 4
+  cookMethod: 9
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: 6505cc6d164412cb2f6ecb4965c85925, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ucd08\ucf54 \ubc14\ub098\ub098 \ud558\ub098\uc694!"

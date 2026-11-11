@@ -1,0 +1,3 @@
+b19_cook10: 글자 20개 · 문제 0 · 겹침 2
+겹침 39x25: HUD/Service HUD/Button 영업 준비로/Label "영업 준비로"  <>  Talk Box/Texts/Row/Text "Esc 튜토리얼 건너뛰기   ·   다음"
+겹침 34x22: Service HUD/Button 영업 준비로/Key Esc/Text "Esc"  <>  Talk Box/Texts/Row/Text "Esc 튜토리얼 건너뛰기   ·   다음"

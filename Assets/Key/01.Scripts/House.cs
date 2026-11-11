@@ -16,6 +16,7 @@ namespace Key._01.Scripts {
         private Tween _fadeTween;
 
         private void Awake() {
+            if (questionUI == null) return;
             _txt = questionUI.GetComponentInChildren<TextMeshProUGUI>();
             _questionCanvasGroup = questionUI.GetComponent<CanvasGroup>();
             if (_questionCanvasGroup == null)
@@ -23,8 +24,12 @@ namespace Key._01.Scripts {
         }
 
         public void Interact(PlayerInventory inventory) {
+            if (GameFlowHUD.Instance != null) {
+                GameFlowHUD.Instance.ConfirmReturnHome();
+                return;
+            }
             _fadeTween?.Kill();
-            _txt.text = "채집을 그만하시겠습니까? 밤이 됩니다.";
+            _txt.text = "식당으로 돌아가 준비할까요? 영업은 준비를 마친 뒤 직접 시작합니다.";
             questionUI.SetActive(true);
             _questionCanvasGroup.alpha = 1f;
             _questionCanvasGroup.interactable = true;
@@ -46,7 +51,7 @@ namespace Key._01.Scripts {
         }
 
         private void GoNight() {
-            SceneManager.LoadScene(1);
+            GameManager.Instance.EnterPreparation();
         }
 
         private void OnDestroy() {

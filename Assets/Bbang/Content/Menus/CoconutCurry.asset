@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: CoconutCurry
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ucf54\ucf54\ub11b \uce74\ub808"
+  description: "\ucf54\ucf54\ub11b \uc999\uc73c\ub85c \ubd80\ub4dc\ub7fd\uac8c \ub053\uc778 \uce74\ub808."
+  sprite: {fileID: 21300120, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1500
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: f7b0e128a9eed39ebd4bc3c5f8d3af49, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 5c2a625a420d824699a4bbc3053557a0, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: e08c55f28e87bdf23fd0fb7b40425ee5, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 5
+  glass: 0
+  unlockOnFind: {fileID: 11400000, guid: f7b0e128a9eed39ebd4bc3c5f8d3af49, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc21c\ud55c \uce74\ub808 \uc788\uc5b4\uc694?"

@@ -12,13 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
   m_Name: DeliciousMeat
   m_EditorClassIdentifier: Assembly-CSharp::MenuSO
-  menuName: DeliciousMeat
-  price: 2
+  menuName: "\uace0\uae30\uad6c\uc774"
+  description: "\uc22f\ubd88 \ud5a5 \uac00\ub4dd\ud55c \uace0\uae30."
+  sprite: {fileID: 21300080, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 450
   rank: 0
-  itemSOList:
-  - {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+  recipe:
+  - item: {fileID: 11400000, guid: e1a2545eab53f4b4e98b3f173f02172d, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 0
+  findableNote: 1
+  tier: 1
+  cookMethod: 4
+  glass: 0
   prefab: {fileID: 8014762031946178135, guid: 2eb3bb23f075b8849bbf26909eecaf49, type: 3}
   enemyChat:
-  - "\uACE0\uAE30 \uD558\uB098\n\uAD6C\uC6CC\uC8FC\uC138\uC694."
-  - "\uACE0\uAE30 \uAD6C\uC6CC\uC8FC\uC138\uC694."
-  - "\uC0AC\uC7A5\uB2D8\n\uACE0\uAE30 \uAD6C\uC6CC\uC8FC\uC138\uC694."
+  - "\uace0\uae30 \uad6c\uc6cc \uc8fc\uc138\uc694!"
+  - "\ubc30\uace0\ud30c\uc694. \uace0\uae30\uc694!"

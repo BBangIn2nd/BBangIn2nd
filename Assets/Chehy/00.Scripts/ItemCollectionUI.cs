@@ -14,11 +14,13 @@ namespace Chehy._00.Scripts
 
         public void Refresh(ItemSO item, bool discovered)
         {
-            nameText.text = discovered ? item.itemName : "???";
-            descriptionText.text = discovered ? item.itemDesc : "???";
-
-            itemImage.sprite = discovered ? item.sprite : null;
-            itemImage.enabled = discovered && item.sprite != null;
+            if (item == null) return;
+            if (nameText != null) nameText.text = discovered ? item.DisplayName : "???";
+            if (descriptionText != null) descriptionText.text = discovered ? item.itemDesc : "???";
+            if (itemImage != null) {
+                itemImage.sprite = discovered ? item.Icon : null;
+                itemImage.enabled = discovered && itemImage.sprite != null;
+            }
         }
     }
 }

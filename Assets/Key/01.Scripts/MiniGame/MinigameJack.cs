@@ -2,6 +2,7 @@
 using Key._01.Scripts.Player;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Key._01.Scripts.MiniGame {
     public class MinigameJack : AbstractMinigame {
@@ -33,6 +34,26 @@ namespace Key._01.Scripts.MiniGame {
             if (_currentText == null)
                 throw new MissingReferenceException($"{name}: Current Text가 연결되지 않았습니다.");
             _inputHandler = player.GetComponent<PlayerInputHandler>();
+            var settings = Resources.Load<GameFlowSettingsSO>("Bbang/GameFlowSettings");
+            if (settings != null && settings.font != null) _currentText.font = settings.font;
+            _currentText.color = Color.white;
+            _currentText.alignment = TextAlignmentOptions.Center;
+            _currentText.fontSize = 44f;
+            _currentText.enableAutoSizing = true;
+            _currentText.fontSizeMin = 28f;
+            _currentText.fontSizeMax = 44f;
+            _currentText.raycastTarget = false;
+            _currentText.rectTransform.anchoredPosition = Vector2.zero;
+            _currentText.rectTransform.sizeDelta = new Vector2(600f, 300f);
+            Image background = _currentText.transform.parent != null
+                ? _currentText.transform.parent.GetComponent<Image>() : null;
+            if (background != null) {
+                background.color = new Color(0.06f, 0.10f, 0.14f, 0.97f);
+                foreach (Button button in background.GetComponentsInChildren<Button>(true)) {
+                    TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+                    if (label != null) label.color = Color.black;
+                }
+            }
         }
 
         protected override void OnEnable() {
@@ -40,11 +61,12 @@ namespace Key._01.Scripts.MiniGame {
 
             int skillLevel = player.SkillLevelCompo.GetSkillLevel(_interactable.ItemData);
             _currentPerClick = perClick + perClickIncreasePerLevel * skillLevel;
+            if (player.SkillLevelCompo.IsMastered(_interactable.ItemData)) _currentPerClick = max;
             _currentMinusPerFrame = Mathf.Max(0f, minusPerFrame - minusPerFrameDecreasePerLevel * skillLevel);
             _isCleared = false;
             _isStarted = false;
 
-            _currentText.text = current.ToString("000.00");
+            RefreshPrompt();
             _inputHandler.Space += OnSpaceKeyPressed;
         }
         
@@ -55,13 +77,19 @@ namespace Key._01.Scripts.MiniGame {
             current -= _currentMinusPerFrame * Time.deltaTime;
 
             if (_isStarted && current <= 0) {
+                GameManager.Instance?.Notify("채집이 멈췄어요. E로 다시 도전할 수 있어요.");
                 StopGame();
             }
-            _currentText.text = current.ToString("000.00");
+            RefreshPrompt();
+        }
+
+        private void RefreshPrompt() {
+            string remaining = timeLimit > 0f ? $" · {Mathf.CeilToInt(currentTime)}초 남음" : string.Empty;
+            _currentText.text = $"{_interactable.ItemData.DisplayName} 채집\nSPACE 연타\n{Mathf.CeilToInt(current)} / {Mathf.CeilToInt(max)}{remaining}\n<size=70%>ESC 취소</size>";
         }
 
         private void OnSpaceKeyPressed() {
-            if (!isPlaying || _isCleared) return;
+            if (!isPlaying || _isCleared || Time.timeScale == 0f) return;
             if (!_isStarted) _isStarted = true;
 
             current += _currentPerClick;
@@ -73,7 +101,7 @@ namespace Key._01.Scripts.MiniGame {
                     return;
                 }
 
-                _currentText.text = "Clear!!!";
+                _currentText.text = "채집 완료";
                 StopGame();
             }
         }

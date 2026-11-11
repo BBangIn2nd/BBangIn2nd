@@ -1,0 +1,9 @@
+a09_book_explore: 글자 41개 · 문제 7 · 겹침 1
+Exploration HUD/Bag/Bag Label/Text "0/6" size=22 :: 틀밖[Bag Label] L-33 R-7 B3 T5
+Document/Row/Button 조리법/Label "조리법" size=22 :: 틀밖[Button 조리법] L-50 R-15 B2 T5
+Document/Row/Button 도감/Label "도감" size=22 :: 틀밖[Button 도감] L-49 R-15 B2 T5
+Document/Row/Button 탐험/Label "탐험" size=22 :: 틀밖[Button 탐험] L-49 R-15 B2 T5
+Document/Row/Button 조작/Label "조작" size=22 :: 틀밖[Button 조작] L-49 R-15 B2 T5
+Left/숲의 옛이야기 · 0조각/Row/Text "허수아비" size=22 :: 틀밖[Scroll] L-30 R-968 B42 T-572
+Left/숲의 옛이야기 · 0조각/Row/Text "아직 몰라요" size=22 :: 틀밖[Scroll] L-414 R-560 B42 T-572
+겹침 20x16: Bounties/Rows/Bounty/Text "180"  <>  Left/오늘의 숲 · 맑은 날/Row/Text "오늘의 숲 · 맑은 날"

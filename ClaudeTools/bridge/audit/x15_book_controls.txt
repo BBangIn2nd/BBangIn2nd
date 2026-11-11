@@ -1,0 +1,2 @@
+x15_book_controls: 글자 48개 · 문제 0 · 겹침 1
+겹침 43x14: Bounties/Rows/Bounty/Text "250"  <>  Content/Row/Key Shift/Text "Shift"

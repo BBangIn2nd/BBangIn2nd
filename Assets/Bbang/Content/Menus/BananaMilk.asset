@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: BananaMilk
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ubc14\ub098\ub098 \uc6b0\uc720"
+  description: "\ubcd1\uc9f8 \ub4e4\uace0 \ub9c8\uc2dc\ub294 \ub2ec\ucf64\ud55c \uc6b0\uc720."
+  sprite: {fileID: 21300118, guid: cc19d65bd73a00a53212cb940f8ddcb7, type: 3}
+  price: 1100
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: 6495f8ad21fe8382ef3ea09c85ad4dfb, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: d5d76ad4587f5ef22d74d6c29cbe1605, type: 2}
+    count: 1
+  itemSOList: []
+  cookingSeconds: 3
+  station: 4
+  unlockPrice: 0
+  findableNote: 0
+  tier: 3
+  cookMethod: 8
+  glass: 5
+  unlockOnFind: {fileID: 11400000, guid: 6495f8ad21fe8382ef3ea09c85ad4dfb, type: 2}
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\ubc14\ub098\ub098 \uc6b0\uc720\uc694!"

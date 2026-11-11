@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe7e9135abd14397ffc0062eff021, type: 3}
+  m_Name: Spaghetti
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSO
+  menuName: "\ud1a0\ub9c8\ud1a0 \uc2a4\ud30c\uac8c\ud2f0"
+  description: "\uc0c8\ucf64\ud55c \ud1a0\ub9c8\ud1a0 \uc2a4\ud30c\uac8c\ud2f0."
+  sprite: {fileID: 21300108, guid: 7008c94b2b80b9a428550c957ecf47f8, type: 3}
+  price: 950
+  rank: 0
+  recipe:
+  - item: {fileID: 11400000, guid: b14ee2def74ddec07ad9f04844d35050, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 325b6b25095cdbb4cbccfeeda3742409, type: 2}
+    count: 2
+  itemSOList: []
+  cookingSeconds: 3
+  station: 2
+  unlockPrice: 600
+  findableNote: 1
+  tier: 3
+  cookMethod: 5
+  glass: 0
+  prefab: {fileID: 0}
+  enemyChat:
+  - "\uc2a4\ud30c\uac8c\ud2f0 \ud558\ub098\uc694."

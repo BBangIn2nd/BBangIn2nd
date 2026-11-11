@@ -17,7 +17,9 @@ namespace NightTeam._03_RealScripts.InteractObject.FoodBox
         
         public void Interact(N_ModuleOwner owner)
         {
-            if (!owner.GetModule<N_HoldModule>().CanPickUp) return;
+            if (!CanInteract || owner == null) return;
+            N_HoldModule hold = owner.GetModule<N_HoldModule>();
+            if (hold == null || (!hold.CanPickUp && hold.HoldingMenu == null)) return;
             OnInteract?.Invoke(itemList);
             StartCoroutine(CanInteractCoroutine());
         }

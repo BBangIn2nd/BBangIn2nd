@@ -2,15 +2,23 @@ using UnityEngine;
 
 public class CoinManager : MonoBehaviour
 {
-    public int AllCoin { get; private set; }//코인을 전체코인을 담당하는 변수
+    private int standaloneCoins;
+    public int AllCoin => Key._01.Scripts.Player.PlayerInventory.Shared != null
+        ? Key._01.Scripts.Player.PlayerInventory.Shared.CurrentMoney : standaloneCoins;
 
     public void GetCoin(int plusCoin)//이 함수로 코인을 추가
     {
-        AllCoin += plusCoin;
+        if (plusCoin <= 0) return;
+        if (Key._01.Scripts.Player.PlayerInventory.Shared != null)
+            Key._01.Scripts.Player.PlayerInventory.Shared.AddMoney(plusCoin);
+        else standaloneCoins += plusCoin;
     }
     
     public void LoseCoin(int minusCoin)//이 함수로 코인을 뻄
     {
-        AllCoin -= minusCoin;
+        if (minusCoin <= 0) return;
+        if (Key._01.Scripts.Player.PlayerInventory.Shared != null)
+            Key._01.Scripts.Player.PlayerInventory.Shared.CurrentMoney -= minusCoin;
+        else standaloneCoins = Mathf.Max(0, standaloneCoins - minusCoin);
     }
 }
