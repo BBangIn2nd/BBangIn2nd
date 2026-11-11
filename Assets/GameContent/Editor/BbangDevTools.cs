@@ -4,7 +4,7 @@ using Bbang.World;
 using UnityEngine;
 
 /// <summary>
-/// 편집기 전용 시험 도구(ClaudeBridge의 invoke 명령이나 메뉴에서 부릅니다). 게임 빌드에는 들어가지 않습니다.
+/// 편집기 전용 시험 도구. 게임 빌드에는 들어가지 않습니다.
 /// </summary>
 public static class BbangDevTools {
     /// <summary>플레이 중 플레이어를 지역(Village · Volcano · Jungle · Frost · Crystal)의 열린 땅으로 옮깁니다.</summary>
@@ -320,7 +320,7 @@ public static class BbangDevTools {
 
     /// <summary>
     /// 창이 가려져 있거나 최소화돼도 찍히는 화면 캡처(1920x1080). UI 캔버스를 잠깐 카메라 모드로 바꿔
-    /// 메인 카메라와 함께 렌더 텍스처에 그린 뒤 ClaudeTools/bridge/shots/{name}.png로 저장합니다.
+    /// 메인 카메라와 함께 렌더 텍스처에 그린 뒤 Logs/BbangTools/shots/{name}.png로 저장합니다.
     /// </summary>
     public static string Capture(string name) {
         var cam = Camera.main;
@@ -365,7 +365,8 @@ public static class BbangDevTools {
             Object.DestroyImmediate(go);
         }
         if (name.Contains("dbg")) {
-            string d = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "shots");
+            string d = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Logs", "BbangTools", "shots");
+            System.IO.Directory.CreateDirectory(d);
             System.IO.File.WriteAllBytes(System.IO.Path.Combine(d, name + "_world.png"), world.EncodeToPNG());
             System.IO.File.WriteAllBytes(System.IO.Path.Combine(d, name + "_ui.png"), overlay.EncodeToPNG());
         }
@@ -379,7 +380,7 @@ public static class BbangDevTools {
         }
         world.SetPixels32(wp);
         world.Apply();
-        string dir = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "shots");
+        string dir = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Logs", "BbangTools", "shots");
         System.IO.Directory.CreateDirectory(dir);
         string path = System.IO.Path.Combine(dir, name + ".png");
         System.IO.File.WriteAllBytes(path, world.EncodeToPNG());

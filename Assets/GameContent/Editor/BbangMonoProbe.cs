@@ -15,7 +15,7 @@ using UnityEngine.UI;
 /// - 그림(Image · RawImage 등): 실제로 그려질 재질이 흑백 셰이더가 아닌 것
 /// - 글자(TextMeshPro): 정점 색에 색이 남아 있는 것
 /// - 월드: 게임 카메라의 후처리가 꺼져 있거나 흑백 볼륨이 꺼진 것
-/// 을 ClaudeTools/bridge/audit/mono_{이름}.txt에 적습니다. invoke BbangMonoProbe Begin 이름 → Mark 장면이름 … → End.
+/// 을 Logs/BbangTools/audit/mono_{이름}.txt에 적습니다. Begin(이름) → Mark(장면이름) … → End().
 /// </summary>
 public static class BbangMonoProbe {
     private sealed class Hit { public string Label, Reason; public int Frame, Count; }
@@ -49,7 +49,7 @@ public static class BbangMonoProbe {
         sb.AppendLine("장면: " + string.Join(", ", Labels));
         foreach (var pair in Hits.OrderBy(p => p.Value.Frame))
             sb.AppendLine($"[{pair.Value.Label}] 프레임 {pair.Value.Frame} ×{pair.Value.Count} {pair.Key} :: {pair.Value.Reason}");
-        string dir = Path.Combine(Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "audit");
+        string dir = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "BbangTools", "audit");
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, "mono_" + _name + ".txt"), sb.ToString());
         return $"probe off {_name}: frames={_frames} bad={_badFrames} spots={Hits.Count}";

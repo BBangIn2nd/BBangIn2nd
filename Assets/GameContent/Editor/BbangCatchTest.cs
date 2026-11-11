@@ -12,7 +12,7 @@ using InputKey = UnityEngine.InputSystem.Key;
 /// 15차: 받기(떨어지는 열매 받기) 미니게임을 사람처럼 해 보는 자동 플레이어(편집기 전용).
 /// 열매가 보인 뒤 반응 시간(0.25초)이 지나야 쫓아가고, 판단은 0.15초마다 한 번만 바꿔요(사람 손처럼 조금 늦게).
 /// 가시는 피하려고 하지 않아요(바구니 위로 떨어지면 그대로 맞음).
-/// invoke BbangCatchTest Play "난이도 [숙련도]" → ClaudeTools/bridge/audit/catch.txt에 한 줄씩.
+/// Play("난이도 [숙련도]") → Logs/BbangTools/audit/catch.txt에 한 줄씩.
 /// </summary>
 public static class BbangCatchTest {
     private static CatchMinigame _game;
@@ -95,7 +95,7 @@ public static class BbangCatchTest {
     private static void Stop(string result) {
         UnityEditor.EditorApplication.update -= Watch;
         BbangMinigame.TestHeld = null;
-        string dir = Path.Combine(Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "audit");
+        string dir = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "BbangTools", "audit");
         Directory.CreateDirectory(dir);
         File.AppendAllText(Path.Combine(dir, "catch.txt"), $"{_name}: {result}\n");
         _game = null;
@@ -113,7 +113,7 @@ public static class BbangCatchTest {
     }
 
     public static string Clear() {
-        string path = Path.Combine(Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "audit", "catch.txt");
+        string path = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "BbangTools", "audit", "catch.txt");
         if (File.Exists(path)) File.Delete(path);
         return "cleared";
     }

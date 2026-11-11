@@ -10,8 +10,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 9차: UI 글자 넘침 점검(편집기 전용, ClaudeBridge의 invoke로 부릅니다).
-/// 지금 화면의 모든 글자(TextMeshProUGUI)를 훑어 다음을 ClaudeTools/bridge/audit/{이름}.txt에 적습니다.
+/// 9차: UI 글자 넘침 점검(편집기 전용).
+/// 지금 화면의 모든 글자(TextMeshProUGUI)를 훑어 다음을 Logs/BbangTools/audit/{이름}.txt에 적습니다.
 /// - 틀밖: 글자가 들어 있는 칸(가장 가까운 그림 틀)의 테두리를 넘어감
 /// - 칸밖: 글자가 자기 칸보다 커서 삐져나감(줄바꿈 없음 · 넘침 허용일 때)
 /// - …잘림: 말줄임으로 잘림
@@ -19,7 +19,7 @@ using UnityEngine.UI;
 /// - 화면밖: 화면 가장자리를 넘어감
 /// </summary>
 public static class BbangUiAudit {
-    private static string Dir => Path.Combine(Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "audit");
+    private static string Dir => Path.Combine(Directory.GetCurrentDirectory(), "Logs", "BbangTools", "audit");
 
     public static string Overflow(string name) {
         Directory.CreateDirectory(Dir);
@@ -209,7 +209,7 @@ public static class BbangUiAudit {
         return $"cook {method} {menu.DisplayName} {(game != null ? game.GetType().Name : "-")}";
     }
 
-    /// <summary>저장 파일을 ClaudeTools/bridge/audit/save_{이름}.json으로 복사하고 날짜 · 돈 · 단계 · 튜토리얼을 알려 줍니다.</summary>
+    /// <summary>저장 파일을 Logs/BbangTools/audit/save_{이름}.json으로 복사하고 날짜 · 돈 · 단계 · 튜토리얼을 알려 줍니다.</summary>
     public static string SaveInfo(string name) {
         string path = System.IO.Path.Combine(Application.persistentDataPath, "bbang-campaign-v1.json");
         if (!File.Exists(path)) return "no save at " + path;

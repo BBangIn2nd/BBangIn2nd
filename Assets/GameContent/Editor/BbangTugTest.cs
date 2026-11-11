@@ -11,7 +11,7 @@ using InputKey = UnityEngine.InputSystem.Key;
 /// <summary>
 /// 9차: 물가 · 늪 덤불의 당기기 미니게임을 사람처럼 직접 해 보는 자동 플레이어(편집기 전용).
 /// A · D를 번갈아 초당 rate번 누르고, "!"가 뜨면 반응 시간(약 0.28초) 뒤에 손을 멈췄다가 "!"가 사라지고 0.22초 뒤에 다시 당깁니다.
-/// invoke BbangTugTest Play "난이도 초당횟수 [idle]" → ClaudeTools/bridge/audit/tug.txt에 결과를 한 줄씩 적어요.
+/// Play("난이도 초당횟수 [idle]") → Logs/BbangTools/audit/tug.txt에 결과를 한 줄씩 적어요.
 /// idle을 붙이면 게이지가 50을 넘은 뒤 2초 동안 손을 놓고, 그동안 게이지가 줄었는지 봅니다.
 /// </summary>
 public static class BbangTugTest {
@@ -124,7 +124,7 @@ public static class BbangTugTest {
         BbangMinigame.TestPressed = null;
         string line = $"{_name}: {result}";
         Log.Insert(0, line + "\n");
-        string dir = Path.Combine(Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "audit");
+        string dir = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "BbangTools", "audit");
         Directory.CreateDirectory(dir);
         File.AppendAllText(Path.Combine(dir, "tug.txt"), Log.ToString());
         Log.Clear();
@@ -132,7 +132,7 @@ public static class BbangTugTest {
     }
 
     public static string Clear() {
-        string path = Path.Combine(Directory.GetCurrentDirectory(), "ClaudeTools", "bridge", "audit", "tug.txt");
+        string path = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "BbangTools", "audit", "tug.txt");
         if (File.Exists(path)) File.Delete(path);
         return "cleared";
     }
